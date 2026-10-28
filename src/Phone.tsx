@@ -545,6 +545,11 @@ function PhoneRuntime({
                     time={s.time}
                   />
                 )}
+                unread={{
+                  wechat: (s.messages.wechat ?? []).filter(
+                    (item) => !s.read.includes(item.id),
+                  ).length,
+                }}
                 clearApp={(id) =>
                   update({
                     ...runtimeRef.current,
