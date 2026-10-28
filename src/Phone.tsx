@@ -256,7 +256,7 @@ function PhoneRuntime({
         Math.floor((next.elapsedMs ?? 0) / 5000) !==
           Math.floor((previous.elapsedMs ?? 0) / 5000);
       if (changed) update(next);
-    }, 1000);
+    }, 250);
     return () => clearInterval(interval);
   }, [creator, ready, work.id, work.updatedAt]);
   useEffect(() => {
