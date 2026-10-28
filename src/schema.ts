@@ -51,6 +51,7 @@ export const actionSchema = z.object({
     "hide",
     "notification",
     "message",
+    "incomingMessage",
     "time",
     "ending",
     "choice",
