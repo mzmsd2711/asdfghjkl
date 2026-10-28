@@ -79,6 +79,21 @@ function apply(a: Action, s: Runtime, w: Work) {
         }),
       ];
       break;
+    case "incomingMessage":
+      s.messages[a.key] = [
+        ...(s.messages[a.key] ?? []),
+        makeItem({
+          id: `event-incoming-${a.key}-${s.completed.length}-${s.messages[a.key]?.length ?? 0}`,
+          title: "四代-橹橹",
+          sender: "四代-橹橹",
+          avatar: "./images/wanglujie-avatar.jpg",
+          body: String(a.value),
+          time: s.time,
+          outgoing: false,
+          meta: { senderId: "wanglujie", chatId: "wechat-wanglujie" },
+        }),
+      ];
+      break;
   }
 }
 function runQueue(
