@@ -110,7 +110,10 @@ export function Media({
   item: Item;
   className?: string;
 }) {
-  const src = safeMedia(item.media);
+  const safeSrc = safeMedia(item.media);
+  const src = safeSrc.startsWith("./images/")
+    ? `${import.meta.env.BASE_URL}${safeSrc.slice(2)}`
+    : safeSrc;
   return src ? (
     item.kind === "audio" ? (
       <audio className={className} controls src={src} />
