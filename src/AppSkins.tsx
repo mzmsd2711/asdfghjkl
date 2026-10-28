@@ -1,6 +1,6 @@
 import { NativeComposer } from "./DeviceSystem";
 import { useSkinState } from "./skinState";
-import { Fragment, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ChevronLeft,
   Plus,
@@ -188,11 +188,25 @@ export function WeChatSkin(p: SkinProps) {
     [menu, setMenu] = useState(false),
     [searchOpen, setSearchOpen] = useState(false),
     [utility, setUtility] = useState("");
-  const [, setReadThreads] = useSkinState<string[]>(
+  const [readThreads, setReadThreads] = useSkinState<string[]>(
     p,
     "readThreads",
     [],
   );
+  const unreadFor = (title: string) =>
+    p.items.filter(
+      (i) =>
+        i.title === title &&
+        i.meta.dynamicIncoming === "true" &&
+        !readThreads.includes(i.id),
+    );
+  useEffect(() => {
+    if (!p.thread) return;
+    const ids = unreadFor(p.thread).map((i) => i.id);
+    if (!ids.length) return;
+    setReadThreads((v) => [...new Set([...v, ...ids])]);
+    ids.forEach(p.onRead);
+  }, [p.thread, p.items.length]);
   const conversationOrder = [
     "ho家me🏠",
     "四代-橹橹",
@@ -402,6 +416,9 @@ export function WeChatSkin(p: SkinProps) {
                       }}
                     >
                       <span className="wx-chat-avatar">
+                        {unreadFor(t).length > 0 && (
+                          <span className="wx-unread-badge">{Math.min(unreadFor(t).length, 99)}</span>
+                        )}
                         {list.some((i) => i.meta.groupChat === "true") ? (
                           <span className="wx-group-default-avatar" aria-label="群聊默认头像">
                             <Users size={27} />
