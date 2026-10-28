@@ -67,6 +67,9 @@ export function ThreadsReference(p: SkinProps) {
     ],
     messages = p.items.filter((i) => i.folder === "私信"),
     activities = p.items.filter((i) => i.meta.activityType);
+  const homeFeed = feed.filter(
+    (i) => i.sender !== p.owner && i.sender !== profileName && i.meta.local !== "true",
+  );
   const toggle = (id: string, items: string[], set: (v: string[]) => void) =>
     set(items.includes(id) ? items.filter((v) => v !== id) : [...items, id]);
   const open = (i: Item) => {
@@ -273,7 +276,7 @@ export function ThreadsReference(p: SkinProps) {
               </nav>
             )}
             {tab === "首页" &&
-              feed
+              homeFeed
                 .filter((i) =>
                   filter === "收藏"
                     ? saved.includes(i.id)
@@ -364,7 +367,7 @@ export function ThreadsReference(p: SkinProps) {
               </>
             )}
             {((tab === "消息" && !messages.length) ||
-              (tab === "首页" && !feed.length)) && (
+              (tab === "首页" && !homeFeed.length)) && (
               <p className="tr-empty">暂无内容</p>
             )}
           </>
