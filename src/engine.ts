@@ -90,7 +90,7 @@ function apply(a: Action, s: Runtime, w: Work) {
           body: String(a.value),
           time: s.time,
           outgoing: false,
-          meta: { senderId: "wanglujie", chatId: "wechat-wanglujie" },
+          meta: { senderId: "wanglujie", chatId: "wechat-wanglujie", dynamicIncoming: "true" },
         }),
       ];
       break;
