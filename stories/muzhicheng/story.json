@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 14,
+  "revision": 15,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -4499,9 +4499,9 @@
     },
     {
       "id": "wanglujie-message-1-delay",
-      "label": "拒接后15秒发送第一条微信",
+      "label": "拒接后10秒发送第一条微信",
       "type": "delay",
-      "delayMs": 15000,
+      "delayMs": 10000,
       "next": [
         "wanglujie-message-1"
       ]
