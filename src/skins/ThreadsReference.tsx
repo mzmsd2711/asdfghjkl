@@ -159,7 +159,13 @@ export function ThreadsReference(p: SkinProps) {
                   .filter((v) => v.startsWith(selected.id + "\t"))
                   .map((v) => v.split("\t").slice(1).join("\t")),
               ].map((c, n) => (
-                <p key={n}>{c}</p>
+                <div className="tr-comment" key={n}>
+                  <Avatar name={profileName} src={profileAvatar} />
+                  <div className="tr-comment-content">
+                    <strong>{profileName}</strong>
+                    <p>{c}</p>
+                  </div>
+                </div>
               ))}
             </div>
             <form
