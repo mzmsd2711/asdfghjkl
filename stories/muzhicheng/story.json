@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 13,
+  "revision": 14,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -4477,13 +4477,13 @@
     },
     {
       "id": "wanglujie-incoming-call",
-      "label": "王橹杰来电",
+      "label": "Feris来电",
       "type": "action",
       "actions": [
         {
           "type": "call",
           "key": "wanglujie",
-          "value": "王橹杰"
+          "value": "Feris"
         }
       ]
     },
