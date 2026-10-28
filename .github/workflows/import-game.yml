@@ -1,0 +1,42 @@
+name: One-time clean game import
+on:
+  push:
+    paths:
+      - '.github/workflows/import-game.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the new private repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Copy the current game files without copying Git history
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_SHA="f4b8df70d65d9a9d4d937ac77e811f66817cfe5d"
+          ARCHIVE="$RUNNER_TEMP/game-snapshot.zip"
+          SOURCE="$RUNNER_TEMP/game-source"
+          mkdir -p "$SOURCE"
+          curl --fail --location --retry 3 --silent --show-error \
+            "https://github.com/mzmsd2711/foundphone-studio/archive/${SOURCE_SHA}.zip" \
+            --output "$ARCHIVE"
+          unzip -qq "$ARCHIVE" -d "$SOURCE"
+          SRC_DIR="$(find "$SOURCE" -mindepth 1 -maxdepth 1 -type d -print -quit)"
+          test -f "$SRC_DIR/stories/muzhicheng/story.json"
+          test -f "$SRC_DIR/LICENSE"
+          test -s "$SRC_DIR/public/videos/video1.mp4"
+          test -s "$SRC_DIR/public/audio/wlj1.mp3"
+          rsync -a --exclude='.git' "$SRC_DIR/" ./
+          # The original Pages workflow must not publish this private repository.
+          rm -f .github/workflows/pages.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Import latest FoundPhone game snapshot without old commit history"
+          git push origin HEAD:main
+          echo "Imported files: $(git ls-files | wc -l)"
