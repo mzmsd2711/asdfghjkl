@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 12,
+  "revision": 13,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -4477,13 +4477,136 @@
     },
     {
       "id": "wanglujie-incoming-call",
-      "label": "Feris来电",
+      "label": "王橹杰来电",
       "type": "action",
       "actions": [
         {
           "type": "call",
           "key": "wanglujie",
-          "value": "Feris"
+          "value": "王橹杰"
+        }
+      ]
+    },
+    {
+      "id": "wanglujie-declined-wait",
+      "label": "拒接后等待15秒",
+      "type": "event",
+      "event": "callDeclined",
+      "target": "wanglujie",
+      "next": [
+        "wanglujie-message-1-delay"
+      ]
+    },
+    {
+      "id": "wanglujie-message-1-delay",
+      "label": "拒接后15秒发送第一条微信",
+      "type": "delay",
+      "delayMs": 15000,
+      "next": [
+        "wanglujie-message-1"
+      ]
+    },
+    {
+      "id": "wanglujie-message-1",
+      "label": "微信消息1",
+      "type": "action",
+      "actions": [
+        {
+          "type": "incomingMessage",
+          "key": "wechat",
+          "value": "哥哥，怎么挂断了？"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "微信:四代-橹橹: 哥哥，怎么挂断了？"
+        }
+      ],
+      "next": [
+        "wanglujie-message-2-delay"
+      ]
+    },
+    {
+      "id": "wanglujie-message-2-delay",
+      "label": "间隔2.5秒",
+      "type": "delay",
+      "delayMs": 2500,
+      "next": [
+        "wanglujie-message-2"
+      ]
+    },
+    {
+      "id": "wanglujie-message-2",
+      "label": "微信消息2",
+      "type": "action",
+      "actions": [
+        {
+          "type": "incomingMessage",
+          "key": "wechat",
+          "value": "你在忙吗？"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "微信:四代-橹橹: 你在忙吗？"
+        }
+      ],
+      "next": [
+        "wanglujie-message-3-delay"
+      ]
+    },
+    {
+      "id": "wanglujie-message-3-delay",
+      "label": "间隔2.5秒",
+      "type": "delay",
+      "delayMs": 2500,
+      "next": [
+        "wanglujie-message-3"
+      ]
+    },
+    {
+      "id": "wanglujie-message-3",
+      "label": "微信消息3",
+      "type": "action",
+      "actions": [
+        {
+          "type": "incomingMessage",
+          "key": "wechat",
+          "value": "你说过我可以直接打给你的o(╥﹏╥)o"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "微信:四代-橹橹: 你说过我可以直接打给你的o(╥﹏╥)o"
+        }
+      ],
+      "next": [
+        "wanglujie-message-4-delay"
+      ]
+    },
+    {
+      "id": "wanglujie-message-4-delay",
+      "label": "间隔2.5秒",
+      "type": "delay",
+      "delayMs": 2500,
+      "next": [
+        "wanglujie-message-4"
+      ]
+    },
+    {
+      "id": "wanglujie-message-4",
+      "label": "微信消息4",
+      "type": "action",
+      "actions": [
+        {
+          "type": "incomingMessage",
+          "key": "wechat",
+          "value": "坏穆祉丞。"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "微信:四代-橹橹: 坏穆祉丞。"
         }
       ]
     }
