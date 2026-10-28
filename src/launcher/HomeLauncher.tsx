@@ -38,6 +38,7 @@ type Props = {
   icon: (app: AppConfig, small?: boolean) => ReactNode;
   time: string;
   clearApp: (id: string) => void;
+  unread?: Record<string, number>;
 };
 const widgetLabels = {
   calendar: "日历",
@@ -459,7 +460,14 @@ export function HomeLauncher(p: Props) {
       onClick={() => click(entry)}
     >
       {entry.app ? (
-        p.icon({ ...entry.app, ...(dock ? { name: "" } : {}) })
+        <span className="launcher-app-with-badge">
+          {p.icon({ ...entry.app, ...(dock ? { name: "" } : {}) })}
+          {(p.unread?.[entry.app.id] ?? 0) > 0 && (
+            <span className="launcher-unread-badge">
+              {Math.min(p.unread?.[entry.app.id] ?? 0, 99)}
+            </span>
+          )}
+        </span>
       ) : entry.widget ? (
         <WidgetFace widget={entry.widget} work={p.work} time={p.time} />
       ) : (
