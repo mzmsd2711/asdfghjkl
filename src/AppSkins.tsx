@@ -114,7 +114,7 @@ function MessageList({
             </div>
           )}
           <div
-            className={`skin-message ${i.outgoing ? "outgoing" : ""} ${!whatsapp && i.meta.groupChat === "true" ? "wx-group-message" : ""}`}
+            className={`skin-message ${i.outgoing ? "outgoing" : ""} ${!whatsapp && i.meta.groupChat === "true" ? "wx-group-message" : ""} ${!whatsapp && i.meta.dynamicIncoming === "true" ? "wx-dynamic-incoming" : ""}`}
           >
             {!whatsapp && !i.outgoing && (
               <Avatar name={i.sender} src={i.avatar} />
