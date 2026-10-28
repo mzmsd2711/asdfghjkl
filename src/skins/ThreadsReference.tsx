@@ -89,7 +89,7 @@ export function ThreadsReference(p: SkinProps) {
       <div className="tr-post-content">
         <div className="tr-byline">
           <b>{i.sender}</b>
-          <span>{i.time}</span>
+          {i.time && <span>{i.time}</span>}
           <button
             aria-label="帖子选项"
             onClick={() => {
@@ -163,10 +163,10 @@ export function ThreadsReference(p: SkinProps) {
                   .map((v) => v.split("\t").slice(1).join("\t")),
               ].map((c, n) => (
                 <div className="tr-comment" key={n}>
-                  <Avatar name={profileName} src={profileAvatar} />
+                  <Avatar name={c.includes(": ") ? c.split(": ")[0] : profileName} src={c.includes(": ") ? "" : profileAvatar} />
                   <div className="tr-comment-content">
-                    <strong>{profileName}</strong>
-                    <p>{c}</p>
+                    <strong>{c.includes(": ") ? c.split(": ")[0] : profileName}</strong>
+                    <p>{c.includes(": ") ? c.slice(c.indexOf(": ") + 2) : c}</p>
                   </div>
                 </div>
               ))}
