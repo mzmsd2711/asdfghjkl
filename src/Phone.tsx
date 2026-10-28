@@ -143,6 +143,8 @@ function PhoneRuntime({
   const [banner, setBanner] = useState("");
   const [callAudioStage, setCallAudioStage] = useState<0 | 1 | 2>(0);
   const callAudioRef = useRef<HTMLAudioElement>(null);
+  const ringAudioRef = useRef<HTMLAudioElement>(null);
+  const [ringAudioBlocked, setRingAudioBlocked] = useState(false);
   const noticesSeen = useRef(0);
   const [contextApp, setContextApp] = useState("");
   const [deviceScale, setDeviceScale] = useState(0.84);
@@ -257,6 +259,24 @@ function PhoneRuntime({
     }, 1000);
     return () => clearInterval(interval);
   }, [creator, ready, work.id, work.updatedAt]);
+  useEffect(() => {
+    const player = ringAudioRef.current;
+    if (s.incomingCall?.status === "ringing" && player) {
+      player.currentTime = 0;
+      player.loop = true;
+      player.volume = 0.65;
+      void player.play().then(
+        () => setRingAudioBlocked(false),
+        () => setRingAudioBlocked(true),
+      );
+      return;
+    }
+    if (player) {
+      player.pause();
+      player.currentTime = 0;
+    }
+    setRingAudioBlocked(false);
+  }, [s.incomingCall?.status, s.incomingCall?.caller]);
   useEffect(() => {
     if (!freshStartOnly || s.incomingCall?.status !== "answered" || !callAudioStage) return;
     const player = callAudioRef.current;
@@ -631,6 +651,15 @@ function PhoneRuntime({
           )}
           {!creator && s.incomingCall && (
             <div className="incoming-call-screen">
+              <audio
+                ref={ringAudioRef}
+                className="incoming-call-ringtone"
+                src="./audio/lingsheng.mp3"
+                loop
+                preload="auto"
+                aria-hidden="true"
+                tabIndex={-1}
+              />
               <small>
                 {s.incomingCall.status === "ringing" ? "来电" : "通话中"} ·
                 作品内模拟
@@ -639,6 +668,23 @@ function PhoneRuntime({
                 {s.incomingCall.caller.slice(0, 1)}
               </div>
               <h2>{s.incomingCall.caller}</h2>
+              {s.incomingCall.status === "ringing" && ringAudioBlocked && (
+                <button
+                  className="enable-call-ringtone"
+                  onClick={() => {
+                    const player = ringAudioRef.current;
+                    if (player) {
+                      player.currentTime = 0;
+                      void player.play().then(
+                        () => setRingAudioBlocked(false),
+                        () => setRingAudioBlocked(true),
+                      );
+                    }
+                  }}
+                >
+                  点击开启铃声
+                </button>
+              )}
               {s.incomingCall.status === "answered" &&
                 (freshStartOnly ? (
                   <div className="story-call-audio">
