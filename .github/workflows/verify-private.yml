@@ -1,0 +1,25 @@
+name: Verify private game
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-private.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run project tests
+        run: npm test
+      - name: Run story tests
+        run: npm run story:test
+      - name: Build playable website
+        run: npm run build
