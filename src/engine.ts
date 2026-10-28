@@ -88,9 +88,9 @@ function apply(a: Action, s: Runtime, w: Work) {
           sender: "四代-橹橹",
           avatar: "./images/wanglujie-avatar.jpg",
           body: String(a.value),
-          time: s.time,
+          time: "21:36",
           outgoing: false,
-          meta: { senderId: "wanglujie", chatId: "wechat-wanglujie", dynamicIncoming: "true" },
+          meta: { senderId: "wanglujie", chatId: "wechat-wanglujie", dynamicIncoming: "true", timeSeparator: "true" },
         }),
       ];
       break;
