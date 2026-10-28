@@ -90,7 +90,7 @@ function apply(a: Action, s: Runtime, w: Work) {
           body: String(a.value),
           time: "21:36",
           outgoing: false,
-          meta: { senderId: "wanglujie", chatId: "wechat-wanglujie", dynamicIncoming: "true", timeSeparator: (s.messages[a.key]?.length ?? 0) === 0 ? "true" : "false" },
+          meta: { senderId: "wanglujie", chatId: "wechat-wanglujie", dynamicIncoming: "true", timeSeparator: String(a.value) === "哥哥，怎么挂断了？" ? "true" : "false" },
         }),
       ];
       break;
