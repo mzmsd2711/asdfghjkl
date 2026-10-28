@@ -547,7 +547,9 @@ function PhoneRuntime({
                 )}
                 unread={{
                   wechat: (s.messages.wechat ?? []).filter(
-                    (item) => !s.read.includes(item.id),
+                    (item) =>
+                      item.meta.dynamicIncoming === "true" &&
+                      !s.read.includes(item.id),
                   ).length,
                 }}
                 clearApp={(id) =>
