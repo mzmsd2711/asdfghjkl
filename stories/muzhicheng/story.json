@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 9,
+  "revision": 10,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -4363,7 +4363,7 @@
           "handle": "@FMuaCsgoNO_1",
           "fictional": "true"
         },
-        "media": "./images/jietu1.png"
+        "media": "./images/jietu1.jpg"
       },
       {
         "id": "threads-mzc-07-17-03-45",
