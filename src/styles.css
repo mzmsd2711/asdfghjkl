@@ -4889,6 +4889,19 @@ label {
   width: 100%;
   margin-top: 30px;
 }
+
+.incoming-call-screen .incoming-call-ringtone {
+  display: none !important;
+}
+.enable-call-ringtone {
+  margin-top: 18px;
+  padding: 9px 14px;
+  border: 1px solid #ffffff70;
+  border-radius: 18px;
+  background: #ffffff18;
+  color: #fff;
+  font-size: 12px;
+}
 .incoming-actions {
   display: flex;
   align-items: center;
