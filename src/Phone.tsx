@@ -943,7 +943,7 @@ function PhoneRuntime({
                 <div className="remote-lost-mode-icon"><LockKeyhole size={30} strokeWidth={1.8} /></div>
                 <div className="remote-lost-mode-eyebrow">查找 · 远程安全锁定</div>
                 <h2>此 iPhone 已丢失</h2>
-                <p className="remote-lost-mode-lead">此设备已由家人远程锁定。</p>
+                <p className="remote-lost-mode-lead">此设备已由用户王*杰远程锁定。</p>
                 <div className="remote-lost-mode-divider" />
                 <p>为了保护机主的个人信息，此 iPhone 已进入丢失模式。</p>
                 <p className="remote-lost-mode-note">如果你找到了这部手机，请联系机主或将它交还给家人。</p>
