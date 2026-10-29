@@ -5020,3 +5020,6 @@ label {
   from { opacity: 0; transform: translateY(8px) scale(.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+.remote-lost-mode .remote-lost-mode-replay { margin-top: 24px; color: #a9b2c1; font-size: 12px; line-height: 1.7; animation: lost-replay-in .55s ease-out both; }
+@keyframes lost-replay-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
