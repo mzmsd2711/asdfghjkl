@@ -777,7 +777,18 @@ function PhoneRuntime({
                             : "callEnded",
                           call.target || call.caller,
                         ),
-                      );
+                      );                      if (call.caller === "Feris" && call.status === "answered" && callAudioStage === 2) {
+                        window.setTimeout(() => {
+                          setApp("");
+                          setPanel("");
+                          setFolder("");
+                          setKeyboard(false);
+                          setLocked(false);
+                          setRemoteLostMode(true);
+                          setShowReplayPrompt(false);
+                          window.setTimeout(() => setShowReplayPrompt(true), 1500);
+                        }, 3000);
+                      }
                     }
                   }}
                 >
