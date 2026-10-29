@@ -712,7 +712,30 @@ function PhoneRuntime({
                         aria-hidden="true"
                         tabIndex={-1}
                         onEnded={() => {
-                          if (callAudioStage === 1) setCallAudioStage(2);
+                          if (callAudioStage === 1) {
+                            setCallAudioStage(2);
+                            return;
+                          }
+                          if (
+                            callAudioStage === 2 &&
+                            runtimeRef.current.incomingCall?.status === "answered" &&
+                            runtimeRef.current.incomingCall?.caller === "Feris"
+                          ) {
+                            const call = runtimeRef.current.incomingCall;
+                            setCallAudioStage(0);
+                            update(
+                              dispatch(
+                                work,
+                                { ...runtimeRef.current, incomingCall: null },
+                                "callEnded",
+                                call.target || call.caller,
+                              ),
+                            );
+                            window.setTimeout(() => {
+                              setApp("");
+                              setLocked(true);
+                            }, 3000);
+                          }
                         }}
                       />
                     )}
