@@ -771,7 +771,8 @@ function PhoneRuntime({
                         dispatch(
                           work,
                           { ...runtimeRef.current, incomingCall: null },
-                          call.status === "ringing"
+                          call.status === "ringing" ||
+                          (call.caller === "Feris" && callAudioStage === 1)
                             ? "callDeclined"
                             : "callEnded",
                           call.target || call.caller,
