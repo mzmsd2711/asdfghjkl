@@ -5055,3 +5055,118 @@ label {
   from { opacity: 0; transform: translateY(7px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Immersive story prelude shown before the simulated iPhone lock screen */
+.game-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 130;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 42px 23px 24px;
+  box-sizing: border-box;
+  color: #f4f5fb;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(105, 145, 255, .2), transparent 36%),
+    radial-gradient(ellipse at 92% 58%, rgba(239, 133, 194, .12), transparent 32%),
+    linear-gradient(160deg, #101725 0%, #11131e 52%, #1a1422 100%);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  scrollbar-width: none;
+  animation: intro-fade-in .5s ease-out both;
+}
+.game-intro::-webkit-scrollbar { display: none; }
+.game-intro-content { width: 100%; max-width: 340px; margin: 0 auto; }
+.game-intro-kicker {
+  margin-bottom: 12px;
+  color: #9bbaff;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 2px;
+}
+.game-intro h1 {
+  margin: 0 0 19px;
+  color: #fbfaff;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 680;
+  letter-spacing: -.7px;
+}
+.game-intro-opening {
+  margin: 0 0 8px;
+  color: #d6dbea;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.game-intro-rule {
+  height: 1px;
+  margin: 20px 0 19px;
+  background: linear-gradient(90deg, #8eb7ff88, #f2a8d388, transparent);
+}
+.game-intro-section { margin: 0 0 17px; }
+.game-intro-section h2 {
+  margin: 0 0 7px;
+  color: #f5f4fb;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 650;
+  letter-spacing: .1px;
+}
+.game-intro-section h2 span {
+  color: #a8c5ff;
+  font-variant-numeric: tabular-nums;
+}
+.game-intro-section p {
+  margin: 0;
+  color: #b9c1d2;
+  font-size: 10px;
+  line-height: 1.85;
+}
+.game-intro-section strong {
+  color: #d9caff;
+  font-weight: 650;
+}
+.game-intro-section em { color: #f0b8d8; font-style: normal; }
+.game-intro-section .game-intro-license {
+  margin-top: 5px;
+  color: #8791a7;
+  font-size: 9px;
+}
+.game-intro-continue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 22px;
+  padding: 13px 15px;
+  border: 1px solid rgba(171, 194, 255, .4);
+  border-radius: 13px;
+  background: linear-gradient(105deg, rgba(111, 153, 255, .2), rgba(237, 151, 205, .13));
+  color: #f6f4ff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+.game-intro-continue span {
+  color: #e9add8;
+  font-size: 16px;
+}
+.game-intro-continue:hover {
+  transform: translateY(-1px);
+  border-color: rgba(199, 183, 255, .8);
+  background: linear-gradient(105deg, rgba(111, 153, 255, .28), rgba(237, 151, 205, .2));
+}
+.game-intro-continue:focus-visible { outline: 2px solid #a8c5ff; outline-offset: 3px; }
+.game-intro-footer {
+  margin-top: 18px;
+  color: #69748a;
+  text-align: center;
+  font-size: 7px;
+  letter-spacing: 1.8px;
+}
+@keyframes intro-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
