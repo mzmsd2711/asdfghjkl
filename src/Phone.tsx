@@ -135,6 +135,7 @@ function PhoneRuntime({
   const [app, setApp] = useState("");
   const [homeRequest, setHomeRequest] = useState(0);
   const [locked, setLocked] = useState(!creator);
+  const [showIntro, setShowIntro] = useState(!creator);
   const [remoteLostMode, setRemoteLostMode] = useState(false);
   const [showReplayPrompt, setShowReplayPrompt] = useState(false);
   const [pinOpen, setPinOpen] = useState(false);
@@ -427,6 +428,38 @@ function PhoneRuntime({
             }
           }}
         >
+          {showIntro && !creator && (
+            <section className="game-intro" aria-label="游戏说明">
+              <div className="game-intro-content">
+                <div className="game-intro-kicker">A FOUND PHONE STORY</div>
+                <h1>在开始之前</h1>
+                <p className="game-intro-opening">在某天，你追私过程中捡到了穆祉丞的手机。</p>
+                <p className="game-intro-opening">在归还它之前，或许可以看看里面有什么。</p>
+                <div className="game-intro-rule" />
+                <section className="game-intro-section">
+                  <h2><span>01</span> / 关于这部手机</h2>
+                  <p>这是一部可以自由探索的手机。你可以查看不同应用里的内容，拼凑手机主人的日常。</p>
+                </section>
+                <section className="game-intro-section">
+                  <h2><span>02</span> / 怎么玩</h2>
+                  <p>点击应用图标进入应用，浏览聊天记录、社交平台、相册等内容。没有固定的探索顺序，不必急着找到所有答案。</p>
+                </section>
+                <section className="game-intro-section">
+                  <h2><span>03</span> / 请注意</h2>
+                  <p>本作品为虚构的互动同人创作，人物相关情节、聊天及社交媒体内容均属于创作设定，请勿将其当作现实信息传播。</p>
+                </section>
+                <section className="game-intro-section game-intro-thanks">
+                  <h2><span>04</span> / 致谢</h2>
+                  <p>感谢原项目作者 <strong>keoyyo85</strong> 开源 <em>FoundPhone Studio</em>，为本作品提供了手机界面与交互框架。谨向原作者致以诚挚感谢。</p>
+                  <p className="game-intro-license">本作品基于原项目进行二次创作，并遵循其开源许可。</p>
+                </section>
+                <button className="game-intro-continue" onClick={() => setShowIntro(false)}>
+                  捡起手机 <span aria-hidden="true">↗</span>
+                </button>
+                <div className="game-intro-footer">PLEASE HANDLE WITH CARE</div>
+              </div>
+            </section>
+          )}
           <div className="wallpaper-orb orb-one" />
           <div className="wallpaper-orb orb-two" />
           <div className="status-bar">
