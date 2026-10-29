@@ -429,7 +429,14 @@ function PhoneRuntime({
           }}
         >
           {showIntro && !creator && (
-            <section className="game-intro" aria-label="游戏说明">
+            <section
+              className="game-intro"
+              aria-label="游戏说明"
+              onPointerDown={(event) => event.stopPropagation()}
+              onPointerMove={(event) => event.stopPropagation()}
+              onPointerUp={(event) => event.stopPropagation()}
+              onPointerCancel={(event) => event.stopPropagation()}
+            >
               <div className="game-intro-content">
                 <div className="game-intro-kicker">A FOUND PHONE STORY</div>
                 <h1>在开始之前</h1>
