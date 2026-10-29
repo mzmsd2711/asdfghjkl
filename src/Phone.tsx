@@ -937,7 +937,7 @@ function PhoneRuntime({
                 <p className="remote-lost-mode-note">如果你找到了这部手机，请联系机主或将它交还给家人。</p>
                 <div className="remote-lost-mode-status"><span /> 丢失模式已开启</div>
                 {showReplayPrompt && (
-                  <p className="remote-lost-mode-replay">（还没看完？刷新再捡一次手机吧）</p>
+                  <button type="button" className="remote-lost-mode-replay" onClick={() => window.location.reload()}>（还没看完？刷新再捡一次手机吧）</button>
                 )}
               </div>
             </div>
