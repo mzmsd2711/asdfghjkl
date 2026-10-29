@@ -136,6 +136,7 @@ function PhoneRuntime({
   const [homeRequest, setHomeRequest] = useState(0);
   const [locked, setLocked] = useState(!creator);
   const [remoteLostMode, setRemoteLostMode] = useState(false);
+  const [showReplayPrompt, setShowReplayPrompt] = useState(false);
   const [pinOpen, setPinOpen] = useState(false);
   const [quickCamera, setQuickCamera] = useState(false);
   const [keyboard, setKeyboard] = useState(false);
@@ -739,6 +740,8 @@ function PhoneRuntime({
                               setKeyboard(false);
                               setLocked(false);
                               setRemoteLostMode(true);
+                              setShowReplayPrompt(false);
+                              window.setTimeout(() => setShowReplayPrompt(true), 1500);
                             }, 3000);
                           }
                         }}
@@ -933,6 +936,9 @@ function PhoneRuntime({
                 <p>为了保护机主的个人信息，此 iPhone 已进入丢失模式。</p>
                 <p className="remote-lost-mode-note">如果你找到了这部手机，请联系机主或将它交还给家人。</p>
                 <div className="remote-lost-mode-status"><span /> 丢失模式已开启</div>
+                {showReplayPrompt && (
+                  <p className="remote-lost-mode-replay">（还没看完？刷新再捡一次手机吧）</p>
+                )}
               </div>
             </div>
           )}
