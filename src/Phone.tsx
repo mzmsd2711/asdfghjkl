@@ -135,6 +135,7 @@ function PhoneRuntime({
   const [app, setApp] = useState("");
   const [homeRequest, setHomeRequest] = useState(0);
   const [locked, setLocked] = useState(!creator);
+  const [remoteLostMode, setRemoteLostMode] = useState(false);
   const [pinOpen, setPinOpen] = useState(false);
   const [quickCamera, setQuickCamera] = useState(false);
   const [keyboard, setKeyboard] = useState(false);
@@ -733,7 +734,11 @@ function PhoneRuntime({
                             );
                             window.setTimeout(() => {
                               setApp("");
-                              setLocked(true);
+                              setPanel("");
+                              setFolder("");
+                              setKeyboard(false);
+                              setLocked(false);
+                              setRemoteLostMode(true);
                             }, 3000);
                           }
                         }}
@@ -917,6 +922,20 @@ function PhoneRuntime({
               setPanel("");
             }}
           />
+          {remoteLostMode && (
+            <div className="remote-lost-mode" role="alertdialog" aria-modal="true">
+              <div className="remote-lost-mode-card">
+                <div className="remote-lost-mode-icon"><LockKeyhole size={30} strokeWidth={1.8} /></div>
+                <div className="remote-lost-mode-eyebrow">查找 · 远程安全锁定</div>
+                <h2>此 iPhone 已丢失</h2>
+                <p className="remote-lost-mode-lead">此设备已由家人远程锁定。</p>
+                <div className="remote-lost-mode-divider" />
+                <p>为了保护机主的个人信息，此 iPhone 已进入丢失模式。</p>
+                <p className="remote-lost-mode-note">如果你找到了这部手机，请联系机主或将它交还给家人。</p>
+                <div className="remote-lost-mode-status"><span /> 丢失模式已开启</div>
+              </div>
+            </div>
+          )}
           <div className="screen-dimmer" />
           <div className="hardware-reflection" />
         </div>
