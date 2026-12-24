@@ -179,7 +179,24 @@ export function TaobaoSkin(p: Props) {
     </div>
   );
 }
-const deliveryMerchants = [
+type DeliveryMerchant = {
+  id: string;
+  name: string;
+  emoji: string;
+  tone: string;
+  sales: string;
+  kitchen: string;
+  starting: string;
+  fee: string;
+  distance: string;
+  eta: string;
+  rating: string;
+  note: string;
+  coupons: string[];
+  ad?: boolean;
+};
+
+const deliveryMerchants: DeliveryMerchant[] = [
   {
     id: "cold-noodles",
     name: "猫猫爱吃烤冷面·火鸡面·炸串",
@@ -316,7 +333,7 @@ const deliveryMerchants = [
     note: "精选好店 · 大众点评高分店铺",
     coupons: ["满28减8", "收藏领8折券"],
   },
-] as const;
+];
 
 export function DeliverySkin(p: Props) {
   const [query, setQuery] = useState("");
