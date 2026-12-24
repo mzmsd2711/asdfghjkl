@@ -133,8 +133,7 @@ function AppPasswordGate({
         <LockKeyhole size={29} strokeWidth={1.8} />
       </div>
       <span className="app-password-gate__eyebrow">PRIVATE SPACE</span>
-      <h2 id="app-password-title">进入 {appName}</h2>
-      <p>这是一个私密空间。输入密码后，才能查看其中的动态和聊天内容。</p>
+      <h2 id="app-password-title">{appName}</h2>
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -147,7 +146,7 @@ function AppPasswordGate({
           pattern="[0-9]*"
           autoComplete="off"
           maxLength={digits}
-          placeholder={`请输入 ${digits} 位密码`}
+          placeholder="请输入密码"
           aria-label={`${appName}密码`}
           value={value}
           onChange={(event) =>
