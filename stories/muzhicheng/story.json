@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 17,
+  "revision": 18,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -27,6 +27,15 @@
     {
       "id": "threads",
       "name": "Threads",
+      "installed": true,
+      "visible": false,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
+    {
+      "id": "twitter",
+      "name": "X",
       "installed": true,
       "visible": false,
       "dock": false,
