@@ -21,6 +21,7 @@ import {
 import { useSkinState } from "../skinState";
 import { RichText } from "../RichText";
 import { Avatar, Media, meta } from "./shared";
+import { XAvatar, xAccountForSender } from "./x-account";
 import type { Item, UiValue } from "../schema";
 import "./social-details.css";
 export const socialDetailApps = new Set(["twitter", "weibo"]);
@@ -35,7 +36,8 @@ export function SocialDetail(p: {
   onUi?: (key: string, value: UiValue) => void;
 }) {
   const { item } = p,
-    weibo = p.app === "weibo";
+    weibo = p.app === "weibo",
+    xAccount = weibo ? null : xAccountForSender(item.sender, item.meta.handle || "");
   const [liked, setLiked] = useSkinState<boolean>(p, "liked-" + item.id, false),
     [saved, setSaved] = useSkinState<boolean>(p, "saved-" + item.id, false),
     [followed, setFollowed] = useSkinState<boolean>(
@@ -105,10 +107,7 @@ export function SocialDetail(p: {
     <div
       className={
         "app-post-detail " +
-        (weibo
-          ? "weibo-post-detail"
-          : "x-post-detail" +
-            (p.ui?.["x-dark"] !== false ? " x-reference-dark" : ""))
+        weibo ? "weibo-post-detail" : "x-post-detail"
       }
     >
       <header className="post-detail-nav">
@@ -125,13 +124,17 @@ export function SocialDetail(p: {
       </header>
       <div className="post-detail-scroll">
         <div className="post-detail-author">
-          <Avatar name={item.sender} src={item.avatar} />
+          {weibo ? (
+            <Avatar name={item.sender} src={item.avatar} />
+          ) : (
+            <XAvatar name={item.sender} handle={item.meta.handle || ""} src={item.avatar} />
+          )}
           <div>
-            <strong>{item.sender || "用户"}</strong>
+            <strong>{weibo ? item.sender || "用户" : xAccount?.displayName || item.sender || "用户"}</strong>
             <small>
               {weibo
                 ? item.time + " " + meta(item, "location")
-                : meta(item, "handle", item.sender ? "@" + item.sender : "")}
+                : xAccount?.handle || meta(item, "handle", item.sender ? "@" + item.sender : "")}
             </small>
           </div>
           {weibo ? (
@@ -215,9 +218,9 @@ export function SocialDetail(p: {
                 body = hasName ? c.slice(split + 1) : c;
               return (
                 <article key={index} className="post-detail-comment">
-                  <Avatar name={name} />
+                  {weibo ? <Avatar name={name} /> : <XAvatar name={name} />}
                   <div>
-                    <strong>{name}</strong>
+                    <strong>{weibo ? name : xAccountForSender(name).displayName}</strong>
                     <p>{body}</p>
                     <div className="post-comment-actions">
                       <button
@@ -255,7 +258,7 @@ export function SocialDetail(p: {
           submit();
         }}
       >
-        <Avatar name={p.owner || "机主"} />
+        {weibo ? <Avatar name={p.owner || "机主"} /> : <XAvatar name={p.owner || "机主"} />}
         <input
           aria-label="回复帖子"
           placeholder={
