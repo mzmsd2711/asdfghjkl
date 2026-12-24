@@ -1,13 +1,22 @@
 import {
+  BadgePercent,
+  ChevronLeft,
+  Clock3,
   Home,
   MapPin,
+  MoreHorizontal,
   Receipt,
+  RefreshCw,
+  Search,
   ShoppingBag,
+  ShoppingCart,
   Star,
   Ticket,
   Truck,
   Utensils,
+  UserRound,
   Wallet,
+  Zap,
 } from "lucide-react";
 import { useState } from "react";
 import {
@@ -173,74 +182,295 @@ export function TaobaoSkin(p: Props) {
     </div>
   );
 }
+const deliveryMerchants = [
+  {
+    id: "cold-noodles",
+    name: "猫猫爱吃烤冷面·火鸡面·炸串",
+    emoji: "🍢",
+    tone: "warm",
+    sales: "月售4000+",
+    kitchen: "明厨亮灶",
+    starting: "35",
+    fee: "5.9",
+    distance: "3.5km",
+    eta: "23分钟",
+    rating: "4.6",
+    note: "刚刚有用户看过 · 最近30分钟34人看过",
+    coupons: ["满28减10", "满38减12", "学生减0.1"],
+  },
+  {
+    id: "haidilao-rice",
+    name: "海底捞·拌饭（北京望京万象店）",
+    emoji: "🍚",
+    tone: "rice",
+    sales: "月售1000+",
+    kitchen: "无堂食·无明厨亮灶",
+    starting: "20",
+    fee: "1.9",
+    distance: "2.7km",
+    eta: "22分钟",
+    rating: "4.7",
+    note: "招牌烤牛肉拌饭 · 黑鸭味很好吃啊！",
+    coupons: ["满20减8.5", "满28减11.5"],
+  },
+  {
+    id: "kfc-ad",
+    name: "肯德基铁板鱿鱼鸡腿堡",
+    emoji: "🍔",
+    tone: "red",
+    ad: true,
+    sales: "跨年鱿鱼派对吃鱿鱼堡",
+    kitchen: "风味浓郁，过瘾满足",
+    starting: "41.9",
+    fee: "0",
+    distance: "",
+    eta: "",
+    rating: "",
+    note: "神抢手5件套41.9元起",
+    coupons: [],
+  },
+  {
+    id: "sushi",
+    name: "臻品和牛·sushi食堂（望京店）",
+    emoji: "🍣",
+    tone: "sushi",
+    sales: "月售900+",
+    kitchen: "明厨亮灶",
+    starting: "30",
+    fee: "0",
+    distance: "2.9km",
+    eta: "38分钟",
+    rating: "4.8",
+    note: "最近24小时277人看过",
+    coupons: ["满28减11", "满38减13", "新客减2"],
+  },
+  {
+    id: "hotpot",
+    name: "海底捞下饭火锅菜（望京万象店）",
+    emoji: "🍲",
+    tone: "hotpot",
+    sales: "月售3000+",
+    kitchen: "无堂食·无明厨亮灶",
+    starting: "15",
+    fee: "0",
+    distance: "2.7km",
+    eta: "22分钟",
+    rating: "4.8",
+    note: "招牌锅底 · 今日人气好店",
+    coupons: ["满20减8", "满28减11"],
+  },
+  {
+    id: "wei-noodles",
+    name: "魏家凉皮（旺角广场店）",
+    emoji: "🥙",
+    tone: "green",
+    sales: "月售7000+",
+    kitchen: "堂食店·无明厨亮灶",
+    starting: "25",
+    fee: "3.7",
+    distance: "1.4km",
+    eta: "20分钟",
+    rating: "4.6",
+    note: "朝阳区三鲜米线排行榜第1名",
+    coupons: ["满28减10", "满38减12"],
+  },
+  {
+    id: "banjiang",
+    name: "拌将麻辣拌·麻辣烫（望京西店）",
+    emoji: "🥘",
+    tone: "spicy",
+    sales: "月售3000+",
+    kitchen: "堂食店·明厨亮灶",
+    starting: "20",
+    fee: "1.3",
+    distance: "891m",
+    eta: "20分钟",
+    rating: "4.9",
+    note: "近期96人好评 · 最近24小时685人看过",
+    coupons: ["满28减11", "满38减14", "新客减1"],
+  },
+  {
+    id: "fried-chicken",
+    name: "临榆炸鸡腿（阜通地铁站店）",
+    emoji: "🍗",
+    tone: "chicken",
+    sales: "月售4000+",
+    kitchen: "无明厨亮灶",
+    starting: "20",
+    fee: "1.7",
+    distance: "2.0km",
+    eta: "20分钟",
+    rating: "4.8",
+    note: "望京炸鸡炸物商家排行榜第1名",
+    coupons: ["满28减11", "满38减13", "收藏领2元券"],
+  },
+  {
+    id: "tea",
+    name: "沪上阿姨·精选茶饮（东湖渠店）",
+    emoji: "🧋",
+    tone: "tea",
+    sales: "月售2000+",
+    kitchen: "无堂食·无明厨亮灶",
+    starting: "22",
+    fee: "0",
+    distance: "2.4km",
+    eta: "20分钟",
+    rating: "4.4",
+    note: "精选好店 · 大众点评高分店铺",
+    coupons: ["满28减8", "收藏领8折券"],
+  },
+] as const;
+
 export function DeliverySkin(p: Props) {
-  const { tab, setTab, q, setQ, items } = useContent(p, "商家");
-  const list = items.filter((i) =>
-    tab === "订单" ? i.folder === "订单" : i.folder !== "订单",
+  const [query, setQuery] = useState("");
+  const [quick, setQuick] = useState("20分钟");
+  const [market, setMarket] = useState("附近商家");
+  const filtered = deliveryMerchants.filter((shop) =>
+    (shop.name + shop.note + shop.kitchen).toLowerCase().includes(query.trim().toLowerCase()),
   );
   return (
     <div className="catalog-skin delivery-ui">
-      <Header p={p} />
-      <div className="delivery-location">
-        <MapPin size={18} />
-        <strong>{meta(items[0], "address", "作品配送地址")}</strong>
-      </div>
-      <SearchBox value={q} set={setQ} placeholder="搜索商家或订单" />
-      <div className="catalog-scroll">
-        {tab === "商家"
-          ? list.map((i) => (
-              <button
-                className="delivery-merchant"
-                key={i.id}
-                onClick={() => p.onItem(i)}
-              >
-                <Media item={i} />
-                <div>
-                  <h3>{i.title}</h3>
-                  <p>
-                    <Star size={12} />
-                    {meta(i, "rating", "—")}
-                    <span>{meta(i, "duration")}</span>
-                  </p>
-                  <small>{i.body.split("\n")[0]}</small>
-                  <strong>¥ {meta(i, "price", "—")}</strong>
-                </div>
-              </button>
-            ))
-          : list.map((i) => (
-              <button
-                className="delivery-order"
-                key={i.id}
-                onClick={() => p.onItem(i)}
-              >
+      <header className="delivery-searchbar">
+        <button className="delivery-back" aria-label="返回桌面" onClick={p.onBack}>
+          <ChevronLeft size={25} />
+        </button>
+        <label className="delivery-searchbox">
+          <Search size={17} />
+          <input
+            aria-label="搜索附近商家"
+            placeholder="搜索附近美食、商家"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          {query && (
+            <button
+              type="button"
+              className="delivery-clear"
+              aria-label="清除搜索"
+              onClick={() => setQuery("")}
+            >
+              ×
+            </button>
+          )}
+          <button type="button" className="delivery-search-submit" onClick={() => setQuery(query.trim())}>
+            搜索
+          </button>
+        </label>
+      </header>
+
+      <div className="delivery-scroll">
+        <div className="delivery-fast-strip">
+          <span className="delivery-fast-label"><Zap size={13} fill="currentColor" /> 极速送达</span>
+          <span>这些商家 <b>20分钟</b> 送达</span>
+          <span className="delivery-fast-action">马上点 <ChevronLeft size={13} /></span>
+        </div>
+
+        <div className="delivery-market-switch">
+          <button
+            className={market === "附近商家" ? "selected" : ""}
+            onClick={() => setMarket("附近商家")}
+          >
+            附近商家
+          </button>
+          <button
+            className={market === "特价外卖" ? "selected" : ""}
+            onClick={() => setMarket("特价外卖")}
+          >
+            特价外卖
+          </button>
+          <span className="delivery-one-tap"><BadgePercent size={13} /> 一键下单</span>
+        </div>
+
+        <div className="delivery-quick-filters">
+          {["20分钟", "必点榜", "堂食店", "神券商家", "品质优选"].map((label) => (
+            <button
+              key={label}
+              className={quick === label ? "selected" : ""}
+              onClick={() => setQuick(label)}
+            >
+              {label === "必点榜" && <Star size={12} fill="currentColor" />}
+              {label === "神券商家" && <Ticket size={12} />}
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="delivery-list-heading">
+          <strong>{market}</strong>
+          <span>综合排序⌄　筛选☷</span>
+        </div>
+
+        {filtered.map((shop) =>
+          shop.ad ? (
+            <article className="delivery-ad-card" key={shop.id}>
+              <div className={"delivery-shop-art " + shop.tone}>
+                <span className="delivery-food-emoji">{shop.emoji}</span>
+                <small>新品上市</small>
+                <b>广告</b>
+              </div>
+              <div className="delivery-ad-copy">
+                <small>品质优选 · 品牌活动</small>
+                <h3>{shop.name}</h3>
+                <p>{shop.sales}</p>
+                <strong>{shop.note}</strong>
+                <span className="delivery-ad-cta">去下单</span>
+              </div>
+            </article>
+          ) : (
+            <article className="delivery-shop-card" key={shop.id}>
+              <div className={"delivery-shop-art " + shop.tone}>
+                <span className="delivery-food-emoji">{shop.emoji}</span>
+                <small>{shop.id === "cold-noodles" ? "爆汁烤冷面" : shop.id === "sushi" ? "品质优选" : "招牌推荐"}</small>
+              </div>
+              <div className="delivery-shop-main">
                 <header>
-                  <Utensils size={18} />
-                  <strong>{i.sender}</strong>
-                  <span>{meta(i, "status", "配送记录")}</span>
+                  <h3>{shop.name}</h3>
+                  <MoreHorizontal size={15} />
                 </header>
-                <section>
-                  <Media item={i} />
-                  <div>
-                    <strong>{i.title}</strong>
-                    <p>{i.body}</p>
-                    <small>{i.time}</small>
-                  </div>
-                  <b>¥ {meta(i, "price", "—")}</b>
-                </section>
-                <footer>
-                  <MapPin size={13} />
-                  {meta(i, "address")}
-                </footer>
-              </button>
-            ))}
-        <Empty items={list} />
+                <div className="delivery-shop-tags">
+                  <span>{shop.sales}</span>
+                  <span className="delivery-kitchen">{shop.kitchen}</span>
+                  <em>美团快送</em>
+                </div>
+                <div className="delivery-shop-price">
+                  <span>起送 ¥{shop.starting}</span>
+                  <span>{shop.fee === "0" ? "免配送费" : "配送约 ¥" + shop.fee}</span>
+                  <small>{shop.distance}　{shop.eta}</small>
+                </div>
+                <div className="delivery-shop-rating">
+                  <b>{shop.rating}分</b>
+                  <span>{shop.note}</span>
+                </div>
+                <div className="delivery-coupon-row">
+                  <strong>神券</strong>
+                  {shop.coupons.map((coupon) => <span key={coupon}>{coupon}</span>)}
+                </div>
+              </div>
+            </article>
+          ),
+        )}
+
+        {!filtered.length && (
+          <div className="delivery-no-results">
+            <Search size={30} />
+            <strong>没有找到相关商家</strong>
+            <span>试试其他关键词吧</span>
+          </div>
+        )}
+        <div className="delivery-scroll-end">—— 已经到底啦 ——</div>
       </div>
-      <Tabs
-        tabs={["商家", "订单"]}
-        value={tab}
-        set={setTab}
-        icons={[<Utensils />, <Receipt />]}
-      />
+
+      <div className="delivery-floating-cart" aria-hidden="true">
+        <ShoppingCart size={25} />
+        <i />
+      </div>
+
+      <nav className="delivery-bottom-tabs" aria-label="外卖导航">
+        <div className="selected"><span><Utensils size={20} /></span><small>外卖</small></div>
+        <div><span><Ticket size={20} /></span><small>神券</small></div>
+        <div><span><Receipt size={20} /></span><small>订单</small></div>
+        <div><span><UserRound size={20} /></span><small>我的</small></div>
+      </nav>
     </div>
   );
 }
