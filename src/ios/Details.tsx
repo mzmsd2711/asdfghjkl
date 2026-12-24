@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   ChevronLeft,
   MoreHorizontal,
@@ -26,15 +26,26 @@ export const nativeDetailApps = new Set([
 export function NativeDetail({
   app,
   item,
+  items = [],
+  onItemChange,
   back,
 }: {
   app: string;
   item: Item;
+  items?: Item[];
+  onItemChange?: (item: Item) => void;
   back: () => void;
 }) {
   const [favorite, setFavorite] = useState(item.favorite),
     [copied, setCopied] = useState(false),
     [call, setCall] = useState(false);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const photoIndex = items.findIndex((photo) => photo.id === item.id);
+  const canSwipe = app === "photos" && photoIndex >= 0 && items.length > 1 && !!onItemChange;
+  const changePhoto = (direction: -1 | 1) => {
+    const next = items[photoIndex + direction];
+    if (canSwipe && next) onItemChange?.(next);
+  };
   const media = safeMedia(item.media),
     name =
       app === "notes"
@@ -81,9 +92,44 @@ export function NativeDetail({
       )}
       {app === "photos" ? (
         <>
-          <div className="native-photo-stage">
+          <div
+            className="native-photo-stage"
+            role="group"
+            tabIndex={0}
+            aria-label={
+              canSwipe
+                ? `照片 ${photoIndex + 1} / ${items.length}，可左右滑动或使用方向键切换`
+                : item.title
+            }
+            onPointerDown={(event) => {
+              if (!canSwipe || event.button !== 0) return;
+              swipeStart.current = { x: event.clientX, y: event.clientY };
+            }}
+            onPointerUp={(event) => {
+              const start = swipeStart.current;
+              swipeStart.current = null;
+              if (!canSwipe || !start) return;
+              const dx = event.clientX - start.x;
+              const dy = event.clientY - start.y;
+              if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+              changePhoto(dx < 0 ? 1 : -1);
+            }}
+            onPointerCancel={() => {
+              swipeStart.current = null;
+            }}
+            onKeyDown={(event) => {
+              if (!canSwipe) return;
+              if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                changePhoto(-1);
+              } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                changePhoto(1);
+              }
+            }}
+          >
             {media ? (
-              <img src={media} alt={item.title} />
+              <img src={media} alt={item.title} draggable={false} />
             ) : (
               <div className="native-photo-caption">
                 <h2>{item.title}</h2>
@@ -101,7 +147,10 @@ export function NativeDetail({
             >
               <Heart fill={favorite ? "#007aff" : "none"} />
             </button>
-            <span>{copied ? "已复制" : item.title}</span>
+            <span>
+              {copied ? "已复制" : item.title}
+              {canSwipe ? ` · ${photoIndex + 1}/${items.length}` : ""}
+            </span>
           </footer>
         </>
       ) : app === "contacts" || app === "phone" ? (

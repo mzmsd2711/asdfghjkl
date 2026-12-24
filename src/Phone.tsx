@@ -1086,6 +1086,7 @@ function AppContent({
   work: Work;
 }) {
   const [detail, setDetail] = useState<Item | null>(null);
+  const [photoItems, setPhotoItems] = useState<Item[]>([]);
   const [thread, setThread] = useState("");
   const [tab, setTab] = useState(app.tabs[0]);
   const [q, setQ] = useState("");
@@ -1104,17 +1105,21 @@ function AppContent({
       : tab === app.tabs[0]
         ? shown
         : shown.filter((i) => i.folder === tab);
-  const read = (i: Item) => {
+  const read = (i: Item, collection?: Item[]) => {
     if (creator) {
       onEdit(i);
       return;
     }
     setDetail(i);
+    setPhotoItems(collection ?? []);
     if (!i.password || unlocks.includes(i.id)) onRead(i.id);
   };
   const chats = [...new Set(shown.map((i) => i.title))];
   const back = () => {
-    if (detail) setDetail(null);
+    if (detail) {
+      setDetail(null);
+      setPhotoItems([]);
+    }
     else if (thread) setThread("");
     else onBack();
   };
@@ -1200,6 +1205,7 @@ function AppContent({
               creator={creator}
               onRead={onRead}
               onItem={read}
+              onPhotoItem={(i, collection) => read(i, collection)}
               onAdd={onAdd}
               onBack={onBack}
               thread={thread}
@@ -1220,7 +1226,14 @@ function AppContent({
             />
           ) : nativeDetailApps.has(app.id) &&
             (!detail.password || unlocks.includes(detail.id)) ? (
-            <NativeDetail app={app.id} item={detail} back={back} />
+            <NativeDetail
+              key={detail.id}
+              app={app.id}
+              item={detail}
+              items={app.id === "photos" ? photoItems : []}
+              onItemChange={(next) => read(next, photoItems)}
+              back={back}
+            />
           ) : (
             <>
               <div className="app-nav">

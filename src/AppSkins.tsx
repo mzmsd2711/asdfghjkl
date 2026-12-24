@@ -43,6 +43,7 @@ export type SkinProps = {
   creator: boolean;
   onRead: (id: string) => void;
   onItem: (i: Item) => void;
+  onPhotoItem?: (i: Item, collection: Item[]) => void;
   onAdd: () => void;
   onBack: () => void;
   thread: string;

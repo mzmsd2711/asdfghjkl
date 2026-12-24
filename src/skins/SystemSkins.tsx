@@ -238,7 +238,9 @@ export function PhotosSkin(p: Props) {
                 <button
                   aria-label={`查看${i.title}`}
                   key={i.id}
-                  onClick={() => p.onItem(i)}
+                  onClick={() =>
+                    p.onPhotoItem ? p.onPhotoItem(i, list) : p.onItem(i)
+                  }
                 >
                   <Media item={i} />
                   {i.favorite && <Heart size={12} fill="white" />}

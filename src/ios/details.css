@@ -93,11 +93,23 @@
   display: grid;
   place-items: center;
   color: white;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  outline: none;
+}
+.ios18 .native-photo-stage:active {
+  cursor: grabbing;
 }
 .ios18 .native-photo-stage > img {
   width: 100%;
   max-height: 100%;
   object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 .ios18 .native-photo-caption {
   padding: 28px;
