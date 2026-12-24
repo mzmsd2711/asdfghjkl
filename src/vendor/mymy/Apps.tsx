@@ -637,6 +637,37 @@ export function MymyInstagram(p: SkinProps) {
     </div>
   );
 }
+function xAccount(item: Item) {
+  const identity = `${item.sender} ${item.meta.handle || ""}`.toLowerCase();
+  if (
+    identity.includes("csno1ll") ||
+    identity.includes("czmuhaha") ||
+    identity.includes("穆祉丞")
+  ) {
+    return { name: "CZMuhaha", handle: "CSno1LL", avatar: "white" };
+  }
+  if (
+    identity.includes("ferisrain") ||
+    identity.includes("ljw") ||
+    identity.includes("王橹杰")
+  ) {
+    return { name: "LJw", handle: "FerisRain", avatar: "black" };
+  }
+  return null;
+}
+
+function XAccountAvatar({ item }: { item: Item }) {
+  const account = xAccount(item);
+  if (!account) return <Avatar name={item.sender} src={item.avatar} />;
+  return (
+    <span
+      className={`catalog-avatar round x-account-avatar ${account.avatar}`}
+      role="img"
+      aria-label={`${account.name}头像`}
+    />
+  );
+}
+
 export function MymyX(p: SkinProps) {
   const [dark, setDark] = useSkinState<boolean>(p, "x-dark", true);
   const [tab, setTab] = useSkinState<string>(p, "mymyTab", "推荐"),
@@ -692,14 +723,17 @@ export function MymyX(p: SkinProps) {
         <div className="kzxfd">
           {p.items
             .filter((i) => (i.title + i.body).includes(query))
-            .map((i) => (
+            .map((i) => {
+              const account = xAccount(i);
+              const handle = account?.handle || (i.meta.handle || "user").replace(/^@/, "");
+              return (
               <article className="kzxt" key={i.id}>
-                <Avatar name={i.sender} src={i.avatar} />
+                <XAccountAvatar item={i} />
                 <div className="kzxb">
                   <div className="kzxn">
-                    <b>{i.sender}</b>
+                    <b>{account?.name || i.sender}</b>
                     <small>
-                      @{i.meta.handle || "user"} · {i.time.slice(-5)}
+                      @{handle} · {i.time.slice(-5)}
                     </small>
                     <em>
                       <MoreHorizontal size={18} />
@@ -770,7 +804,8 @@ export function MymyX(p: SkinProps) {
                   </div>
                 </div>
               </article>
-            ))}
+              );
+            })}
           {!p.items.length && <Blank />}
         </div>
         <nav className="kzxnav">
