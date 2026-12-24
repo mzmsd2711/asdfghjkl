@@ -5169,6 +5169,12 @@
 .orders-merchant-logo.tea { background: linear-gradient(145deg, #f7d7df, #c87892); }
 .orders-merchant-logo.yellow { background: linear-gradient(145deg, #f7d83d, #b78616); }
 .orders-merchant-logo.green { background: linear-gradient(145deg, #c7dfb0, #5d9863); }
+.orders-merchant-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .orders-merchant-info {
   display: flex;
   flex: 1;
@@ -5244,6 +5250,12 @@
 .orders-product-art span {
   font-size: 37px;
   filter: drop-shadow(0 2px 2px #5c341e22);
+}
+.orders-product-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .orders-product-art.spicy { background: linear-gradient(145deg, #ffdba1, #e8783c); }
 .orders-product-art.mango { background: linear-gradient(145deg, #fff1c4, #f2c46a); }
