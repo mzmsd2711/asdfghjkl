@@ -25,7 +25,7 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { download } from "../io";
 import { safeMedia, type Item } from "../schema";
 import {
@@ -202,33 +202,145 @@ export function ContactsSkin(p: Props) {
     </div>
   );
 }
+// UI-only gate for the simulated album. The public repository still exposes image assets.
+const PRIVATE_ALBUM_FOLDER = "已隐藏";
+const PRIVATE_ALBUM_PASSWORD_SHA256 =
+  "0d866ba9f9fd0f2cbb2134daf52356d2021a3686352d5c19d967305bf9e4bbdc";
+
 export function PhotosSkin(p: Props) {
   const { tab, setTab, q, setQ, items } = useContent(p, "图库");
   const [album, setAlbum] = useState("");
-  const list =
-    tab === "收藏"
-      ? items.filter((i) => i.favorite)
+  const [privateAlbumOpen, setPrivateAlbumOpen] = useState(false);
+  const [privatePin, setPrivatePin] = useState("");
+  const [privateError, setPrivateError] = useState("");
+  const isPrivateAlbum = album === PRIVATE_ALBUM_FOLDER;
+  const privateItems = items.filter((i) => i.folder === PRIVATE_ALBUM_FOLDER);
+  const publicItems = items.filter((i) => i.folder !== PRIVATE_ALBUM_FOLDER);
+  const privateCount = p.items.filter(
+    (i) => i.folder === PRIVATE_ALBUM_FOLDER,
+  ).length;
+  const list = isPrivateAlbum
+    ? privateAlbumOpen || p.creator
+      ? privateItems
+      : []
+    : tab === "收藏"
+      ? publicItems.filter((i) => i.favorite)
       : album
-        ? items.filter((i) => (i.folder || "未分类") === album)
-        : items;
+        ? publicItems.filter((i) => (i.folder || "未分类") === album)
+        : publicItems;
+
+  const openPrivateAlbum = () => {
+    setAlbum(PRIVATE_ALBUM_FOLDER);
+    setPrivateAlbumOpen(p.creator);
+    setPrivatePin("");
+    setPrivateError("");
+    setQ("");
+  };
+  const leaveAlbum = () => {
+    setAlbum("");
+    setPrivateAlbumOpen(false);
+    setPrivatePin("");
+    setPrivateError("");
+    setQ("");
+  };
+  const unlockPrivateAlbum = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    try {
+      const digest = await window.crypto.subtle.digest(
+        "SHA-256",
+        new TextEncoder().encode(privatePin),
+      );
+      const hash = Array.from(new Uint8Array(digest), (byte) =>
+        byte.toString(16).padStart(2, "0"),
+      ).join("");
+      if (hash === PRIVATE_ALBUM_PASSWORD_SHA256) {
+        setPrivateAlbumOpen(true);
+        setPrivatePin("");
+        setPrivateError("");
+      } else {
+        setPrivatePin("");
+        setPrivateError("密码不正确，请重试");
+      }
+    } catch {
+      setPrivateError("暂时无法验证密码，请刷新后重试");
+    }
+  };
+
   return (
     <div className="catalog-skin native-photos">
       <Header p={p} />
       <div className="catalog-scroll">
+        {album && (
+          <div className="photo-album-toolbar">
+            <button onClick={leaveAlbum}>
+              <ChevronLeft size={18} />
+              相簿
+            </button>
+            {isPrivateAlbum && privateAlbumOpen && !p.creator && (
+              <button
+                onClick={() => {
+                  setPrivateAlbumOpen(false);
+                  setPrivatePin("");
+                  setPrivateError("");
+                }}
+              >
+                <LockKeyhole size={14} />
+                锁定
+              </button>
+            )}
+          </div>
+        )}
         <h1>{album || tab}</h1>
         {tab === "相簿" && !album ? (
           <div className="album-grid">
-            {groupItems(items, "未分类").map((g) => (
+            {groupItems(publicItems, "未分类").map((g) => (
               <button key={g} onClick={() => setAlbum(g)}>
                 <Media
-                  item={items.find((i) => (i.folder || "未分类") === g)!}
+                  item={publicItems.find((i) => (i.folder || "未分类") === g)!}
                 />
                 <strong>{g}</strong>
                 <small>
-                  {items.filter((i) => (i.folder || "未分类") === g).length} 项
+                  {publicItems.filter((i) => (i.folder || "未分类") === g).length} 项
                 </small>
               </button>
             ))}
+            <button
+              className="private-album-card"
+              aria-label="打开已隐藏相簿"
+              onClick={openPrivateAlbum}
+            >
+              <span className="private-album-cover">
+                <LockKeyhole size={30} />
+              </span>
+              <strong>已隐藏</strong>
+              <small>{privateCount} 项 · 需要密码</small>
+            </button>
+          </div>
+        ) : isPrivateAlbum && !privateAlbumOpen && !p.creator ? (
+          <div className="private-album-lock">
+            <span className="private-album-lock-icon">
+              <LockKeyhole size={30} />
+            </span>
+            <h2>已隐藏相簿</h2>
+            <p>此相簿已锁定。输入密码以查看照片。</p>
+            <form onSubmit={unlockPrivateAlbum}>
+              <input
+                aria-label="已隐藏相簿密码"
+                type="password"
+                inputMode="numeric"
+                autoComplete="off"
+                maxLength={4}
+                placeholder="输入四位密码"
+                value={privatePin}
+                onChange={(event) =>
+                  setPrivatePin(event.target.value.replace(/\D/g, "").slice(0, 4))
+                }
+              />
+              <button type="submit" disabled={privatePin.length !== 4}>
+                解锁
+              </button>
+            </form>
+            <small className="private-album-error">{privateError}</small>
           </div>
         ) : (
           <>
@@ -248,16 +360,23 @@ export function PhotosSkin(p: Props) {
               ))}
             </div>
             <p className="media-count">{list.length} 个项目</p>
+            <Empty
+              items={list}
+              label={
+                isPrivateAlbum
+                  ? "暂无照片，之后可以把照片移入这里"
+                  : "暂无内容"
+              }
+            />
           </>
         )}
-        <Empty items={list} />
       </div>
       <Tabs
         tabs={["图库", "相簿", "收藏"]}
         value={tab}
         set={(t) => {
           setTab(t);
-          setAlbum("");
+          leaveAlbum();
         }}
         icons={[<Image />, <Folder />, <Heart />]}
       />
