@@ -215,14 +215,19 @@ export function PhotosSkin(p: Props) {
   const [privateError, setPrivateError] = useState("");
   const photoScrollRef = useRef<HTMLDivElement>(null);
   const isPrivateAlbum = album === PRIVATE_ALBUM_FOLDER;
-  const privateItems = items
-    .filter((i) => i.folder === PRIVATE_ALBUM_FOLDER)
-    .sort(
-      (a, b) =>
-        Number(a.id.replace(/\\D/g, "")) -
-        Number(b.id.replace(/\\D/g, "")),
-    );
-  const publicItems = items.filter((i) => i.folder !== PRIVATE_ALBUM_FOLDER);
+  const photoOrder = (item: Item) => {
+    const value = Number(item.id.slice(item.id.lastIndexOf("-") + 1));
+    return Number.isFinite(value) ? value : 0;
+  };
+  const orderedItems = [...items].sort(
+    (a, b) => photoOrder(a) - photoOrder(b),
+  );
+  const privateItems = orderedItems.filter(
+    (i) => i.folder === PRIVATE_ALBUM_FOLDER,
+  );
+  const publicItems = orderedItems.filter(
+    (i) => i.folder !== PRIVATE_ALBUM_FOLDER,
+  );
   const privateCount = p.items.filter(
     (i) => i.folder === PRIVATE_ALBUM_FOLDER,
   ).length;
@@ -236,15 +241,15 @@ export function PhotosSkin(p: Props) {
         ? publicItems.filter((i) => (i.folder || "未分类") === album)
         : publicItems;
 
-  // Keep the newest hidden photos at the bottom, like an iOS album.
-  // Opening or unlocking the album starts at the bottom; older photos are above.
+  // Match iOS Photos: newest images sit at the bottom in every collection.
+  // Opening the library, a regular month album, Favorites, or Hidden starts at the newest end.
   useEffect(() => {
-    if (!isPrivateAlbum || (!privateAlbumOpen && !p.creator)) return;
+    if (isPrivateAlbum && !privateAlbumOpen && !p.creator) return;
     const scrollElement = photoScrollRef.current;
     if (scrollElement) {
       scrollElement.scrollTop = scrollElement.scrollHeight;
     }
-  }, [isPrivateAlbum, privateAlbumOpen, p.creator, list.length]);
+  }, [album, tab, isPrivateAlbum, privateAlbumOpen, p.creator]);
 
   const openPrivateAlbum = () => {
     setAlbum(PRIVATE_ALBUM_FOLDER);
