@@ -64,6 +64,11 @@ import {
 } from "./schema";
 import { dispatch, choose, visible, advance } from "./engine";
 import { db } from "./persistence";
+
+const APP_ENTRY_PASSCODES: Record<string, string> = {
+  threads: "071116",
+  twitter: "0108",
+};
 export function AppIcon({
   id,
   name,
@@ -100,6 +105,72 @@ export function AppIcon({
     </span>
   );
 }
+function AppPasswordGate({
+  appName,
+  digits,
+  value,
+  error,
+  onChange,
+  onUnlock,
+  onCancel,
+}: {
+  appName: string;
+  digits: number;
+  value: string;
+  error: string;
+  onChange: (value: string) => void;
+  onUnlock: () => void;
+  onCancel: () => void;
+}) {
+  return (
+    <section
+      className="app-password-gate"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="app-password-title"
+    >
+      <div className="app-password-gate__mark">
+        <LockKeyhole size={29} strokeWidth={1.8} />
+      </div>
+      <span className="app-password-gate__eyebrow">PRIVATE SPACE</span>
+      <h2 id="app-password-title">进入 {appName}</h2>
+      <p>这是一个私密空间。输入密码后，才能查看其中的动态和聊天内容。</p>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          onUnlock();
+        }}
+      >
+        <input
+          type="password"
+          inputMode="numeric"
+          pattern="[0-9]*"
+          autoComplete="off"
+          maxLength={digits}
+          placeholder={`请输入 ${digits} 位密码`}
+          aria-label={`${appName}密码`}
+          value={value}
+          onChange={(event) =>
+            onChange(event.target.value.replace(/\\D/g, "").slice(0, digits))
+          }
+        />
+        <span className="app-password-gate__error" role="status">
+          {error}
+        </span>
+        <button type="submit" disabled={value.length !== digits}>
+          解锁
+        </button>
+      </form>
+      <button
+        type="button"
+        className="app-password-gate__cancel"
+        onClick={onCancel}
+      >
+        返回桌面
+      </button>
+    </section>
+  );
+}
 type PhoneProps = Omit<Parameters<typeof PhoneRuntime>[0], "deviceLayout">;
 export function Phone(props: PhoneProps) {
   const deviceLayout = useDeviceLayout(props.work, props.creator);
@@ -133,6 +204,9 @@ function PhoneRuntime({
   onRuntime?: (s: Runtime) => void;
 }) {
   const [app, setApp] = useState("");
+  const [appPasswordValue, setAppPasswordValue] = useState("");
+  const [appPasswordError, setAppPasswordError] = useState("");
+  const [appPasswordVerifiedFor, setAppPasswordVerifiedFor] = useState("");
   const [homeRequest, setHomeRequest] = useState(0);
   const [locked, setLocked] = useState(!creator);
   const [showIntro, setShowIntro] = useState(!creator);
@@ -292,6 +366,10 @@ function PhoneRuntime({
   };
   const captureApp = () => {
     if (!app) return;
+    if (APP_ENTRY_PASSCODES[app]) {
+      appSnapshots.current.delete(app);
+      return;
+    }
     const current = shell.current?.querySelector<HTMLElement>(".app-screen");
     if (!current) return;
     const snapshot = current.cloneNode(true) as HTMLElement;
@@ -311,6 +389,10 @@ function PhoneRuntime({
   };
   const open = (id: string) => {
     if (!work.apps.some((a) => a.id === id && a.installed)) return;
+    setAppPasswordValue("");
+    setAppPasswordError("");
+    setAppPasswordVerifiedFor("");
+    if (APP_ENTRY_PASSCODES[id]) appSnapshots.current.delete(id);
     setApp(id);
     setKeyboard(false);
     setRecent((v) => [id, ...v.filter((a) => a !== id)].slice(0, 8));
@@ -331,9 +413,28 @@ function PhoneRuntime({
       setPinOpen(true);
     }
   };
+  const unlockApp = () => {
+    const expected = APP_ENTRY_PASSCODES[app];
+    if (!expected) return;
+    if (appPasswordValue === expected) {
+      setAppPasswordVerifiedFor(app);
+      setAppPasswordValue("");
+      setAppPasswordError("");
+    } else {
+      setAppPasswordValue("");
+      setAppPasswordError("密码不正确，请重试");
+    }
+  };
   useEffect(() => {
     if (app && !work.apps.some((a) => a.id === app && a.installed)) setApp("");
   }, [app, work.apps]);
+  useEffect(() => {
+    if (!app) {
+      setAppPasswordVerifiedFor("");
+      setAppPasswordValue("");
+      setAppPasswordError("");
+    }
+  }, [app]);
   const displayTime = creator ? work.phone.time : s.time || work.phone.time;
   const plugin = getApp(app);
   useEffect(() => {
@@ -524,8 +625,19 @@ function PhoneRuntime({
                 creator={creator}
                 origin={launchOrigin}
               >
-                <AppContent
-                  app={plugin}
+                {APP_ENTRY_PASSCODES[app] && appPasswordVerifiedFor !== app ? (
+                  <AppPasswordGate
+                    appName={work.apps.find((a) => a.id === app)?.name ?? plugin.name}
+                    digits={APP_ENTRY_PASSCODES[app].length}
+                    value={appPasswordValue}
+                    error={appPasswordError}
+                    onChange={setAppPasswordValue}
+                    onUnlock={unlockApp}
+                    onCancel={() => setApp("")}
+                  />
+                ) : (
+                  <AppContent
+                    app={plugin}
                   name={
                     work.apps.find((a) => a.id === app)?.name ?? plugin.name
                   }
@@ -557,8 +669,9 @@ function PhoneRuntime({
                       ),
                     );
                   }}
-                  work={work}
-                />
+                    work={work}
+                  />
+                )}
               </AppWindow>
             ) : (
               <HomeLauncher
@@ -889,6 +1002,7 @@ function PhoneRuntime({
                 {recent
                   .filter(
                     (id) =>
+                      !APP_ENTRY_PASSCODES[id] &&
                       installedApps.some((a) => a.id === id) &&
                       appSnapshots.current.has(id),
                   )
