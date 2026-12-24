@@ -628,3 +628,23 @@
   width: 25px;
   height: 25px;
 }
+
+
+/* X account avatar defaults: solid white for CZMuhaha, solid black for LJw. */
+.mymy-ui .kzxt > .x-account-avatar {
+  display: block;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.mymy-ui .kzxt > .x-account-avatar.white {
+  background: #fff;
+  border: 1px solid #aeb4b9;
+}
+.mymy-ui .kzxt > .x-account-avatar.black {
+  background: #000;
+  border: 1px solid #7b858d;
+}
