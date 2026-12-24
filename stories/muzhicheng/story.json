@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 16,
+  "revision": 17,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -5215,6 +5215,16 @@
         "folder": "七月"
       },
       {
+        "id": "album-534",
+        "title": "照片",
+        "body": "",
+        "time": "2026年8月",
+        "sender": "穆祉丞",
+        "kind": "image",
+        "media": "./images/album-534.jpg",
+        "folder": "已隐藏"
+      },
+      {
         "id": "album-537",
         "title": "照片",
         "body": "",
@@ -5245,6 +5255,16 @@
         "folder": "八月"
       },
       {
+        "id": "album-541",
+        "title": "照片",
+        "body": "",
+        "time": "2026年8月",
+        "sender": "穆祉丞",
+        "kind": "image",
+        "media": "./images/album-541.jpg",
+        "folder": "已隐藏"
+      },
+      {
         "id": "album-542",
         "title": "照片",
         "body": "",
@@ -5253,6 +5273,16 @@
         "kind": "image",
         "media": "./images/album-542.jpg",
         "folder": "八月"
+      },
+      {
+        "id": "album-550",
+        "title": "照片",
+        "body": "",
+        "time": "2026年8月",
+        "sender": "穆祉丞",
+        "kind": "image",
+        "media": "./images/album-550.jpg",
+        "folder": "已隐藏"
       },
       {
         "id": "album-553",
@@ -5273,6 +5303,16 @@
         "kind": "image",
         "media": "./images/album-558.jpg",
         "folder": "八月"
+      },
+      {
+        "id": "album-559",
+        "title": "照片",
+        "body": "",
+        "time": "2026年8月",
+        "sender": "穆祉丞",
+        "kind": "image",
+        "media": "./images/album-559.jpg",
+        "folder": "已隐藏"
       },
       {
         "id": "album-560",
@@ -5333,6 +5373,16 @@
         "kind": "image",
         "media": "./images/album-577.jpg",
         "folder": "八月"
+      },
+      {
+        "id": "album-580",
+        "title": "照片",
+        "body": "",
+        "time": "2026年8月",
+        "sender": "穆祉丞",
+        "kind": "image",
+        "media": "./images/album-580.jpg",
+        "folder": "已隐藏"
       },
       {
         "id": "album-583",
@@ -5423,6 +5473,16 @@
         "kind": "image",
         "media": "./images/album-598.jpg",
         "folder": "八月"
+      },
+      {
+        "id": "album-600",
+        "title": "照片",
+        "body": "",
+        "time": "2026年8月",
+        "sender": "穆祉丞",
+        "kind": "image",
+        "media": "./images/album-600.jpg",
+        "folder": "已隐藏"
       },
       {
         "id": "album-602",
