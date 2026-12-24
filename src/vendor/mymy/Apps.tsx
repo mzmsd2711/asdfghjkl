@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import type { SkinProps } from "../../AppSkins";
 import { Avatar, Media } from "../../skins/shared";
+import { XAvatar, xAccountForSender } from "../../skins/x-account";
 import { useSkinState } from "../../skinState";
 import { makeItem, type Item } from "../../schema";
 import "./ui.css";
@@ -637,37 +638,6 @@ export function MymyInstagram(p: SkinProps) {
     </div>
   );
 }
-function xAccount(item: Item) {
-  const identity = `${item.sender} ${item.meta.handle || ""}`.toLowerCase();
-  if (
-    identity.includes("csno1ll") ||
-    identity.includes("czmuhaha") ||
-    identity.includes("穆祉丞")
-  ) {
-    return { name: "CZMuhaha", handle: "CSno1LL", avatar: "white" };
-  }
-  if (
-    identity.includes("ferisrain") ||
-    identity.includes("ljw") ||
-    identity.includes("王橹杰")
-  ) {
-    return { name: "LJw", handle: "FerisRain", avatar: "black" };
-  }
-  return null;
-}
-
-function XAccountAvatar({ item }: { item: Item }) {
-  const account = xAccount(item);
-  if (!account) return <Avatar name={item.sender} src={item.avatar} />;
-  return (
-    <span
-      className={`catalog-avatar round x-account-avatar ${account.avatar}`}
-      role="img"
-      aria-label={`${account.name}头像`}
-    />
-  );
-}
-
 export function MymyX(p: SkinProps) {
   const [dark, setDark] = useSkinState<boolean>(p, "x-dark", true);
   const [tab, setTab] = useSkinState<string>(p, "mymyTab", "推荐"),
@@ -724,17 +694,16 @@ export function MymyX(p: SkinProps) {
           {p.items
             .filter((i) => (i.title + i.body).includes(query))
             .map((i) => {
-              const account = xAccount(i);
-              const handle = account?.handle || (i.meta.handle || "user").replace(/^@/, "");
+              const account = xAccountForSender(i.sender, i.meta.handle || "");
               return (
-              <article className="kzxt" key={i.id}>
-                <XAccountAvatar item={i} />
-                <div className="kzxb">
-                  <div className="kzxn">
-                    <b>{account?.name || i.sender}</b>
-                    <small>
-                      @{handle} · {i.time.slice(-5)}
-                    </small>
+                <article className="kzxt" key={i.id}>
+                  <XAvatar name={i.sender} handle={i.meta.handle || ""} src={i.avatar} />
+                  <div className="kzxb">
+                    <div className="kzxn">
+                      <b>{account.displayName}</b>
+                      <small>
+                        {account.handle} · {i.time.slice(-5)}
+                      </small>
                     <em>
                       <MoreHorizontal size={18} />
                     </em>
@@ -802,8 +771,8 @@ export function MymyX(p: SkinProps) {
                       <Share />
                     </button>
                   </div>
-                </div>
-              </article>
+                  </div>
+                </article>
               );
             })}
           {!p.items.length && <Blank />}
