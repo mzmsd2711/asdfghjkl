@@ -37,7 +37,7 @@ export function XAvatar({
   if (account.avatarTone) {
     return (
       <span
-        className={`x-account-avatar x-account-avatar--${account.avatarTone}`}
+        className={`catalog-avatar round x-account-avatar ${account.avatarTone}`}
         role="img"
         aria-label={account.displayName}
       />
