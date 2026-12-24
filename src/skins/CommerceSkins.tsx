@@ -338,13 +338,18 @@ const deliveryMerchants: DeliveryMerchant[] = [
   },
 ];
 
+const teaYanseLogo = "data:image/webp;base64,UklGRugEAABXRUJQVlA4INwEAADwGACdASpgAGAAPp0+m0mloyIhK5J94LATiWZpZVYlLoVDME9Umi0MjxPelv5jKaArS1fD/oOJmY5EczTvJt9V+wQxk29OaXI9459A67cVAeVDcdASbnETPn9XZEBCwOToUXr1YbI9tRZgsdyfqCW5g1T7uh6YiXPS2nt8BrOjPO3x9pquSOCFl1swrAlkqQS00mnBkndBZhbevJ2fZVKjaZhxhYBi6i4blf9QLY06Ajwp9lwE+9133j9Br/JxGEXJJLcJaayVMw+2BB27jgPAAP78yVk8wOQPjw2slotJ8QjooVIAXp9DzNR/X6jdj9pUIElEUMAvv6dHthM7pG2JrFJTWj8ShsejfYbHnf1Z0IcbTdjKmnT9B26irtxwh16GgC+no2ZOmhXgJA0P+d5eUBJ6sdp2wU2Xq47s6BiqHEHlDSTmP3jyXLfJ03JUKY/pJeii2u6ObYM0WvTcu47idSB9zga3AVP9/22gGLB14evgqSfu+179zZGEK9hUaVMvoC3yk8KLlvzLAfC0qNW8d8HoeUGcB12p95ewbKabVLV1Foi77v+bDnKYWGZ1MgIt9lB/9SpMUcITl+8KNYEztfX6Jfs2bdKyMzqfhlOk5MHR94IU3oTzjeAFmR6P4n6vIJJkkUKkSldTawKWa69z+XRcYr8MmtOGEiHYYpx1EvTVmBGf8j5NsFSFPrTBPQkwzNj94zcv+DWTLreZ2xScqSy5x49ASj/7tLc/mMcQiDCOlfptIBaMXRFgQwh5Q/vzqLEljvdCOj687F/FIEs89peQH/hSrsE7mV4xwowOKeO+pAoFXxmzv3yxGwa2sBxqwCe0ckpZNJWhpjkuTJii5Iued9u70WSgH/zK2r4TtE2Sc/ANIb326A+EAUmFSXBgkw2TrmxcR2UeGmwJkFJ0lrk7Wa5yhOM5pgwyZShV93lEFUmLiZLKsgAknm2bTzSx+NCuKCdfE0dkqoNX0yN0r2P9QAjbi+dM3/owZ6d4/DxZGuspId0nLNlK2uP0qi4FS+SWYAcfHqss9ZsCqZPA4s3vmIhBZ4IsnkcsJmnULTZ+fZ4aCRR9aqifAbdbft0izxg69hkGDtXLDElCYKAQz+FsgYLr2WWcGoqswEw7UbbZ6OnQJwhTx7XuSsyrRR+Jb1k91vl/1EZRyB0x637b7I8FyDw8F6xezg1n9g3YZTbXc03na7AP/bRNxWuXFB3CsIgMLSSCQvOkNqSlZ+aVGk6UvAlWKqmc/1o1w2ZYuhVC+aei9eVy7TjIyNvAvEbs457BLauk3upzXTSnoZUQxK9FwVuZYF+S23bd0v8eMdZcgE9Dx1O9iBOiWas6mJYH2yAkyzXw1FUI93iSdAF36vjoN1rt15Xm3FbgOw8R2+2O5h+uPPHLRfAscorzPrYh2Nr6umazZgO3m0Owu8oUHLfH6mr6ytUel+7RQEIZerTkicOXTVHNmBVx506vahgcxvCN+fvvyApiXTgZl0TfoPdN6/AqeW3C0Bdg+PtuKbaE604tZv/K+Ycz3J8yQETI67D7UgsVDk811k8QpjtO01KJJuJWq6AN6zw+O7jC7aXeDWCWCHMHCsdSj/mS5aoZ543jw/kqqPqR9/Y+vnEXiwW8EO/xcTceZfNn65u8TRhrxNITgyM4QwjUAA==";
+const teaOneTeaTwoFood = "data:image/webp;base64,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";
+
 type DemoOrder = {
   id: string;
   merchant: string;
   logo: string;
+  logoImage?: string;
   tone: string;
   status: string;
-  products: { name: string; emoji: string; tone: string }[];
+  outOfRange?: boolean;
+  products: { name: string; emoji: string; tone: string; image?: string }[];
   price: string;
   quantity: number;
   nearby: string;
@@ -353,61 +358,70 @@ type DemoOrder = {
 const demoOrders: DemoOrder[] = [
   {
     id: "order-001",
-    merchant: "YUOZUO 渝作·川渝冒肚",
-    logo: "渝",
-    tone: "warm",
-    status: "已完成",
-    products: [{ name: "【超满足】渝作白千层一人食大餐", emoji: "🥘", tone: "hotpot" }],
-    price: "48.8",
-    quantity: 1,
-    nearby: "附近冒菜",
-  },
-  {
-    id: "order-002",
-    merchant: "忿火锅厂·火锅冒菜（乐峰广场店）",
-    logo: "忿",
-    tone: "red",
-    status: "已完成",
-    products: [{ name: "（5荤8素）毛血旺五花肉冒菜麻辣烫套餐", emoji: "🍲", tone: "spicy" }],
-    price: "41.8",
-    quantity: 1,
-    nearby: "附近川渝火锅",
-  },
-  {
-    id: "order-003",
-    merchant: "茶百道（宝岗汇24h店）",
+    merchant: "茶颜悦色·柠檬奶咖啡（重庆长嘉汇店）",
     logo: "茶",
+    logoImage: teaYanseLogo,
     tone: "tea",
     status: "已完成",
+    outOfRange: true,
     products: [
-      { name: "固体杨枝甘露", emoji: "🥭", tone: "mango" },
-      { name: "活菌·酸奶紫", emoji: "🧋", tone: "tea" },
+      { name: "一键起送·一茶两食", emoji: "🧋", tone: "tea", image: teaOneTeaTwoFood },
     ],
-    price: "34",
-    quantity: 2,
+    price: "19.9",
+    quantity: 1,
     nearby: "附近奶茶",
   },
   {
-    id: "order-004",
-    merchant: "麦当劳·万象城店",
-    logo: "M",
-    tone: "yellow",
-    status: "待评价",
-    products: [{ name: "板烧鸡腿堡套餐", emoji: "🍔", tone: "burger" }],
-    price: "32.5",
+    id: "order-002",
+    merchant: "海底捞·拌饭（北京望京万象店）",
+    logo: "捞",
+    tone: "red",
+    status: "已完成",
+    products: [
+      { name: "招牌烤牛肉拌饭双人套餐", emoji: "🍚", tone: "spicy" },
+    ],
+    price: "88",
     quantity: 1,
-    nearby: "附近快餐",
+    nearby: "附近拌饭",
+  },
+  {
+    id: "order-003",
+    merchant: "臻品和牛·sushi食堂（望京店）",
+    logo: "寿",
+    tone: "yellow",
+    status: "已完成",
+    products: [
+      { name: "和牛寿司精选拼盘套餐", emoji: "🍣", tone: "mango" },
+    ],
+    price: "96",
+    quantity: 1,
+    nearby: "附近寿司",
+  },
+  {
+    id: "order-004",
+    merchant: "猫猫爱吃烤冷面·火鸡面·炸串",
+    logo: "猫",
+    tone: "warm",
+    status: "已完成",
+    products: [
+      { name: "烤冷面＋火鸡面＋炸串双人套餐", emoji: "🍢", tone: "hotpot" },
+    ],
+    price: "68.8",
+    quantity: 1,
+    nearby: "附近炸串",
   },
   {
     id: "order-005",
-    merchant: "杨国福麻辣烫（大学城店）",
-    logo: "杨",
+    merchant: "海底捞下饭火锅菜（望京万象店）",
+    logo: "捞",
     tone: "green",
-    status: "退款成功",
-    products: [{ name: "招牌麻辣烫自选套餐", emoji: "🍜", tone: "noodles" }],
-    price: "29.9",
+    status: "已完成",
+    products: [
+      { name: "招牌火锅菜双人套餐", emoji: "🍲", tone: "noodles" },
+    ],
+    price: "79.9",
     quantity: 1,
-    nearby: "附近麻辣烫",
+    nearby: "附近火锅",
   },
 ];
 
@@ -596,11 +610,11 @@ export function DeliverySkin(p: Props) {
               <article className="orders-card" key={order.id}>
                 <header className="orders-merchant-row">
                   <div className={"orders-merchant-logo " + order.tone}>
-                    <span>{order.logo}</span>
+                    {order.logoImage ? <img src={order.logoImage} alt={order.merchant} /> : <span>{order.logo}</span>}
                   </div>
                   <div className="orders-merchant-info">
                     <strong>{order.merchant}</strong>
-                    <small>超出配送范围</small>
+                    {order.outOfRange && <small>超出配送范围</small>}
                   </div>
                   <ChevronRight className="orders-chevron" size={20} />
                   <span className={"orders-status " + (order.status === "待评价" ? "review" : order.status === "退款成功" ? "refund" : "")}>
@@ -613,7 +627,7 @@ export function DeliverySkin(p: Props) {
                     {order.products.map((product, index) => (
                       <div className="orders-product" key={order.id + "-" + index}>
                         <div className={"orders-product-art " + product.tone}>
-                          <span>{product.emoji}</span>
+                          {product.image ? <img src={product.image} alt={product.name} /> : <span>{product.emoji}</span>}
                         </div>
                         <span className="orders-product-name">{product.name}</span>
                       </div>
