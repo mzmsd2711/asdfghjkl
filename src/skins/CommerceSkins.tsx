@@ -331,7 +331,7 @@ export function DeliverySkin(p: Props) {
         <button className="delivery-back" aria-label="返回桌面" onClick={p.onBack}>
           <ChevronLeft size={25} />
         </button>
-        <label className="delivery-searchbox">
+        <div className="delivery-searchbox">
           <Search size={17} />
           <input
             aria-label="搜索附近商家"
@@ -352,7 +352,7 @@ export function DeliverySkin(p: Props) {
           <button type="button" className="delivery-search-submit" onClick={() => setQuery(query.trim())}>
             搜索
           </button>
-        </label>
+        </div>
       </header>
 
       <div className="delivery-scroll">
