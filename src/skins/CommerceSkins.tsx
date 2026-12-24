@@ -1,12 +1,9 @@
 import {
   BadgePercent,
   ChevronLeft,
-  Clock3,
   Home,
-  MapPin,
   MoreHorizontal,
   Receipt,
-  RefreshCw,
   Search,
   ShoppingBag,
   ShoppingCart,
