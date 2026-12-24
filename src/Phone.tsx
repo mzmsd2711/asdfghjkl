@@ -627,7 +627,9 @@ function PhoneRuntime({
               >
                 {APP_ENTRY_PASSCODES[app] && appPasswordVerifiedFor !== app ? (
                   <AppPasswordGate
-                    appName={work.apps.find((a) => a.id === app)?.name ?? plugin.name}
+                    appName={
+                      work.apps.find((a) => a.id === app)?.name ?? plugin.name
+                    }
                     digits={APP_ENTRY_PASSCODES[app].length}
                     value={appPasswordValue}
                     error={appPasswordError}
@@ -638,37 +640,37 @@ function PhoneRuntime({
                 ) : (
                   <AppContent
                     app={plugin}
-                  name={
-                    work.apps.find((a) => a.id === app)?.name ?? plugin.name
-                  }
-                  items={[
-                    ...(work.data[app] ?? []),
-                    ...(s.messages[app] ?? []),
-                  ]}
-                  creator={creator}
-                  state={s}
-                  onRead={(id) => event("read", id)}
-                  onEdit={(item) => onEdit?.(app, item)}
-                  onAdd={() => onAdd?.(app)}
-                  onBack={() => setApp("")}
-                  onSettings={onSettings}
-                  onUi={(key, value) => {
-                    const current = runtimeRef.current;
-                    update(
-                      dispatch(
-                        work,
-                        {
-                          ...current,
-                          ui: {
-                            ...current.ui,
-                            [app]: { ...current.ui?.[app], [key]: value },
+                    name={
+                      work.apps.find((a) => a.id === app)?.name ?? plugin.name
+                    }
+                    items={[
+                      ...(work.data[app] ?? []),
+                      ...(s.messages[app] ?? []),
+                    ]}
+                    creator={creator}
+                    state={s}
+                    onRead={(id) => event("read", id)}
+                    onEdit={(item) => onEdit?.(app, item)}
+                    onAdd={() => onAdd?.(app)}
+                    onBack={() => setApp("")}
+                    onSettings={onSettings}
+                    onUi={(key, value) => {
+                      const current = runtimeRef.current;
+                      update(
+                        dispatch(
+                          work,
+                          {
+                            ...current,
+                            ui: {
+                              ...current.ui,
+                              [app]: { ...current.ui?.[app], [key]: value },
+                            },
                           },
-                        },
-                        "variable",
-                        `ui:${app}:${key}`,
-                      ),
-                    );
-                  }}
+                          "variable",
+                          `ui:${app}:${key}`,
+                        ),
+                      );
+                    }}
                     work={work}
                   />
                 )}
