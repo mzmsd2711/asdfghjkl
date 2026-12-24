@@ -639,8 +639,7 @@ export function MymyInstagram(p: SkinProps) {
   );
 }
 export function MymyX(p: SkinProps) {
-  const [dark, setDark] = useSkinState<boolean>(p, "x-dark", true);
-  const [tab, setTab] = useSkinState<string>(p, "mymyTab", "推荐"),
+  const [tab, setTab] = useSkinState<string>(p, "mymyTab", "为你推荐"),
     [likes, setLikes] = useSkinState<string[]>(p, "mymyXLikes", []),
     [reposts, setReposts] = useSkinState<string[]>(p, "mymyXReposts", []),
     [marks, setMarks] = useSkinState<string[]>(p, "mymyXMarks", []),
@@ -657,8 +656,9 @@ export function MymyX(p: SkinProps) {
     set(v.includes(id) ? v.filter((x) => x !== id) : [...v, id]);
   return (
     <div
-      className={"mymy-ui mymy-x " + (dark ? "x-reference-dark" : "")}
+      className="mymy-ui mymy-x"
       data-mymy="twitter"
+      data-theme="light"
     >
       <div className="kzxw">
         <header className="kzxh">
@@ -666,9 +666,7 @@ export function MymyX(p: SkinProps) {
             <ArrowLeft />
           </button>
           <div className="kzxlg">𝕏</div>
-          <button aria-label="切换X外观" onClick={() => setDark(!dark)}>
-            <User />
-          </button>
+          <span className="kzx-header-spacer" aria-hidden="true" />
         </header>
         <div className="kzxtb">
           {["为你推荐", "正在关注", "添加 +", "时间"].map((t) => (
