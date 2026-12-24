@@ -648,3 +648,32 @@
   background: #000;
   border: 1px solid #7b858d;
 }
+
+
+/* X is intentionally locked to its light appearance. */
+.mymy-ui.mymy-x .kzx-header-spacer {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.x-account-avatar.white {
+  background: #fff !important;
+  border: 1px solid #aeb4b9;
+}
+.x-account-avatar.black {
+  background: #000 !important;
+  border: 1px solid #7b858d;
+}
+.phone-shell.ios18:has(.mymy-ui.mymy-x) .status-bar,
+.phone-shell.ios18:has(.x-post-detail) .status-bar {
+  background: #fff;
+  color: #111;
+}
+.x-post-detail .x-detail-bottom {
+  background: #fff;
+  border-top: 1px solid #eff3f4;
+}
+.x-post-detail .x-detail-bottom button {
+  color: #0f1419;
+}
