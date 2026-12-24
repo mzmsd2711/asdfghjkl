@@ -640,11 +640,11 @@
   overflow: hidden;
   border-radius: 50%;
 }
-.mymy-ui .kzxt > .x-account-avatar.white {
+.mymy-ui .kzxt > .x-account-avatar--white {
   background: #fff;
   border: 1px solid #aeb4b9;
 }
-.mymy-ui .kzxt > .x-account-avatar.black {
+.mymy-ui .kzxt > .x-account-avatar--black {
   background: #000;
   border: 1px solid #7b858d;
 }
