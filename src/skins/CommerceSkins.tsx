@@ -357,6 +357,58 @@ type DemoOrder = {
 
 const demoOrders: DemoOrder[] = [
   {
+    id: "order-002",
+    merchant: "海底捞·拌饭（北京望京万象店）",
+    logo: "捞",
+    tone: "red",
+    status: "已完成",
+    products: [
+      { name: "招牌烤牛肉拌饭·单人餐", emoji: "🍚", tone: "spicy" },
+    ],
+    price: "88",
+    quantity: 1,
+    nearby: "附近拌饭",
+  },
+  {
+    id: "order-003",
+    merchant: "臻品和牛·sushi食堂（望京店）",
+    logo: "寿",
+    tone: "yellow",
+    status: "已完成",
+    products: [
+      { name: "和牛寿司精选单人拼盘", emoji: "🍣", tone: "mango" },
+    ],
+    price: "96",
+    quantity: 1,
+    nearby: "附近寿司",
+  },
+  {
+    id: "order-004",
+    merchant: "猫猫爱吃烤冷面·火鸡面·炸串",
+    logo: "猫",
+    tone: "warm",
+    status: "已完成",
+    products: [
+      { name: "烤冷面＋火鸡面＋炸串·单人份", emoji: "🍢", tone: "hotpot" },
+    ],
+    price: "68.8",
+    quantity: 1,
+    nearby: "附近炸串",
+  },
+  {
+    id: "order-005",
+    merchant: "海底捞下饭火锅菜（望京万象店）",
+    logo: "捞",
+    tone: "green",
+    status: "已完成",
+    products: [
+      { name: "招牌火锅菜·单人餐", emoji: "🍲", tone: "noodles" },
+    ],
+    price: "79.9",
+    quantity: 1,
+    nearby: "附近火锅",
+  },
+  {
     id: "order-001",
     merchant: "茶颜悦色·柠檬奶咖啡（重庆长嘉汇店）",
     logo: "茶",
@@ -370,58 +422,6 @@ const demoOrders: DemoOrder[] = [
     price: "19.9",
     quantity: 1,
     nearby: "附近奶茶",
-  },
-  {
-    id: "order-002",
-    merchant: "海底捞·拌饭（北京望京万象店）",
-    logo: "捞",
-    tone: "red",
-    status: "已完成",
-    products: [
-      { name: "招牌烤牛肉拌饭双人套餐", emoji: "🍚", tone: "spicy" },
-    ],
-    price: "88",
-    quantity: 1,
-    nearby: "附近拌饭",
-  },
-  {
-    id: "order-003",
-    merchant: "臻品和牛·sushi食堂（望京店）",
-    logo: "寿",
-    tone: "yellow",
-    status: "已完成",
-    products: [
-      { name: "和牛寿司精选拼盘套餐", emoji: "🍣", tone: "mango" },
-    ],
-    price: "96",
-    quantity: 1,
-    nearby: "附近寿司",
-  },
-  {
-    id: "order-004",
-    merchant: "猫猫爱吃烤冷面·火鸡面·炸串",
-    logo: "猫",
-    tone: "warm",
-    status: "已完成",
-    products: [
-      { name: "烤冷面＋火鸡面＋炸串双人套餐", emoji: "🍢", tone: "hotpot" },
-    ],
-    price: "68.8",
-    quantity: 1,
-    nearby: "附近炸串",
-  },
-  {
-    id: "order-005",
-    merchant: "海底捞下饭火锅菜（望京万象店）",
-    logo: "捞",
-    tone: "green",
-    status: "已完成",
-    products: [
-      { name: "招牌火锅菜双人套餐", emoji: "🍲", tone: "noodles" },
-    ],
-    price: "79.9",
-    quantity: 1,
-    nearby: "附近火锅",
   },
 ];
 
