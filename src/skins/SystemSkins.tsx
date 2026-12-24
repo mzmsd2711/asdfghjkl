@@ -25,7 +25,7 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { download } from "../io";
 import { safeMedia, type Item } from "../schema";
 import {
@@ -213,8 +213,15 @@ export function PhotosSkin(p: Props) {
   const [privateAlbumOpen, setPrivateAlbumOpen] = useState(false);
   const [privatePin, setPrivatePin] = useState("");
   const [privateError, setPrivateError] = useState("");
+  const photoScrollRef = useRef<HTMLDivElement>(null);
   const isPrivateAlbum = album === PRIVATE_ALBUM_FOLDER;
-  const privateItems = items.filter((i) => i.folder === PRIVATE_ALBUM_FOLDER);
+  const privateItems = items
+    .filter((i) => i.folder === PRIVATE_ALBUM_FOLDER)
+    .sort(
+      (a, b) =>
+        Number(a.id.replace(/\\D/g, "")) -
+        Number(b.id.replace(/\\D/g, "")),
+    );
   const publicItems = items.filter((i) => i.folder !== PRIVATE_ALBUM_FOLDER);
   const privateCount = p.items.filter(
     (i) => i.folder === PRIVATE_ALBUM_FOLDER,
@@ -228,6 +235,16 @@ export function PhotosSkin(p: Props) {
       : album
         ? publicItems.filter((i) => (i.folder || "未分类") === album)
         : publicItems;
+
+  // Keep the newest hidden photos at the bottom, like an iOS album.
+  // Opening or unlocking the album starts at the bottom; older photos are above.
+  useEffect(() => {
+    if (!isPrivateAlbum || (!privateAlbumOpen && !p.creator)) return;
+    const scrollElement = photoScrollRef.current;
+    if (scrollElement) {
+      scrollElement.scrollTop = scrollElement.scrollHeight;
+    }
+  }, [isPrivateAlbum, privateAlbumOpen, p.creator, list.length]);
 
   const openPrivateAlbum = () => {
     setAlbum(PRIVATE_ALBUM_FOLDER);
@@ -269,7 +286,7 @@ export function PhotosSkin(p: Props) {
   return (
     <div className="catalog-skin native-photos">
       <Header p={p} />
-      <div className="catalog-scroll">
+      <div className="catalog-scroll" ref={photoScrollRef}>
         {album && (
           <div className="photo-album-toolbar">
             <button onClick={leaveAlbum}>
