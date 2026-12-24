@@ -151,7 +151,7 @@ function AppPasswordGate({
           aria-label={`${appName}密码`}
           value={value}
           onChange={(event) =>
-            onChange(event.target.value.replace(/\\D/g, "").slice(0, digits))
+            onChange(event.target.value.replace(/\D/g, "").slice(0, digits))
           }
         />
         <span className="app-password-gate__error" role="status">
