@@ -350,14 +350,14 @@
   line-height: inherit;
 }
 
-/* X post detail media uses the full content width without white side gutters. */
+/* Keep tall X photos compact in the detail view so replies are not pushed below the fold. */
 .ios18 .x-post-detail .post-detail-body > img {
   display: block;
-  width: 100%;
+  width: auto;
   max-width: 100%;
   height: auto;
-  max-height: none;
+  max-height: min(34vh, 280px);
   object-fit: contain;
   border-radius: 14px;
-  margin: 12px 0 0;
+  margin: 12px auto 0;
 }
