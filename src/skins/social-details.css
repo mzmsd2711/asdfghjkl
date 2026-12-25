@@ -350,14 +350,14 @@
   line-height: inherit;
 }
 
-/* Keep X post photos compact so the comment thread remains visible in the phone viewport. */
-.ios18 .x-post-detail .post-detail-body > img {
-  display: block;
+/* Explicit class on the X detail image: show the complete photo at a compact natural ratio. */
+.ios18 .x-post-detail .post-detail-body > img.x-detail-media {
+  display: block !important;
   width: auto !important;
-  max-width: 100% !important;
   height: auto !important;
-  max-height: 240px !important;
+  max-width: 100% !important;
+  max-height: 260px !important;
   object-fit: contain !important;
+  margin: 12px auto 0 !important;
   border-radius: 14px;
-  margin: 12px auto 0;
 }
