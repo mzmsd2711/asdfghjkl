@@ -6,6 +6,7 @@ import {
   testCondition,
   visible,
   validateGraph,
+  isMutedNotification,
 } from "./engine";
 import { initialRuntime, validateWork, safeMedia } from "./schema";
 import { parseChat, parseCsv } from "./chat";
@@ -72,6 +73,21 @@ describe("story progression", () => {
     w.mode = "explore";
     expect(dispatch(w, initialRuntime(w), "start").notifications).toEqual([]);
   });
+  it("mutes X and Threads notices in story actions", () => {
+    const w = createWork();
+    w.nodes[0].actions = [
+      { type: "notification", key: "", value: "X:LJw (@FerisRain) 喜欢了你的帖子：1" },
+      { type: "notification", key: "", value: "Threads: 有人回复了你" },
+      { type: "notification", key: "", value: "微信:四代-橹橹: 哥哥" },
+    ];
+    expect(dispatch(w, initialRuntime(w), "start").notifications).toEqual([
+      "微信:四代-橹橹: 哥哥",
+    ]);
+    expect(isMutedNotification("X:有人喜欢了你的帖子")).toBe(true);
+    expect(isMutedNotification("Threads:有人回复了你")).toBe(true);
+    expect(isMutedNotification("微信:收到一条消息")).toBe(false);
+  });
+
   it("preserves save state through JSON roundtrip", () => {
     const w = createWork();
     const s = dispatch(w, initialRuntime(w), "read", "note-clue");
