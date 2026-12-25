@@ -700,7 +700,7 @@ export function MymyX(p: SkinProps) {
                     <div className="kzxn">
                       <b>{account.displayName}</b>
                       <small>
-                        {account.handle} · {i.time.slice(-5)}
+                        {account.handle} · {i.time.length >= 16 ? `${i.time.slice(5, 10)} · ${i.time.slice(-5)}` : i.time}
                       </small>
                     <em>
                       <MoreHorizontal size={18} />
