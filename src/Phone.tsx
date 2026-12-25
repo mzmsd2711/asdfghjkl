@@ -759,9 +759,11 @@ function PhoneRuntime({
                     <SystemNotifications
                       notices={s.notifications}
                       apps={work.apps}
-                      onOpen={() => {
+                      onOpen={(appId) => {
                         setPanel("");
                         if (locked) beginUnlock();
+                        else if (installedApps.some((a) => a.id === appId))
+                          open(appId);
                         else if (installedApps.some((a) => a.id === "messages"))
                           open("messages");
                       }}
