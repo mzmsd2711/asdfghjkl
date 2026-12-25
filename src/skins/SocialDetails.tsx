@@ -213,14 +213,22 @@ export function SocialDetail(p: {
           <div className="post-detail-comments">
             {replies.map((c, index) => {
               const split = c.search(/[：:]/),
-                hasName = split > 0 && split < 24,
-                name = hasName ? c.slice(0, split) : "用户",
-                body = hasName ? c.slice(split + 1) : c;
+                hasName = split > 0 && split < 48,
+                prefix = hasName ? c.slice(0, split).trim() : "用户",
+                handleMatch = prefix.match(/^(.*?)\\s*[·•]\\s*(@\\S+)$/),
+                name = handleMatch?.[1]?.trim() || prefix,
+                handle = handleMatch?.[2] || "",
+                body = hasName ? c.slice(split + 1).trimStart() : c,
+                account = xAccountForSender(name, handle);
               return (
                 <article key={index} className="post-detail-comment">
-                  {weibo ? <Avatar name={name} /> : <XAvatar name={name} />}
+                  {weibo ? (
+                    <Avatar name={name} />
+                  ) : (
+                    <XAvatar name={account.displayName} handle={account.handle} />
+                  )}
                   <div>
-                    <strong>{weibo ? name : xAccountForSender(name).displayName}</strong>
+                    <strong>{weibo ? name : account.displayName}</strong>
                     <p>{body}</p>
                     <div className="post-comment-actions">
                       <button
