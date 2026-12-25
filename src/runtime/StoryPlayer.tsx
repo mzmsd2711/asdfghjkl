@@ -4,19 +4,26 @@ import { Phone } from "../Phone";
 import { validateWork, type Work } from "../schema";
 import "../styles.css";
 import "./player.css";
+
+declare const __STORY_ASSETS__: Readonly<Record<string, string>>;
+
 function StoryPlayer() {
   const [work, setWork] = useState<Work | null>(null),
     [error, setError] = useState("");
   useEffect(() => {
     const abort = new AbortController();
-    fetch(
-      new URLSearchParams(location.search).get("preview") === "test"
-        ? "./test-work.json"
-        : new URLSearchParams(location.search).get("template") === "blank"
-          ? "./blank-work.json"
-          : "./work.json",
-      { signal: abort.signal },
-    )
+    const params = new URLSearchParams(location.search);
+    const file =
+      params.get("preview") === "test"
+        ? "test-work.json"
+        : params.get("template") === "blank"
+          ? "blank-work.json"
+          : "work.json";
+    const packaged = __STORY_ASSETS__[file];
+    fetch("./" + (packaged ?? file), {
+      signal: abort.signal,
+      cache: packaged ? "default" : "no-cache",
+    })
       .then((r) => {
         if (!r.ok) throw Error("缺少作品文件，请运行 npm run story:build");
         return r.json();
