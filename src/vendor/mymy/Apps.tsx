@@ -709,7 +709,8 @@ export function MymyX(p: SkinProps) {
           />
         )}
         <div className="kzxfd">
-          {feed
+          {[...feed]
+            .sort((a, b) => b.time.localeCompare(a.time))
             .filter((i) => (i.title + i.body).includes(query))
             .map((i) => {
               const account = xAccountForSender(i.sender, i.meta.handle || "");
