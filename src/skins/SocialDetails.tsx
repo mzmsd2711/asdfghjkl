@@ -215,9 +215,9 @@ export function SocialDetail(p: {
               const split = c.search(/[：:]/),
                 hasName = split > 0 && split < 48,
                 prefix = hasName ? c.slice(0, split).trim() : "用户",
-                handleMatch = prefix.match(/^(.*?)\\s*[·•]\\s*(@\\S+)$/),
-                name = handleMatch?.[1]?.trim() || prefix,
-                handle = handleMatch?.[2] || "",
+                handleSeparator = prefix.indexOf(" · "),
+                name = handleSeparator >= 0 ? prefix.slice(0, handleSeparator).trim() : prefix,
+                handle = handleSeparator >= 0 ? prefix.slice(handleSeparator + 3).trim() : "",
                 body = hasName ? c.slice(split + 1).trimStart() : c,
                 account = xAccountForSender(name, handle);
               return (
