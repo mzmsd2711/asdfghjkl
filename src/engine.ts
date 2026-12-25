@@ -2,7 +2,9 @@ import type { Action, Condition, Runtime, StoryNode, Work } from "./schema";
 import { makeItem } from "./schema";
 
 export function isMutedNotification(value: string): boolean {
-  return /^\\s*(?:X|Threads?)(?:\\s*[:：]|$)/i.test(value);
+  const separator = value.search(/[:：]/);
+  const sender = (separator < 0 ? value : value.slice(0, separator)).trim();
+  return /^(?:X|Threads?)$/i.test(sender);
 }
 export function testCondition(c: Condition, s: Runtime): boolean {
   const [scope, ...rest] = c.key.split(":");
