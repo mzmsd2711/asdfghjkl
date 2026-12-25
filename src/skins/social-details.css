@@ -349,3 +349,15 @@
   font-size: inherit;
   line-height: inherit;
 }
+
+/* X post detail media uses the full content width without white side gutters. */
+.ios18 .x-post-detail .post-detail-body > img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 14px;
+  margin: 12px 0 0;
+}
