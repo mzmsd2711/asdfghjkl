@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 19,
+  "revision": 20,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -5525,7 +5525,36 @@
       "event": "password",
       "target": "271199",
       "next": [
+        "x-like-notifications",
         "wanglujie-call-delay"
+      ]
+    },
+    {
+      "id": "x-like-notifications",
+      "label": "王橹杰给四条动态点赞",
+      "type": "action",
+      "once": true,
+      "actions": [
+        {
+          "type": "notification",
+          "key": "",
+          "value": "X:LJw (@FerisRain) 喜欢了你的帖子"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "X:LJw (@FerisRain) 喜欢了你的帖子"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "X:LJw (@FerisRain) 喜欢了你的帖子"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "X:LJw (@FerisRain) 喜欢了你的帖子"
+        }
       ]
     },
     {
