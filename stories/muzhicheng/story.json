@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 26,
+  "revision": 27,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -6105,20 +6105,6 @@
         }
       },
       {
-        "id": "x-dm-05-24-msg-16",
-        "title": "CZMuhaha",
-        "body": "没人 而且不给听！",
-        "time": "2026-05-24 00:58",
-        "sender": "CZMuhaha",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": true,
-        "read": true,
-        "meta": {
-          "handle": "@CSno1LL"
-        }
-      },
-      {
         "id": "x-may-27-eye",
         "title": "眼光还可以嘛",
         "body": "眼光还可以嘛",
@@ -6412,35 +6398,7 @@
         }
       },
       {
-        "id": "x-dm-05-29-msg-17",
-        "title": "LJw",
-        "body": "那张原图能发我嘛哥哥",
-        "time": "2026-05-29 01:23",
-        "sender": "LJw",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": false,
-        "read": true,
-        "meta": {
-          "handle": "@FerisRain"
-        }
-      },
-      {
         "id": "x-dm-05-29-2",
-        "title": "CZMuhaha",
-        "body": "白天再说",
-        "time": "2026-05-29 01:24",
-        "sender": "CZMuhaha",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": true,
-        "read": true,
-        "meta": {
-          "handle": "@CSno1LL"
-        }
-      },
-      {
-        "id": "x-dm-05-29-msg-18",
         "title": "CZMuhaha",
         "body": "白天再说",
         "time": "2026-05-29 01:24",
@@ -7933,35 +7891,7 @@
         }
       },
       {
-        "id": "x-dm-07-18-msg-14",
-        "title": "LJw",
-        "body": "王橹杰有点回味无穷了(˶‾᷄ ⁻̫ ‾᷅˵)",
-        "time": "2026-07-18 01:39",
-        "sender": "LJw",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": false,
-        "read": true,
-        "meta": {
-          "handle": "@FerisRain"
-        }
-      },
-      {
         "id": "x-dm-07-18-2",
-        "title": "CZMuhaha",
-        "body": "……我去看看门锁了没。刚进来光顾着找插座了",
-        "time": "2026-07-18 01:40",
-        "sender": "CZMuhaha",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": true,
-        "read": true,
-        "meta": {
-          "handle": "@CSno1LL"
-        }
-      },
-      {
-        "id": "x-dm-07-18-msg-15",
         "title": "CZMuhaha",
         "body": "……我去看看门锁了没。刚进来光顾着找插座了",
         "time": "2026-07-18 01:40",
@@ -8272,35 +8202,7 @@
         }
       },
       {
-        "id": "x-dm-07-29-msg-16",
-        "title": "CZMuhaha",
-        "body": "一起看电影好傻吧",
-        "time": "2026-07-29 01:29",
-        "sender": "CZMuhaha",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": true,
-        "read": true,
-        "meta": {
-          "handle": "@CSno1LL"
-        }
-      },
-      {
         "id": "x-dm-07-29-2",
-        "title": "LJw",
-        "body": "你嫌弃我(._.)",
-        "time": "2026-07-29 01:30",
-        "sender": "LJw",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": false,
-        "read": true,
-        "meta": {
-          "handle": "@FerisRain"
-        }
-      },
-      {
-        "id": "x-dm-07-29-msg-17",
         "title": "LJw",
         "body": "你嫌弃我(._.)",
         "time": "2026-07-29 01:30",
@@ -9308,35 +9210,7 @@
         }
       },
       {
-        "id": "x-dm-08-15-msg-29",
-        "title": "CZMuhaha",
-        "body": "我讨厌你",
-        "time": "2026-08-15 01:21",
-        "sender": "CZMuhaha",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": true,
-        "read": true,
-        "meta": {
-          "handle": "@CSno1LL"
-        }
-      },
-      {
         "id": "x-dm-08-15-2-10",
-        "title": "LJw",
-        "body": "我爱你哥哥",
-        "time": "2026-08-15 01:22",
-        "sender": "LJw",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": false,
-        "read": true,
-        "meta": {
-          "handle": "@FerisRain"
-        }
-      },
-      {
-        "id": "x-dm-08-15-msg-30",
         "title": "LJw",
         "body": "我爱你哥哥",
         "time": "2026-08-15 01:22",
@@ -9364,35 +9238,7 @@
         }
       },
       {
-        "id": "x-dm-08-15-msg-31",
-        "title": "CZMuhaha",
-        "body": "……",
-        "time": "2026-08-15 01:23",
-        "sender": "CZMuhaha",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": true,
-        "read": true,
-        "meta": {
-          "handle": "@CSno1LL"
-        }
-      },
-      {
         "id": "x-dm-08-15-2-12",
-        "title": "CZMuhaha",
-        "body": "睡觉！",
-        "time": "2026-08-15 01:24",
-        "sender": "CZMuhaha",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": true,
-        "read": true,
-        "meta": {
-          "handle": "@CSno1LL"
-        }
-      },
-      {
-        "id": "x-dm-08-15-msg-32",
         "title": "CZMuhaha",
         "body": "睡觉！",
         "time": "2026-08-15 01:24",
@@ -9736,35 +9582,7 @@
         }
       },
       {
-        "id": "x-dm-08-26-msg-17",
-        "title": "LJw",
-        "body": "你想听怎么不直接说",
-        "time": "2026-08-26 01:26",
-        "sender": "LJw",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": false,
-        "read": true,
-        "meta": {
-          "handle": "@FerisRain"
-        }
-      },
-      {
         "id": "x-dm-08-26-2",
-        "title": "CZMuhaha",
-        "body": "我一出声你就停下来问我咋了",
-        "time": "2026-08-26 01:27",
-        "sender": "CZMuhaha",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": true,
-        "read": true,
-        "meta": {
-          "handle": "@CSno1LL"
-        }
-      },
-      {
-        "id": "x-dm-08-26-msg-18",
         "title": "CZMuhaha",
         "body": "我一出声你就停下来问我咋了",
         "time": "2026-08-26 01:27",
@@ -9792,35 +9610,7 @@
         }
       },
       {
-        "id": "x-dm-08-26-msg-19",
-        "title": "LJw",
-        "body": "下次我不停了",
-        "time": "2026-08-26 01:28",
-        "sender": "LJw",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": false,
-        "read": true,
-        "meta": {
-          "handle": "@FerisRain"
-        }
-      },
-      {
         "id": "x-dm-08-26-2-3",
-        "title": "CZMuhaha",
-        "body": "嗯哼",
-        "time": "2026-08-26 01:29",
-        "sender": "CZMuhaha",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": true,
-        "read": true,
-        "meta": {
-          "handle": "@CSno1LL"
-        }
-      },
-      {
-        "id": "x-dm-08-26-msg-20",
         "title": "CZMuhaha",
         "body": "嗯哼",
         "time": "2026-08-26 01:29",
@@ -9848,35 +9638,7 @@
         }
       },
       {
-        "id": "x-dm-08-26-msg-21",
-        "title": "CZMuhaha",
-        "body": "现在停一下",
-        "time": "2026-08-26 01:30",
-        "sender": "CZMuhaha",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": true,
-        "read": true,
-        "meta": {
-          "handle": "@CSno1LL"
-        }
-      },
-      {
         "id": "x-dm-08-26-2-5",
-        "title": "CZMuhaha",
-        "body": "我真要睡了",
-        "time": "2026-08-26 01:31",
-        "sender": "CZMuhaha",
-        "kind": "text",
-        "folder": "私信",
-        "outgoing": true,
-        "read": true,
-        "meta": {
-          "handle": "@CSno1LL"
-        }
-      },
-      {
-        "id": "x-dm-08-26-msg-22",
         "title": "CZMuhaha",
         "body": "我真要睡了",
         "time": "2026-08-26 01:31",
