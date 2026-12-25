@@ -62,7 +62,13 @@ import {
   type Runtime,
   type UiValue,
 } from "./schema";
-import { dispatch, choose, visible, advance } from "./engine";
+import {
+  dispatch,
+  choose,
+  visible,
+  advance,
+  isMutedNotification,
+} from "./engine";
 import { db } from "./persistence";
 
 const APP_ENTRY_PASSCODES: Record<string, string> = {
@@ -271,6 +277,12 @@ function PhoneRuntime({
   const s = external ?? own;
   const runtimeRef = useRef(s);
   runtimeRef.current = s;
+  const noticeEntries = s.notifications
+    .map((notice, index) => ({ notice, index }))
+    .filter(({ notice }) => !isMutedNotification(notice));
+  const visibleNotices = noticeEntries.map(({ notice }) => notice);
+  const visibleNoticeCount = visibleNotices.length;
+  const latestVisibleNotice = visibleNotices.at(-1) || "";
   const update = (next: Runtime) => {
     runtimeRef.current = next;
     setOwn(next);
@@ -437,15 +449,25 @@ function PhoneRuntime({
   const displayTime = creator ? work.phone.time : s.time || work.phone.time;
   const plugin = getApp(app);
   useEffect(() => {
-    const count = s.notifications.length;
-    if (!locked && work.phone.notifications && count > noticesSeen.current) {
-      setBanner(s.notifications.at(-1) || "");
+    const count = visibleNoticeCount;
+    if (
+      !locked &&
+      work.phone.notifications &&
+      count > noticesSeen.current &&
+      latestVisibleNotice
+    ) {
+      setBanner(latestVisibleNotice);
       const timer = setTimeout(() => setBanner(""), 4500);
       noticesSeen.current = count;
       return () => clearTimeout(timer);
     }
     noticesSeen.current = count;
-  }, [s.notifications.length, locked, work.phone.notifications]);
+  }, [
+    visibleNoticeCount,
+    latestVisibleNotice,
+    locked,
+    work.phone.notifications,
+  ]);
   const dismissNotice = (index: number) =>
     update({
       ...runtimeRef.current,
@@ -453,6 +475,23 @@ function PhoneRuntime({
         (_, i) => i !== index,
       ),
     });
+  const dismissVisibleNotice = (index: number) => {
+    const entry = noticeEntries[index];
+    if (entry) dismissNotice(entry.index);
+  };
+  useEffect(() => {
+    if (creator || external) return;
+    const current = runtimeRef.current;
+    const notifications = current.notifications.filter(
+      (notice) => !isMutedNotification(notice),
+    );
+    if (notifications.length !== current.notifications.length) {
+      const next = { ...current, notifications };
+      runtimeRef.current = next;
+      setOwn(next);
+      onRuntime?.(next);
+    }
+  }, [s.notifications.length, creator, external, onRuntime]);
   if (!ready) return <div className="phone-loading">正在恢复进度…</div>;
   return (
     <div
@@ -605,8 +644,8 @@ function PhoneRuntime({
                     : work
                 }
                 time={displayTime}
-                notices={s.notifications}
-                onDismiss={dismissNotice}
+                notices={visibleNotices}
+                onDismiss={dismissVisibleNotice}
                 pinOpen={pinOpen}
                 setPinOpen={setPinOpen}
                 error={pinError}
@@ -755,9 +794,9 @@ function PhoneRuntime({
               {panel === "notification" ? (
                 <>
                   <h2>通知中心</h2>
-                  {work.phone.notifications && s.notifications.length ? (
+                  {work.phone.notifications && visibleNotices.length ? (
                     <SystemNotifications
-                      notices={s.notifications}
+                      notices={visibleNotices}
                       apps={work.apps}
                       onOpen={(appId) => {
                         setPanel("");
@@ -767,7 +806,7 @@ function PhoneRuntime({
                         else if (installedApps.some((a) => a.id === "messages"))
                           open("messages");
                       }}
-                      onDismiss={dismissNotice}
+                      onDismiss={dismissVisibleNotice}
                     />
                   ) : (
                     <p>没有新通知</p>
