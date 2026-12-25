@@ -7972,6 +7972,22 @@
         }
       },
       {
+        "id": "x-dm-08-15-call-2",
+        "title": "LJw",
+        "body": "语音通话 · 32 分钟",
+        "time": "2026-08-15 01:34",
+        "sender": "LJw",
+        "kind": "call",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain",
+          "startedAt": "2026-08-15 01:02",
+          "durationMinutes": "32"
+        }
+      },
+      {
         "id": "x-dm-08-26-before-1",
         "title": "LJw",
         "body": "你那个「怎么还有人不睡觉」说谁呢",
