@@ -106,8 +106,7 @@ export function SocialDetail(p: {
   return (
     <div
       className={
-        "app-post-detail " +
-        weibo ? "weibo-post-detail" : "x-post-detail"
+        "app-post-detail " + (weibo ? "weibo-post-detail" : "x-post-detail")
       }
     >
       <header className="post-detail-nav">
