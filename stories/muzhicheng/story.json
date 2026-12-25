@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 20,
+  "revision": 21,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -5514,6 +5514,308 @@
         "media": "./images/album-604.jpg",
         "folder": "八月"
       }
+    ],
+    "twitter": [
+      {
+        "id": "x-aug-31-piercing",
+        "title": "打了个耳洞",
+        "body": "打了个耳洞😎",
+        "time": "2026-08-31 16:05",
+        "sender": "CZMuhaha",
+        "kind": "post",
+        "media": "./images/aug31-1.jpg",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "LJw: 还说一点都不痛"
+        ],
+        "meta": {
+          "handle": "@CSno1LL",
+          "views": "2",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      },
+      {
+        "id": "x-aug-28-hair",
+        "title": "头发是不是有点长了",
+        "body": "头发是不是有点长了。",
+        "time": "2026-08-28 23:08",
+        "sender": "LJw",
+        "kind": "post",
+        "media": "./images/x-aug-28-hair.jpg",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "CZMuhaha: 没有，刚刚好"
+        ],
+        "meta": {
+          "handle": "@FerisRain",
+          "views": "2",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      },
+      {
+        "id": "x-aug-20-one",
+        "title": "1",
+        "body": "1",
+        "time": "2026-08-20 01:27",
+        "sender": "CZMuhaha",
+        "kind": "post",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "LJw: (⁄ ⁄•⁄ω⁄•⁄ ⁄)"
+        ],
+        "meta": {
+          "handle": "@CSno1LL",
+          "views": "1",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      },
+      {
+        "id": "x-jul-29-one",
+        "title": "1",
+        "body": "1",
+        "time": "2026-07-29 01:33",
+        "sender": "CZMuhaha",
+        "kind": "post",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "LJw: (⁄ ⁄•⁄ω⁄•⁄ ⁄)"
+        ],
+        "meta": {
+          "handle": "@CSno1LL",
+          "views": "1",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      },
+      {
+        "id": "x-jul-24-camera",
+        "title": "镜头有点近",
+        "body": "镜头好像有点太近了。",
+        "time": "2026-07-24 21:26",
+        "sender": "LJw",
+        "kind": "post",
+        "media": "./images/x-jul-24-camera.jpg",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "CZMuhaha: 故意的？"
+        ],
+        "meta": {
+          "handle": "@FerisRain",
+          "views": "2",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      },
+      {
+        "id": "x-jul-11-one",
+        "title": "1",
+        "body": "1",
+        "time": "2026-07-11 00:48",
+        "sender": "CZMuhaha",
+        "kind": "post",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "LJw: (⁄ ⁄•⁄ω⁄•⁄ ⁄)"
+        ],
+        "meta": {
+          "handle": "@CSno1LL",
+          "views": "1",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      },
+      {
+        "id": "x-jul-08-selfie",
+        "title": "车上",
+        "body": "车上，先不说话了。",
+        "time": "2026-07-08 22:41",
+        "sender": "CZMuhaha",
+        "kind": "post",
+        "media": "./images/x-jul-08-selfie.jpg",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "LJw: 耳机挺好看的"
+        ],
+        "meta": {
+          "handle": "@CSno1LL",
+          "views": "2",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      },
+      {
+        "id": "x-jun-23-outfit",
+        "title": "今天这身",
+        "body": "今天这身还行吗。",
+        "time": "2026-06-23 18:32",
+        "sender": "CZMuhaha",
+        "kind": "post",
+        "media": "./images/x-jun-23-outfit.jpg",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "LJw: 很帅",
+          "CZMuhaha: 知道了"
+        ],
+        "meta": {
+          "handle": "@CSno1LL",
+          "views": "2",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      },
+      {
+        "id": "x-jun-18-one",
+        "title": "1",
+        "body": "1",
+        "time": "2026-06-18 01:16",
+        "sender": "CZMuhaha",
+        "kind": "post",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "LJw: (⁄ ⁄•⁄ω⁄•⁄ ⁄)"
+        ],
+        "meta": {
+          "handle": "@CSno1LL",
+          "views": "1",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      },
+      {
+        "id": "x-jun-09-sky",
+        "title": "今天的天空",
+        "body": "今天的天空。",
+        "time": "2026-06-09 20:43",
+        "sender": "LJw",
+        "kind": "post",
+        "media": "./images/x-jun-09-sky.jpg",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "CZMuhaha: 拍得还挺好看"
+        ],
+        "meta": {
+          "handle": "@FerisRain",
+          "views": "2",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      },
+      {
+        "id": "x-may-22-snapshot",
+        "title": "收工",
+        "body": "收工了。",
+        "time": "2026-05-22 21:08",
+        "sender": "LJw",
+        "kind": "post",
+        "media": "./images/x-may-22-snapshot.jpg",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "CZMuhaha: 这张拍得不错"
+        ],
+        "meta": {
+          "handle": "@FerisRain",
+          "views": "2",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      },
+      {
+        "id": "x-may-21-selfie",
+        "title": "今天还没醒",
+        "body": "今天的状态：还没醒。",
+        "time": "2026-05-21 22:16",
+        "sender": "CZMuhaha",
+        "kind": "post",
+        "media": "./images/x-may-21-selfie.jpg",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "LJw: 这张好看",
+          "CZMuhaha: 嗯？"
+        ],
+        "meta": {
+          "handle": "@CSno1LL",
+          "views": "2",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      },
+      {
+        "id": "x-may-20-transfer-520",
+        "title": "那就520",
+        "body": "那就520。",
+        "time": "2026-05-20 17:20",
+        "sender": "LJw",
+        "kind": "post",
+        "media": "./images/x_photo2.jpg",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "CZMuhaha: 收到了"
+        ],
+        "meta": {
+          "handle": "@FerisRain",
+          "views": "2",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      },
+      {
+        "id": "x-may-20-transfer-1314",
+        "title": "说好520",
+        "body": "说好520，怎么还多了。",
+        "time": "2026-05-20 17:16",
+        "sender": "CZMuhaha",
+        "kind": "post",
+        "media": "./images/x_photo1.jpg",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "LJw: 不多",
+          "CZMuhaha: 退回去了"
+        ],
+        "meta": {
+          "handle": "@CSno1LL",
+          "views": "2",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      },
+      {
+        "id": "x-may-13-dessert",
+        "title": "这个还挺好吃的",
+        "body": "这个还挺好吃的，下次还点。",
+        "time": "2026-05-13 19:46",
+        "sender": "CZMuhaha",
+        "kind": "post",
+        "media": "./images/x-may-13-dessert.jpg",
+        "folder": "正在关注",
+        "likes": 1,
+        "comments": [
+          "LJw: 这是什么啊",
+          "CZMuhaha: 你猜"
+        ],
+        "meta": {
+          "handle": "@CSno1LL",
+          "views": "2",
+          "reposts": "0",
+          "visibility": "仅彼此可见"
+        }
+      }
     ]
   },
   "variables": {},
@@ -5538,22 +5840,22 @@
         {
           "type": "notification",
           "key": "",
-          "value": "X:LJw (@FerisRain) 喜欢了你的帖子"
+          "value": "X:LJw (@FerisRain) 喜欢了你的帖子：1"
         },
         {
           "type": "notification",
           "key": "",
-          "value": "X:LJw (@FerisRain) 喜欢了你的帖子"
+          "value": "X:LJw (@FerisRain) 喜欢了你的帖子：1"
         },
         {
           "type": "notification",
           "key": "",
-          "value": "X:LJw (@FerisRain) 喜欢了你的帖子"
+          "value": "X:LJw (@FerisRain) 喜欢了你的帖子：1"
         },
         {
           "type": "notification",
           "key": "",
-          "value": "X:LJw (@FerisRain) 喜欢了你的帖子"
+          "value": "X:LJw (@FerisRain) 喜欢了你的帖子：1"
         }
       ]
     },
