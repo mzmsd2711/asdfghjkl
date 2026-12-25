@@ -350,14 +350,14 @@
   line-height: inherit;
 }
 
-/* Keep tall X photos compact in the detail view so replies are not pushed below the fold. */
+/* Keep X post photos compact so the comment thread remains visible in the phone viewport. */
 .ios18 .x-post-detail .post-detail-body > img {
   display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: min(34vh, 280px);
-  object-fit: contain;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 240px !important;
+  object-fit: contain !important;
   border-radius: 14px;
   margin: 12px auto 0;
 }
