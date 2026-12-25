@@ -6275,36 +6275,7 @@
       "event": "password",
       "target": "271199",
       "next": [
-        "x-like-notifications",
         "wanglujie-call-delay"
-      ]
-    },
-    {
-      "id": "x-like-notifications",
-      "label": "王橹杰给四条动态点赞",
-      "type": "action",
-      "once": true,
-      "actions": [
-        {
-          "type": "notification",
-          "key": "",
-          "value": "X:LJw (@FerisRain) 喜欢了你的帖子：1"
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "X:LJw (@FerisRain) 喜欢了你的帖子：1"
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "X:LJw (@FerisRain) 喜欢了你的帖子：1"
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "X:LJw (@FerisRain) 喜欢了你的帖子：1"
-        }
       ]
     },
     {
