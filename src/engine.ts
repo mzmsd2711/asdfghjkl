@@ -1,5 +1,9 @@
 import type { Action, Condition, Runtime, StoryNode, Work } from "./schema";
 import { makeItem } from "./schema";
+
+export function isMutedNotification(value: string): boolean {
+  return /^\\s*(?:X|Threads?)(?:\\s*[:：]|$)/i.test(value);
+}
 export function testCondition(c: Condition, s: Runtime): boolean {
   const [scope, ...rest] = c.key.split(":");
   const key = rest.join(":");
@@ -43,9 +47,11 @@ function apply(a: Action, s: Runtime, w: Work) {
     case "hide":
       if (!s.hidden.includes(a.key)) s.hidden.push(a.key);
       break;
-    case "notification":
-      s.notifications.push(String(a.value));
+    case "notification": {
+      const message = String(a.value).trim();
+      if (!isMutedNotification(message)) s.notifications.push(message);
       break;
+    }
     case "call":
       s.notifications.push(`${String(a.value)} 来电`);
       s.incomingCall = {
