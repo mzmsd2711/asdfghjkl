@@ -678,26 +678,25 @@
   color: #0f1419;
 }
 
-/* X timeline media: keep the whole source image visible at a feed-friendly size. */
+/* X timeline media: fill the post column and preserve the source aspect ratio. */
 .mymy-ui.mymy-x .kzxv {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
   height: auto;
   min-height: 0;
   aspect-ratio: auto;
   padding: 0;
+  border: 0;
   overflow: hidden;
-  background: #f5f5f5;
+  background: transparent;
 }
 .mymy-ui.mymy-x .kzxv > img,
 .mymy-ui.mymy-x .kzxv > video {
   display: block;
-  width: auto;
-  height: auto;
+  width: 100%;
   max-width: 100%;
-  max-height: 320px;
+  height: auto;
+  max-height: none;
   object-fit: contain;
   margin: 0;
 }
