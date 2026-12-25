@@ -677,3 +677,27 @@
 .x-post-detail .x-detail-bottom button {
   color: #0f1419;
 }
+
+/* X timeline media: keep the whole source image visible at a feed-friendly size. */
+.mymy-ui.mymy-x .kzxv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  padding: 0;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+.mymy-ui.mymy-x .kzxv > img,
+.mymy-ui.mymy-x .kzxv > video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  margin: 0;
+}
