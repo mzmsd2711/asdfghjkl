@@ -700,3 +700,70 @@
   object-fit: contain;
   margin: 0;
 }
+
+.mymy-x .x-dm-thread {
+  align-items: center;
+  border-bottom: 1px solid #eff3f4;
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  text-align: left;
+  width: 100%;
+}
+.mymy-x .x-dm-thread > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.mymy-x .x-dm-thread small {
+  color: #536471;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mymy-x .x-dm-body {
+  padding: 8px 14px 16px;
+}
+.mymy-x .x-dm-date {
+  color: #536471;
+  font-size: 12px;
+  margin: 16px 0 12px;
+  text-align: center;
+}
+.mymy-x .x-dm-message {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 6px;
+}
+.mymy-x .x-dm-message.outgoing {
+  align-items: flex-end;
+}
+.mymy-x .x-dm-message > small {
+  color: #536471;
+  font-size: 10px;
+  margin-top: 2px;
+}
+.mymy-x .x-dm-bubble,
+.mymy-x .x-dm-call {
+  background: #eff3f4;
+  border-radius: 16px;
+  max-width: 82%;
+  overflow-wrap: anywhere;
+  padding: 8px 12px;
+}
+.mymy-x .x-dm-message.outgoing .x-dm-bubble {
+  background: #1674ad;
+  color: #fff;
+}
+.mymy-x .x-dm-call {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin: 4px 0;
+}
+.mymy-x .x-dm-call small {
+  color: #536471;
+  display: block;
+  margin-top: 2px;
+}

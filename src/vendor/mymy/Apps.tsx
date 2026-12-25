@@ -24,6 +24,7 @@ import {
   Smile,
   Menu,
   Compass,
+  Mail,
 } from "lucide-react";
 import type { SkinProps } from "../../AppSkins";
 import { Avatar, Media } from "../../skins/shared";
@@ -32,6 +33,7 @@ import { useSkinState } from "../../skinState";
 import { makeItem, type Item } from "../../schema";
 import "./ui.css";
 import "./adapter.css";
+import { XDirectMessages } from "./XDirectMessages";
 function grouped(items: Item[]) {
   return [...new Set(items.map((i) => i.title))].map((title) => ({
     title,
@@ -644,6 +646,10 @@ export function MymyX(p: SkinProps) {
     [reposts, setReposts] = useSkinState<string[]>(p, "mymyXReposts", []),
     [marks, setMarks] = useSkinState<string[]>(p, "mymyXMarks", []),
     [query, setQuery] = useState("");
+  const [inboxOpen, setInboxOpen] = useState(false);
+  const [conversation, setConversation] = useState<string | null>(null);
+  const directMessages = p.items.filter((item) => item.folder === "私信");
+  const feed = p.items.filter((item) => item.folder !== "私信");
   const isLiked = (id: string) =>
     typeof p.ui?.["liked-" + id] === "boolean"
       ? Boolean(p.ui["liked-" + id])
@@ -662,12 +668,26 @@ export function MymyX(p: SkinProps) {
     >
       <div className="kzxw">
         <header className="kzxh">
-          <button aria-label="关闭当前App" onClick={p.onBack}>
+          <button
+            aria-label={inboxOpen ? "返回" : "关闭当前App"}
+            onClick={conversation
+              ? () => setConversation(null)
+              : inboxOpen
+                ? () => setInboxOpen(false)
+                : p.onBack}
+          >
             <ArrowLeft />
           </button>
-          <div className="kzxlg">𝕏</div>
+          <div className="kzxlg">{inboxOpen ? conversation ? `${conversation} · 加密聊天` : "私信" : "𝕏"}</div>
           <span className="kzx-header-spacer" aria-hidden="true" />
         </header>
+        {inboxOpen ? (
+          <XDirectMessages
+            items={directMessages}
+            conversation={conversation}
+            onOpen={setConversation}
+          />
+        ) : <>
         <div className="kzxtb">
           {["为你推荐", "正在关注", "添加 +", "时间"].map((t) => (
             <button
@@ -689,7 +709,7 @@ export function MymyX(p: SkinProps) {
           />
         )}
         <div className="kzxfd">
-          {p.items
+          {feed
             .filter((i) => (i.title + i.body).includes(query))
             .map((i) => {
               const account = xAccountForSender(i.sender, i.meta.handle || "");
@@ -773,20 +793,28 @@ export function MymyX(p: SkinProps) {
                 </article>
               );
             })}
-          {!p.items.length && <Blank />}
+          {!feed.length && <Blank />}
         </div>
-        <nav className="kzxnav">
-          {[Home, Search, Bell, MessageCircle].map((Icon, n) => (
+        </>}
+        {!conversation && <nav className="kzxnav">
+          {[Home, Search, Bell, Mail].map((Icon, n) => (
             <button
               key={n}
               aria-label={["时间线", "搜索", "通知", "私信"][n]}
-              onClick={() => n < 2 && setTab(n ? "搜索" : "推荐")}
-              disabled={n > 1}
+              onClick={() => {
+                setInboxOpen(n === 3);
+                if (n < 2) {
+                  setTab(n === 1 ? "搜索" : "为你推荐");
+                  setQuery("");
+                }
+              }}
+              disabled={n === 2}
+              aria-current={n === 3 && inboxOpen ? "page" : undefined}
             >
               <Icon />
             </button>
           ))}
-        </nav>
+        </nav>}
       </div>
     </div>
   );

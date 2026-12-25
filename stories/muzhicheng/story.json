@@ -5517,6 +5517,2702 @@
     ],
     "twitter": [
       {
+        "id": "x-dm-05-16-before-1",
+        "title": "LJw",
+        "body": "丞哥睡了吗",
+        "time": "2026-05-16 00:17",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-16-before-2",
+        "title": "LJw",
+        "body": "没 咋了",
+        "time": "2026-05-16 00:18",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-16-before-3",
+        "title": "LJw",
+        "body": "可以打一下电话吗",
+        "time": "2026-05-16 00:19",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-16-before-4",
+        "title": "LJw",
+        "body": "你不方便就算了",
+        "time": "2026-05-16 00:20",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-16-before-5",
+        "title": "LJw",
+        "body": "你倒是说有啥事",
+        "time": "2026-05-16 00:21",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-16-before-6",
+        "title": "LJw",
+        "body": "没事。就是有点硬",
+        "time": "2026-05-16 00:22",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-16-before-7",
+        "title": "LJw",
+        "body": "……我是不是不该发这个",
+        "time": "2026-05-16 00:23",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-16-before-8",
+        "title": "LJw",
+        "body": "你等我把外放关了再打",
+        "time": "2026-05-16 00:24",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-16-call",
+        "title": "LJw",
+        "body": "语音通话 · 51 分钟",
+        "time": "2026-05-16 01:16",
+        "sender": "LJw",
+        "kind": "call",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain",
+          "startedAt": "2026-05-16 00:25",
+          "durationMinutes": "51",
+          "postId": "x-may-16-one"
+        }
+      },
+      {
+        "id": "x-dm-05-16-after-1",
+        "title": "LJw",
+        "body": "你怎么发了个1",
+        "time": "2026-05-16 01:19",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-16-after-2",
+        "title": "LJw",
+        "body": "想记一下",
+        "time": "2026-05-16 01:20",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-16-after-3",
+        "title": "LJw",
+        "body": "记第一次？",
+        "time": "2026-05-16 01:21",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-16-after-4",
+        "title": "LJw",
+        "body": "记刚才。你别急着给我往后数",
+        "time": "2026-05-16 01:22",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-16-after-5",
+        "title": "LJw",
+        "body": "那我点个赞可以吗",
+        "time": "2026-05-16 01:23",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-16-after-6",
+        "title": "LJw",
+        "body": "你已经点了",
+        "time": "2026-05-16 01:24",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-24-before-1",
+        "title": "LJw",
+        "body": "王橹杰",
+        "time": "2026-05-23 23:49",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-24-before-2",
+        "title": "LJw",
+        "body": "上回那个你今天还想吗",
+        "time": "2026-05-23 23:50",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-24-before-3",
+        "title": "LJw",
+        "body": "想的",
+        "time": "2026-05-23 23:51",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-24-before-4",
+        "title": "LJw",
+        "body": "我以为你不想提",
+        "time": "2026-05-23 23:52",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-24-before-5",
+        "title": "LJw",
+        "body": "我那天困死了",
+        "time": "2026-05-23 23:53",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-24-before-6",
+        "title": "LJw",
+        "body": "那你现在困吗",
+        "time": "2026-05-23 23:54",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-24-before-7",
+        "title": "LJw",
+        "body": "不困。就是耳机只剩百分之六了",
+        "time": "2026-05-23 23:55",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-24-before-8",
+        "title": "LJw",
+        "body": "你先充会儿",
+        "time": "2026-05-23 23:56",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-24-before-9",
+        "title": "LJw",
+        "body": "不想等",
+        "time": "2026-05-23 23:57",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-24-call",
+        "title": "LJw",
+        "body": "语音通话 · 43 分钟",
+        "time": "2026-05-24 00:41",
+        "sender": "CZMuhaha",
+        "kind": "call",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL",
+          "startedAt": "2026-05-23 23:58",
+          "durationMinutes": "43",
+          "postId": "x-may-24-one"
+        }
+      },
+      {
+        "id": "x-dm-05-24-after-1",
+        "title": "LJw",
+        "body": "是耳机没电了吗",
+        "time": "2026-05-24 00:44",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-24-after-2",
+        "title": "LJw",
+        "body": "嗯 突然切外放吓我一跳",
+        "time": "2026-05-24 00:45",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-24-after-3",
+        "title": "LJw",
+        "body": "还好我那时候没说话",
+        "time": "2026-05-24 00:46",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-24-after-4",
+        "title": "LJw",
+        "body": "你在喘啊",
+        "time": "2026-05-24 00:47",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-24-after-5",
+        "title": "LJw",
+        "body": "……外面有人吗",
+        "time": "2026-05-24 00:48",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-24-after-6",
+        "title": "LJw",
+        "body": "没人。我自己吓自己",
+        "time": "2026-05-24 00:49",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-29-before-1",
+        "title": "LJw",
+        "body": "前天你挑的那张我放大看了下",
+        "time": "2026-05-28 23:59",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-29-before-2",
+        "title": "LJw",
+        "body": "不好看吗",
+        "time": "2026-05-29 00:00",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-29-before-3",
+        "title": "LJw",
+        "body": "领口歪的。你没看见？",
+        "time": "2026-05-29 00:01",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-29-before-4",
+        "title": "LJw",
+        "body": "看见了才挑的",
+        "time": "2026-05-29 00:02",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-29-before-5",
+        "title": "LJw",
+        "body": "哦哦哦",
+        "time": "2026-05-29 00:03",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-29-before-6",
+        "title": "LJw",
+        "body": "你别发这个",
+        "time": "2026-05-29 00:04",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-29-before-7",
+        "title": "LJw",
+        "body": "那我发啥",
+        "time": "2026-05-29 00:05",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-29-before-8",
+        "title": "LJw",
+        "body": "可以打电话吗。我打字有点说不出来",
+        "time": "2026-05-29 00:06",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-29-call",
+        "title": "LJw",
+        "body": "语音通话 · 58 分钟",
+        "time": "2026-05-29 01:05",
+        "sender": "LJw",
+        "kind": "call",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain",
+          "startedAt": "2026-05-29 00:07",
+          "durationMinutes": "58",
+          "postId": "x-may-29-one"
+        }
+      },
+      {
+        "id": "x-dm-05-29-after-1",
+        "title": "LJw",
+        "body": "你刚说想从领口伸手的时候怎么说得出来",
+        "time": "2026-05-29 01:08",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-29-after-2",
+        "title": "LJw",
+        "body": "因为电话里看不到你脸",
+        "time": "2026-05-29 01:09",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-29-after-3",
+        "title": "LJw",
+        "body": "你知道我啥表情吗就怕",
+        "time": "2026-05-29 01:10",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-29-after-4",
+        "title": "LJw",
+        "body": "知道一点",
+        "time": "2026-05-29 01:11",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-29-after-5",
+        "title": "LJw",
+        "body": "你刚开始笑了 后面没笑",
+        "time": "2026-05-29 01:12",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-29-after-6",
+        "title": "LJw",
+        "body": "……照片我明天换张发",
+        "time": "2026-05-29 01:13",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-05-29-after-7",
+        "title": "LJw",
+        "body": "那张原图能发我不",
+        "time": "2026-05-29 01:14",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-05-29-after-8",
+        "title": "LJw",
+        "body": "白天再说",
+        "time": "2026-05-29 01:15",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-02-before-1",
+        "title": "LJw",
+        "body": "哥哥 现在能打吗",
+        "time": "2026-06-02 00:01",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-02-before-2",
+        "title": "LJw",
+        "body": "我在吃面",
+        "time": "2026-06-02 00:02",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-02-before-3",
+        "title": "LJw",
+        "body": "那吃完再打",
+        "time": "2026-06-02 00:03",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-02-before-4",
+        "title": "LJw",
+        "body": "你先说要干啥",
+        "time": "2026-06-02 00:04",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-02-before-5",
+        "title": "LJw",
+        "body": "自己弄半天了 有点难受",
+        "time": "2026-06-02 00:05",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-02-before-6",
+        "title": "LJw",
+        "body": "……你等一下 我把碗放了",
+        "time": "2026-06-02 00:06",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-02-call",
+        "title": "LJw",
+        "body": "语音通话 · 47 分钟",
+        "time": "2026-06-02 00:54",
+        "sender": "LJw",
+        "kind": "call",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain",
+          "startedAt": "2026-06-02 00:07",
+          "durationMinutes": "47",
+          "postId": "x-jun-02-one"
+        }
+      },
+      {
+        "id": "x-dm-06-02-after-1",
+        "title": "LJw",
+        "body": "你刚说「慢点」是让我说慢点吗",
+        "time": "2026-06-02 00:57",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-02-after-2",
+        "title": "LJw",
+        "body": "嗯。你一句接一句 我手上跟不上",
+        "time": "2026-06-02 00:58",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-02-after-3",
+        "title": "LJw",
+        "body": "我还以为你嫌我话多",
+        "time": "2026-06-02 00:59",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-02-after-4",
+        "title": "LJw",
+        "body": "平时是有点",
+        "time": "2026-06-02 01:00",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-02-after-5",
+        "title": "LJw",
+        "body": "那刚才呢",
+        "time": "2026-06-02 01:01",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-02-after-6",
+        "title": "LJw",
+        "body": "刚才可以。",
+        "time": "2026-06-02 01:02",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-02-after-7",
+        "title": "LJw",
+        "body": "面坨了",
+        "time": "2026-06-02 01:03",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-13-before-1",
+        "title": "LJw",
+        "body": "王橹杰",
+        "time": "2026-06-13 00:13",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-13-before-2",
+        "title": "LJw",
+        "body": "你上午发又撤回的是啥",
+        "time": "2026-06-13 00:14",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-13-before-3",
+        "title": "LJw",
+        "body": "你看见了啊",
+        "time": "2026-06-13 00:15",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-13-before-4",
+        "title": "LJw",
+        "body": "就看见个哥哥 后面没看全",
+        "time": "2026-06-13 00:16",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-13-before-5",
+        "title": "LJw",
+        "body": "后面是问你晚上能不能打电话",
+        "time": "2026-06-13 00:17",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-13-before-6",
+        "title": "LJw",
+        "body": "那你撤什么",
+        "time": "2026-06-13 00:18",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-13-before-7",
+        "title": "LJw",
+        "body": "上午十点问这个不太好吧",
+        "time": "2026-06-13 00:19",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-13-before-8",
+        "title": "LJw",
+        "body": "都这会儿了。你问",
+        "time": "2026-06-13 00:20",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-13-call",
+        "title": "LJw",
+        "body": "语音通话 · 64 分钟",
+        "time": "2026-06-13 01:25",
+        "sender": "LJw",
+        "kind": "call",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain",
+          "startedAt": "2026-06-13 00:21",
+          "durationMinutes": "64",
+          "postId": "x-jun-13-one"
+        }
+      },
+      {
+        "id": "x-dm-06-13-after-1",
+        "title": "LJw",
+        "body": "你最后是把麦关了还是手机掉了",
+        "time": "2026-06-13 01:28",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-13-after-2",
+        "title": "LJw",
+        "body": "脸压枕头上了",
+        "time": "2026-06-13 01:29",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-13-after-3",
+        "title": "LJw",
+        "body": "我以为你嫌我声音大",
+        "time": "2026-06-13 01:30",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-13-after-4",
+        "title": "LJw",
+        "body": "你声音是大。我快射了你还在那儿哥哥哥哥的",
+        "time": "2026-06-13 01:31",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-13-after-5",
+        "title": "LJw",
+        "body": "穆祉丞",
+        "time": "2026-06-13 01:32",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-13-after-6",
+        "title": "LJw",
+        "body": "这个更吵",
+        "time": "2026-06-13 01:33",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-26-before-1",
+        "title": "LJw",
+        "body": "那件新衣服你今天又穿了？",
+        "time": "2026-06-26 00:13",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-26-before-2",
+        "title": "LJw",
+        "body": "穿了一会儿。洗了",
+        "time": "2026-06-26 00:14",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-26-before-3",
+        "title": "LJw",
+        "body": "哦",
+        "time": "2026-06-26 00:15",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-26-before-4",
+        "title": "LJw",
+        "body": "咋了 你还想看",
+        "time": "2026-06-26 00:16",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-26-before-5",
+        "title": "LJw",
+        "body": "刚刚是想问你穿没穿着",
+        "time": "2026-06-26 00:17",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-26-before-6",
+        "title": "LJw",
+        "body": "没穿了。你继续问",
+        "time": "2026-06-26 00:18",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-26-before-7",
+        "title": "LJw",
+        "body": "……我还是打吧",
+        "time": "2026-06-26 00:19",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-26-call",
+        "title": "LJw",
+        "body": "语音通话 · 52 分钟",
+        "time": "2026-06-26 01:12",
+        "sender": "LJw",
+        "kind": "call",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain",
+          "startedAt": "2026-06-26 00:20",
+          "durationMinutes": "52",
+          "postId": "x-jun-26-one"
+        }
+      },
+      {
+        "id": "x-dm-06-26-after-1",
+        "title": "LJw",
+        "body": "你说想看我脱的时候怎么没声了",
+        "time": "2026-06-26 01:15",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-26-after-2",
+        "title": "LJw",
+        "body": "我在想你要是真开视频怎么办",
+        "time": "2026-06-26 01:16",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-26-after-3",
+        "title": "LJw",
+        "body": "想看吗",
+        "time": "2026-06-26 01:17",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-26-after-4",
+        "title": "LJw",
+        "body": "想。但我现在脸好红",
+        "time": "2026-06-26 01:18",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-26-after-5",
+        "title": "LJw",
+        "body": "我屋灯都关了",
+        "time": "2026-06-26 01:19",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-06-26-after-6",
+        "title": "LJw",
+        "body": "那刚才也是摸黑的？",
+        "time": "2026-06-26 01:20",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-06-26-after-7",
+        "title": "LJw",
+        "body": "不然我还起来开个大灯啊",
+        "time": "2026-06-26 01:21",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-05-before-1",
+        "title": "LJw",
+        "body": "还在刷吗",
+        "time": "2026-07-04 23:53",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-05-before-2",
+        "title": "LJw",
+        "body": "没有 在充电",
+        "time": "2026-07-04 23:54",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-05-before-3",
+        "title": "LJw",
+        "body": "那你打一个",
+        "time": "2026-07-04 23:55",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-05-before-4",
+        "title": "LJw",
+        "body": "你上次说再打就把王橹杰拉黑",
+        "time": "2026-07-04 23:56",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-05-before-5",
+        "title": "LJw",
+        "body": "你也可以不打",
+        "time": "2026-07-04 23:57",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-05-before-6",
+        "title": "LJw",
+        "body": "等等",
+        "time": "2026-07-04 23:58",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-05-before-7",
+        "title": "LJw",
+        "body": "我去拿耳机",
+        "time": "2026-07-04 23:59",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-05-call",
+        "title": "LJw",
+        "body": "语音通话 · 45 分钟",
+        "time": "2026-07-05 00:45",
+        "sender": "LJw",
+        "kind": "call",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain",
+          "startedAt": "2026-07-05 00:00",
+          "durationMinutes": "45",
+          "postId": "x-jul-05-one"
+        }
+      },
+      {
+        "id": "x-dm-07-05-after-1",
+        "title": "LJw",
+        "body": "哥哥 你刚刚说想让我进去",
+        "time": "2026-07-05 00:48",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-05-after-2",
+        "title": "LJw",
+        "body": "我是不是听错了",
+        "time": "2026-07-05 00:49",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-05-after-3",
+        "title": "LJw",
+        "body": "没",
+        "time": "2026-07-05 00:50",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-05-after-4",
+        "title": "LJw",
+        "body": "那你下次能早点说吗",
+        "time": "2026-07-05 00:51",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-05-after-5",
+        "title": "LJw",
+        "body": "几点说合适啊王老师",
+        "time": "2026-07-05 00:52",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-05-after-6",
+        "title": "LJw",
+        "body": "你不要在我快射的时候说就行",
+        "time": "2026-07-05 00:53",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-05-after-7",
+        "title": "LJw",
+        "body": "我又看不见你手",
+        "time": "2026-07-05 00:54",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-05-after-8",
+        "title": "LJw",
+        "body": "我都说等一下了",
+        "time": "2026-07-05 00:55",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-05-after-9",
+        "title": "LJw",
+        "body": "嗷。我以为你让我等你一下",
+        "time": "2026-07-05 00:56",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-18-before-1",
+        "title": "LJw",
+        "body": "你到了没",
+        "time": "2026-07-18 00:14",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-18-before-2",
+        "title": "LJw",
+        "body": "到了。在找插座",
+        "time": "2026-07-18 00:15",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-18-before-3",
+        "title": "LJw",
+        "body": "一个人住吗",
+        "time": "2026-07-18 00:16",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-18-before-4",
+        "title": "LJw",
+        "body": "嗯。你问完到没到就问这个啊",
+        "time": "2026-07-18 00:17",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-18-before-5",
+        "title": "LJw",
+        "body": "因为想打电话",
+        "time": "2026-07-18 00:18",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-18-before-6",
+        "title": "LJw",
+        "body": "你累就算啦",
+        "time": "2026-07-18 00:19",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-18-before-7",
+        "title": "LJw",
+        "body": "打吧。我跟你说旁边那屋电视放得好大声",
+        "time": "2026-07-18 00:20",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-18-call",
+        "title": "LJw",
+        "body": "语音通话 · 63 分钟",
+        "time": "2026-07-18 01:24",
+        "sender": "LJw",
+        "kind": "call",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain",
+          "startedAt": "2026-07-18 00:21",
+          "durationMinutes": "63",
+          "postId": "x-jul-18-one"
+        }
+      },
+      {
+        "id": "x-dm-07-18-after-1",
+        "title": "LJw",
+        "body": "你一直压着声音 我有两句没听清",
+        "time": "2026-07-18 01:27",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-18-after-2",
+        "title": "LJw",
+        "body": "我能听见隔壁电视 你觉得隔壁能不能听见我",
+        "time": "2026-07-18 01:28",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-18-after-3",
+        "title": "LJw",
+        "body": "那我叫你开口的时候你好像还是叫了",
+        "time": "2026-07-18 01:29",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-18-after-4",
+        "title": "LJw",
+        "body": "我就叫了下你名字",
+        "time": "2026-07-18 01:30",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-18-after-5",
+        "title": "LJw",
+        "body": "我想听的就是那个",
+        "time": "2026-07-18 01:31",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-18-after-6",
+        "title": "LJw",
+        "body": "……我去看看门锁了没。刚进来光顾着找插座了",
+        "time": "2026-07-18 01:32",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-29-before-1",
+        "title": "LJw",
+        "body": "还记不记得你上次说要从后面来",
+        "time": "2026-07-29 00:08",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-29-before-2",
+        "title": "LJw",
+        "body": "记得啊",
+        "time": "2026-07-29 00:09",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-29-before-3",
+        "title": "LJw",
+        "body": "我后来想了下 你别一上来就推我",
+        "time": "2026-07-29 00:10",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-29-before-4",
+        "title": "LJw",
+        "body": "我可以扶你腰",
+        "time": "2026-07-29 00:11",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-29-before-5",
+        "title": "LJw",
+        "body": "嗯 我自己往后",
+        "time": "2026-07-29 00:12",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-29-before-6",
+        "title": "LJw",
+        "body": "哥哥",
+        "time": "2026-07-29 00:13",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-29-before-7",
+        "title": "LJw",
+        "body": "能打吗 我不想打字了",
+        "time": "2026-07-29 00:14",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-29-before-8",
+        "title": "LJw",
+        "body": "能。你先把刚才那个说完",
+        "time": "2026-07-29 00:15",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-29-call",
+        "title": "LJw",
+        "body": "语音通话 · 56 分钟",
+        "time": "2026-07-29 01:12",
+        "sender": "LJw",
+        "kind": "call",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain",
+          "startedAt": "2026-07-29 00:16",
+          "durationMinutes": "56",
+          "postId": "x-jul-29-one"
+        }
+      },
+      {
+        "id": "x-dm-07-29-after-1",
+        "title": "LJw",
+        "body": "周六我可能能空半天",
+        "time": "2026-07-29 01:15",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-29-after-2",
+        "title": "LJw",
+        "body": "你话题转好快",
+        "time": "2026-07-29 01:16",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-29-after-3",
+        "title": "LJw",
+        "body": "也没有转吧",
+        "time": "2026-07-29 01:17",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-29-after-4",
+        "title": "LJw",
+        "body": "我周六要看排课",
+        "time": "2026-07-29 01:18",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-29-after-5",
+        "title": "LJw",
+        "body": "好哦",
+        "time": "2026-07-29 01:19",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-07-29-after-6",
+        "title": "LJw",
+        "body": "你也别这会儿就去看票",
+        "time": "2026-07-29 01:20",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-07-29-after-7",
+        "title": "LJw",
+        "body": "……看一眼又没买",
+        "time": "2026-07-29 01:21",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-07-before-1",
+        "title": "LJw",
+        "body": "可以打电话吗哥哥",
+        "time": "2026-08-06 23:19",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-07-before-2",
+        "title": "LJw",
+        "body": "硬得有点难受",
+        "time": "2026-08-06 23:20",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-07-before-3",
+        "title": "LJw",
+        "body": "你睡了就算",
+        "time": "2026-08-06 23:21",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-07-before-4",
+        "title": "LJw",
+        "body": "没睡。弄过了？",
+        "time": "2026-08-06 23:22",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-07-before-5",
+        "title": "LJw",
+        "body": "弄到一半",
+        "time": "2026-08-06 23:23",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-07-before-6",
+        "title": "LJw",
+        "body": "那你先把手拿开",
+        "time": "2026-08-06 23:24",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-07-before-7",
+        "title": "LJw",
+        "body": "拿了",
+        "time": "2026-08-06 23:25",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-07-before-8",
+        "title": "LJw",
+        "body": "这么快",
+        "time": "2026-08-06 23:26",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-07-before-9",
+        "title": "LJw",
+        "body": "其实还没",
+        "time": "2026-08-06 23:27",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-07-before-10",
+        "title": "LJw",
+        "body": "……接电话",
+        "time": "2026-08-06 23:28",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-07-call",
+        "title": "LJw",
+        "body": "语音通话 · 67 分钟",
+        "time": "2026-08-07 00:36",
+        "sender": "CZMuhaha",
+        "kind": "call",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL",
+          "startedAt": "2026-08-06 23:29",
+          "durationMinutes": "67",
+          "postId": "x-aug-07-one"
+        }
+      },
+      {
+        "id": "x-dm-08-07-after-1",
+        "title": "LJw",
+        "body": "你说停之前能不能别还要叫一声丞哥",
+        "time": "2026-08-07 00:39",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-07-after-2",
+        "title": "LJw",
+        "body": "我怕你没在听",
+        "time": "2026-08-07 00:40",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-07-after-3",
+        "title": "LJw",
+        "body": "我在听啊。第二次我停了",
+        "time": "2026-08-07 00:41",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-07-after-4",
+        "title": "LJw",
+        "body": "第一次呢",
+        "time": "2026-08-07 00:42",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-07-after-5",
+        "title": "LJw",
+        "body": "第一次差点就射了 哪等得及",
+        "time": "2026-08-07 00:43",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-07-after-6",
+        "title": "LJw",
+        "body": "我还以为你故意的",
+        "time": "2026-08-07 00:44",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-07-after-7",
+        "title": "LJw",
+        "body": "我有病啊。停住了我也难受",
+        "time": "2026-08-07 00:45",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-15-before-1",
+        "title": "LJw",
+        "body": "王橹杰",
+        "time": "2026-08-14 23:54",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-15-before-2",
+        "title": "LJw",
+        "body": "你是不是觉得叫师兄很好玩",
+        "time": "2026-08-14 23:55",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-15-before-3",
+        "title": "LJw",
+        "body": "我都好几天没叫了",
+        "time": "2026-08-14 23:56",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-15-before-4",
+        "title": "LJw",
+        "body": "你刚才发的语音第一句是啥",
+        "time": "2026-08-14 23:57",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-15-before-5",
+        "title": "LJw",
+        "body": "师兄 宵夜吃了吗",
+        "time": "2026-08-14 23:58",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-15-before-6",
+        "title": "LJw",
+        "body": "……你打过来",
+        "time": "2026-08-14 23:59",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-15-before-7",
+        "title": "LJw",
+        "body": "那我叫你什么",
+        "time": "2026-08-15 00:00",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-15-before-8",
+        "title": "LJw",
+        "body": "自己想",
+        "time": "2026-08-15 00:01",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-15-call",
+        "title": "LJw",
+        "body": "语音通话 · 49 分钟",
+        "time": "2026-08-15 00:51",
+        "sender": "LJw",
+        "kind": "call",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain",
+          "startedAt": "2026-08-15 00:02",
+          "durationMinutes": "49",
+          "postId": "x-aug-15-one"
+        }
+      },
+      {
+        "id": "x-dm-08-15-after-1",
+        "title": "LJw",
+        "body": "那以后什么时候能叫哥哥",
+        "time": "2026-08-15 00:54",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-15-after-2",
+        "title": "LJw",
+        "body": "随便",
+        "time": "2026-08-15 00:55",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-15-after-3",
+        "title": "LJw",
+        "body": "可我刚才换成叫丞哥 你还说「叫回去」",
+        "time": "2026-08-15 00:56",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-15-after-4",
+        "title": "LJw",
+        "body": "刚才是刚才",
+        "time": "2026-08-15 00:57",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-15-after-5",
+        "title": "LJw",
+        "body": "哦",
+        "time": "2026-08-15 00:58",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-15-after-6",
+        "title": "LJw",
+        "body": "师兄宵夜到底吃了吗",
+        "time": "2026-08-15 00:59",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-15-after-7",
+        "title": "LJw",
+        "body": "吃了。别发语音了我现在听你喊这个想笑",
+        "time": "2026-08-15 01:00",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-26-before-1",
+        "title": "LJw",
+        "body": "你那个「怎么还有人不睡觉」说谁呢",
+        "time": "2026-08-25 23:59",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-26-before-2",
+        "title": "LJw",
+        "body": "你啊",
+        "time": "2026-08-26 00:00",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-26-before-3",
+        "title": "LJw",
+        "body": "评论下面问你又不说",
+        "time": "2026-08-26 00:01",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-26-before-4",
+        "title": "LJw",
+        "body": "因为下面不能问你要不要打电话",
+        "time": "2026-08-26 00:02",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-26-before-5",
+        "title": "LJw",
+        "body": "那你来这儿怎么也不问",
+        "time": "2026-08-26 00:03",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-26-before-6",
+        "title": "LJw",
+        "body": "哥哥可以打电话吗",
+        "time": "2026-08-26 00:04",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-26-before-7",
+        "title": "LJw",
+        "body": "这次真的是想弄",
+        "time": "2026-08-26 00:05",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-26-before-8",
+        "title": "LJw",
+        "body": "知道。你等我把微信退了",
+        "time": "2026-08-26 00:06",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-26-call",
+        "title": "LJw",
+        "body": "语音通话 · 61 分钟",
+        "time": "2026-08-26 01:08",
+        "sender": "LJw",
+        "kind": "call",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain",
+          "startedAt": "2026-08-26 00:07",
+          "durationMinutes": "61",
+          "postId": "x-aug-26-one"
+        }
+      },
+      {
+        "id": "x-dm-08-26-after-1",
+        "title": "LJw",
+        "body": "你最后那个嗯是射了还是在回我",
+        "time": "2026-08-26 01:11",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-26-after-2",
+        "title": "LJw",
+        "body": "都算吧。你问的啥我没听全",
+        "time": "2026-08-26 01:12",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-26-after-3",
+        "title": "LJw",
+        "body": "问你还想不想我继续说",
+        "time": "2026-08-26 01:13",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-26-after-4",
+        "title": "LJw",
+        "body": "哦。那我回对了",
+        "time": "2026-08-26 01:14",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-26-after-5",
+        "title": "LJw",
+        "body": "你想听怎么不直接说",
+        "time": "2026-08-26 01:15",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-26-after-6",
+        "title": "LJw",
+        "body": "我一出声你就停下来问我咋了",
+        "time": "2026-08-26 01:16",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
+        "id": "x-dm-08-26-after-7",
+        "title": "LJw",
+        "body": "下次我不停了",
+        "time": "2026-08-26 01:17",
+        "sender": "LJw",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": false,
+        "read": true,
+        "meta": {
+          "handle": "@FerisRain"
+        }
+      },
+      {
+        "id": "x-dm-08-26-after-8",
+        "title": "LJw",
+        "body": "嗯。现在停一下 我真要睡了",
+        "time": "2026-08-26 01:18",
+        "sender": "CZMuhaha",
+        "kind": "text",
+        "folder": "私信",
+        "outgoing": true,
+        "read": true,
+        "meta": {
+          "handle": "@CSno1LL"
+        }
+      },
+      {
         "id": "x-aug-31-return-photo",
         "title": "说了会返图的",
         "body": "说了会返图的",
