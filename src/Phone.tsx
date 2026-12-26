@@ -288,7 +288,7 @@ function PhoneRuntime({
   const s = external ?? own;
   const isXStory = work.id === "muzhicheng-phone";
   const lastEnding = s.endings[s.endings.length - 1];
-  const isXEndingA = !creator && isXStory && lastEnding === "结局 A";
+  const isXEndingAOrC = !creator && isXStory && (lastEnding === "结局 A" || lastEnding === "结局 C");
   const runtimeRef = useRef(s);
   runtimeRef.current = s;
   const noticeEntries = s.notifications
@@ -321,6 +321,7 @@ function PhoneRuntime({
     if (xCallHangupTimerRef.current) clearTimeout(xCallHangupTimerRef.current);
     setXCallReply(false);
     setXCallRemoteHangup(false);
+    const identityExposed = runtimeRef.current.variables.xCallIdentityExposed === true;
     update(
       dispatch(
         work,
@@ -329,7 +330,7 @@ function PhoneRuntime({
         "x-encrypted",
       ),
     );
-    showRemoteLostModeAfterCall();
+    if (identityExposed) showRemoteLostModeAfterCall();
   };
   const freshStartOnly = work.id === "muzhicheng-phone";
   useEffect(() => {
@@ -948,7 +949,7 @@ function PhoneRuntime({
               ))}
             </div>
           )}
-          {!creator && s.endings.length > 0 && !locked && !isXEndingA && (
+          {!creator && s.endings.length > 0 && !locked && !isXEndingAOrC && (
             <div className="story-overlay ending">
               <span className="eyebrow">ENDING · {s.endings.length}</span>
               <h2>故事在这里停泊。</h2>
@@ -1060,6 +1061,7 @@ function PhoneRuntime({
                           call?.target !== "x-encrypted" ||
                           call.status !== "answered"
                         ) return;
+                        update(dispatch(work, runtimeRef.current, "xCallAudioFinished", "x-encrypted"));
                         setXCallReply(true);
                         if (xCallReplyTimerRef.current) clearTimeout(xCallReplyTimerRef.current);
                         xCallReplyTimerRef.current = window.setTimeout(() => {

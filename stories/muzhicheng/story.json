@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 47,
+  "revision": 48,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -9761,7 +9761,8 @@
     "xCallRequested": false,
     "xCallResolved": false,
     "xCallMissed": false,
-    "xCallPresented": false
+    "xCallPresented": false,
+    "xCallIdentityExposed": false
   },
   "events": [
     {
@@ -9806,6 +9807,11 @@
         {
           "type": "variable",
           "key": "xCallPresented",
+          "value": false
+        },
+        {
+          "type": "variable",
+          "key": "xCallIdentityExposed",
           "value": false
         }
       ],
@@ -10024,12 +10030,38 @@
       "y": 260
     },
     {
+      "id": "x-call-audio-finished",
+      "label": "X通话音频播放完毕：身份暴露",
+      "type": "event",
+      "event": "xCallAudioFinished",
+      "target": "x-encrypted",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "xCallIdentityExposed",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 1640,
+      "y": 120
+    },
+    {
       "id": "x-call-ended",
       "label": "X加密通话结束：结局A",
       "type": "event",
       "event": "callEnded",
       "target": "x-encrypted",
-      "conditions": [],
+      "conditions": [
+        {
+          "key": "xCallIdentityExposed",
+          "op": "eq",
+          "value": true
+        }
+      ],
       "logic": "and",
       "actions": [
         {
@@ -10369,6 +10401,188 @@
       "once": true,
       "x": 5700,
       "y": 520
+    },
+    {
+      "id": "x-call-ended-unexposed",
+      "label": "X加密通话提前结束：结局C",
+      "type": "event",
+      "event": "callEnded",
+      "target": "x-encrypted",
+      "conditions": [
+        {
+          "key": "xCallIdentityExposed",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "结局 C"
+        }
+      ],
+      "next": [
+        "x-call-c-message-1-delay"
+      ],
+      "once": true,
+      "x": 1780,
+      "y": 820
+    },
+    {
+      "id": "x-call-c-message-1-delay",
+      "label": "结局C挂断后等待2.5秒",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "x-call-c-message-1"
+      ],
+      "once": true,
+      "x": 2060,
+      "y": 820,
+      "delayMs": 2500
+    },
+    {
+      "id": "x-call-c-message-1",
+      "label": "结局C私信1：刚刚怎么突然断了",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "directMessage",
+          "key": "twitter",
+          "value": "刚刚怎么突然断了？"
+        }
+      ],
+      "next": [
+        "x-call-c-message-2-delay"
+      ],
+      "once": true,
+      "x": 2340,
+      "y": 820
+    },
+    {
+      "id": "x-call-c-message-2-delay",
+      "label": "间隔2.5秒",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "x-call-c-message-2"
+      ],
+      "once": true,
+      "x": 2620,
+      "y": 820,
+      "delayMs": 2500
+    },
+    {
+      "id": "x-call-c-message-2",
+      "label": "结局C私信2：哥哥",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "directMessage",
+          "key": "twitter",
+          "value": "哥哥？"
+        }
+      ],
+      "next": [
+        "x-call-c-message-3-delay"
+      ],
+      "once": true,
+      "x": 2900,
+      "y": 820
+    },
+    {
+      "id": "x-call-c-message-3-delay",
+      "label": "间隔2.5秒",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "x-call-c-message-3"
+      ],
+      "once": true,
+      "x": 3180,
+      "y": 820,
+      "delayMs": 2500
+    },
+    {
+      "id": "x-call-c-message-3",
+      "label": "结局C私信3：我吓到你了吗",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "directMessage",
+          "key": "twitter",
+          "value": "我吓到你了吗？"
+        }
+      ],
+      "next": [
+        "x-call-c-message-4-delay"
+      ],
+      "once": true,
+      "x": 3460,
+      "y": 820
+    },
+    {
+      "id": "x-call-c-message-4-delay",
+      "label": "间隔2.5秒",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "x-call-c-message-4"
+      ],
+      "once": true,
+      "x": 3740,
+      "y": 820,
+      "delayMs": 2500
+    },
+    {
+      "id": "x-call-c-message-4",
+      "label": "结局C私信4：对不起哥哥",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "directMessage",
+          "key": "twitter",
+          "value": "对不起哥哥"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4020,
+      "y": 820
     }
   ],
   "tests": [
@@ -10387,6 +10601,10 @@
         },
         {
           "event": "callAnswered",
+          "target": "x-encrypted"
+        },
+        {
+          "event": "xCallAudioFinished",
           "target": "x-encrypted"
         },
         {
@@ -10477,12 +10695,52 @@
           "target": "x-encrypted"
         },
         {
+          "event": "xCallAudioFinished",
+          "target": "x-encrypted"
+        },
+        {
           "event": "callEnded",
           "target": "x-encrypted"
         }
       ],
       "ending": "结局 A",
       "expectUnlocked": []
+    },
+    {
+      "name": "X加密来电接通后、音频结束前主动挂断进入结局C",
+      "steps": [
+        {
+          "event": "password",
+          "target": "271199"
+        },
+        {
+          "advanceMs": 150000
+        },
+        {
+          "advanceMs": 15000
+        },
+        {
+          "event": "callAnswered",
+          "target": "x-encrypted"
+        },
+        {
+          "event": "callEnded",
+          "target": "x-encrypted"
+        },
+        {
+          "advanceMs": 10000
+        }
+      ],
+      "ending": "结局 C",
+      "expectUnlocked": [],
+      "expectMessages": {
+        "twitter": [
+          "刚刚怎么突然断了？",
+          "哥哥？",
+          "我吓到你了吗？",
+          "对不起哥哥"
+        ]
+      }
     }
   ]
 }
