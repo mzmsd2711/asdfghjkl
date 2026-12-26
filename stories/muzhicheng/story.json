@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 41,
+  "revision": 42,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -9742,7 +9742,8 @@
   "variables": {
     "xCallRequested": false,
     "xCallResolved": false,
-    "xCallMissed": false
+    "xCallMissed": false,
+    "xCallPresented": false
   },
   "events": [
     {
@@ -9766,7 +9767,7 @@
     },
     {
       "id": "wanglujie-incoming-call",
-      "label": "发起X加密来电（仅当前处于X界面时可接听）",
+      "label": "150秒开启25秒X来电接收窗口",
       "type": "action",
       "actions": [
         {
@@ -9783,11 +9784,14 @@
           "type": "variable",
           "key": "xCallMissed",
           "value": false
+        },
+        {
+          "type": "variable",
+          "key": "xCallPresented",
+          "value": false
         }
       ],
-      "next": [
-        "x-call-timeout-delay"
-      ]
+      "next": []
     },
     {
       "id": "wanglujie-declined-wait",
@@ -9913,33 +9917,10 @@
       ]
     },
     {
-      "id": "x-call-timeout-delay",
-      "label": "X来电响铃25秒后自动挂断",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [
-        {
-          "key": "xCallResolved",
-          "op": "eq",
-          "value": false
-        }
-      ],
-      "logic": "and",
-      "actions": [],
-      "next": [
-        "x-call-missed"
-      ],
-      "once": true,
-      "x": 1780,
-      "y": 0,
-      "delayMs": 25000
-    },
-    {
       "id": "x-call-missed",
-      "label": "记录X未接来电",
-      "type": "action",
-      "event": "",
+      "label": "X来电窗口结束或响铃25秒未接：记录未接来电",
+      "type": "event",
+      "event": "xCallMissed",
       "target": "",
       "conditions": [],
       "logic": "and",
@@ -10214,6 +10195,9 @@
           "advanceMs": 150000
         },
         {
+          "advanceMs": 15000
+        },
+        {
           "event": "callAnswered",
           "target": "x-encrypted"
         },
@@ -10260,10 +10244,38 @@
           "advanceMs": 25000
         },
         {
+          "event": "xCallMissed"
+        },
+        {
           "advanceMs": 120000
         }
       ],
       "ending": "",
+      "expectUnlocked": []
+    },
+    {
+      "name": "150秒后25秒内进入X仍可接听静默来电",
+      "steps": [
+        {
+          "event": "password",
+          "target": "271199"
+        },
+        {
+          "advanceMs": 150000
+        },
+        {
+          "advanceMs": 15000
+        },
+        {
+          "event": "callAnswered",
+          "target": "x-encrypted"
+        },
+        {
+          "event": "callEnded",
+          "target": "x-encrypted"
+        }
+      ],
+      "ending": "结局 A",
       "expectUnlocked": []
     }
   ]
