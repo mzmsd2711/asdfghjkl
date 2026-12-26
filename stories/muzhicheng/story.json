@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 43,
+  "revision": 44,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -9706,6 +9706,23 @@
           "CZMuhaha · @CSno1LL: 那就行😼"
         ],
         "likes": 0
+      },
+      {
+        "id": "x-call-b-photo",
+        "title": "LJw",
+        "body": "",
+        "time": "2026-09-02 21:38",
+        "sender": "LJw",
+        "avatar": "./images/wanglujie-avatar.jpg",
+        "kind": "image",
+        "media": "./images/x-chat-photo.jpg",
+        "hidden": true,
+        "folder": "私信",
+        "outgoing": false,
+        "read": false,
+        "meta": {
+          "handle": "@FerisRain"
+        }
       }
     ],
     "voicememos": [
@@ -10154,7 +10171,7 @@
     },
     {
       "id": "x-call-b-message-3",
-      "label": "X结局B微信消息3：结局B",
+      "label": "X结局B微信消息3",
       "type": "action",
       "event": "",
       "target": "",
@@ -10170,7 +10187,105 @@
           "type": "notification",
           "key": "",
           "value": "微信:四代-橹橹: 哥哥回消息呀"
+        }
+      ],
+      "next": [
+        "x-call-b-message-4-delay"
+      ],
+      "once": true,
+      "x": 3180,
+      "y": 520
+    },
+    {
+      "id": "x-call-b-message-4-delay",
+      "label": "间隔2.5秒",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "x-call-b-message-4"
+      ],
+      "once": true,
+      "x": 3460,
+      "y": 520,
+      "delayMs": 2500
+    },
+    {
+      "id": "x-call-b-message-4",
+      "label": "X结局B微信消息4：提示查看私信",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "incomingMessage",
+          "key": "wechat",
+          "value": "看私信好不好"
         },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "微信:四代-橹橹: 看私信好不好"
+        }
+      ],
+      "next": [
+        "x-call-b-photo-delay"
+      ],
+      "once": true,
+      "x": 3740,
+      "y": 520
+    },
+    {
+      "id": "x-call-b-photo-delay",
+      "label": "提示后等待2.5秒发送X私信照片",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "x-call-b-photo-unlock"
+      ],
+      "once": true,
+      "x": 4020,
+      "y": 520,
+      "delayMs": 2500
+    },
+    {
+      "id": "x-call-b-photo-unlock",
+      "label": "王橹杰发送X私信照片",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "x-call-b-photo",
+          "value": "解锁X私信照片"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4300,
+      "y": 520
+    },
+    {
+      "id": "x-call-b-photo-read",
+      "label": "查看X私信照片：结局B",
+      "type": "event",
+      "event": "read",
+      "target": "x-call-b-photo",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
         {
           "type": "ending",
           "key": "",
@@ -10179,7 +10294,7 @@
       ],
       "next": [],
       "once": true,
-      "x": 3180,
+      "x": 4580,
       "y": 520
     }
   ],
@@ -10227,11 +10342,17 @@
           "target": "x-encrypted"
         },
         {
-          "advanceMs": 15000
+          "advanceMs": 20000
+        },
+        {
+          "event": "read",
+          "target": "x-call-b-photo"
         }
       ],
       "ending": "结局 B",
-      "expectUnlocked": []
+      "expectUnlocked": [
+        "x-call-b-photo"
+      ]
     },
     {
       "name": "X来电未接后等待120秒触发普通电话",
