@@ -281,7 +281,15 @@ function PhoneRuntime({
     };
   }, [creator, ready]);
   const s = external ?? own;
-  const isXEndingB = !creator && s.endings[s.endings.length - 1] === "结局 B";
+  const isXStory = work.id === "muzhicheng-phone";
+  const lastEnding = s.endings[s.endings.length - 1];
+  const isXEndingA = !creator && isXStory && lastEnding === "结局 A";
+  const isXEndingB = !creator && isXStory && lastEnding === "结局 B";
+  useEffect(() => {
+    if (!isXEndingA) return;
+    setRemoteLostMode(false);
+    setShowReplayPrompt(false);
+  }, [isXEndingA]);
   useEffect(() => {
     if (!isXEndingB) return;
     setApp("");
@@ -899,7 +907,7 @@ function PhoneRuntime({
             </div>
           )}
           {!creator && s.incomingCall && (
-            <div className="incoming-call-screen">
+            <div className={`incoming-call-screen${s.incomingCall.target === "x-encrypted" ? ` x-encrypted-call-screen ${s.incomingCall.status === "answered" ? "x-call-connected" : "x-call-ringing"}` : ""}`}>
               <audio
                 ref={ringAudioRef}
                 className="incoming-call-ringtone"
@@ -909,14 +917,44 @@ function PhoneRuntime({
                 aria-hidden="true"
                 tabIndex={-1}
               />
-              <small>
-                {s.incomingCall.status === "ringing" ? "来电" : "通话中"} ·
-                作品内模拟
-              </small>
-              <div className="incoming-avatar">
-                {s.incomingCall.caller.slice(0, 1)}
-              </div>
-              <h2>{s.incomingCall.caller}</h2>
+              {s.incomingCall.target === "x-encrypted" ? (
+                <div className="x-call-identity">
+                  <div className="x-call-topline">
+                    <span className="x-call-logo">X</span>
+                    <span>PRIVATE VOICE</span>
+                  </div>
+                  <div className="x-call-security">
+                    <LockKeyhole size={13} strokeWidth={2} />
+                    END-TO-END ENCRYPTED
+                  </div>
+                  <div className="x-call-avatar-wrap">
+                    <div className="x-call-avatar-halo" />
+                    <img src="./images/wanglujie-avatar.jpg" alt="王橹杰" />
+                  </div>
+                  <h2>王橹杰</h2>
+                  <span className="x-call-handle">@FerisRain</span>
+                  <div className="x-call-status">
+                    <span className="x-call-status-dot" />
+                    {s.incomingCall.status === "ringing" ? "正在呼叫你" : "安全连接已建立"}
+                  </div>
+                  <div className="x-call-wave" aria-hidden="true">
+                    {Array.from({ length: 19 }, (_, index) => (
+                      <i key={index} style={{ "--wave-index": index } as CSSProperties} />
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <small>
+                    {s.incomingCall.status === "ringing" ? "来电" : "通话中"} ·
+                    作品内模拟
+                  </small>
+                  <div className="incoming-avatar">
+                    {s.incomingCall.caller.slice(0, 1)}
+                  </div>
+                  <h2>{s.incomingCall.caller}</h2>
+                </>
+              )}
               {s.incomingCall.status === "ringing" && ringAudioBlocked && (
                 <button
                   className="enable-call-ringtone"
@@ -937,8 +975,9 @@ function PhoneRuntime({
               {s.incomingCall.status === "answered" &&
                 (s.incomingCall.target === "x-encrypted" ? (
                   <div className="story-call-audio x-encrypted-call-audio">
-                    <p>加密通话已接通</p>
+                    <p><LockKeyhole size={13} /> 加密通话已接通</p>
                     <audio
+                      className="x-call-audio-player"
                       ref={xCallAudioRef}
                       src="./audio/x-phone.mp3"
                       autoPlay
@@ -952,6 +991,8 @@ function PhoneRuntime({
                           call?.target !== "x-encrypted" ||
                           call.status !== "answered"
                         ) return;
+                        setRemoteLostMode(false);
+                        setShowReplayPrompt(false);
                         update(
                           dispatch(
                             work,
@@ -1042,6 +1083,10 @@ function PhoneRuntime({
                             (call.caller === "Feris" && callAudioStage === 1)
                           ? "callDeclined"
                           : "callEnded";
+                      if (isXEncryptedCall && call.status === "answered") {
+                        setRemoteLostMode(false);
+                        setShowReplayPrompt(false);
+                      }
                       update(
                         dispatch(
                           work,
@@ -1072,7 +1117,9 @@ function PhoneRuntime({
                 >
                   <PhoneIcon size={25} />
                   <span>
-                    {s.incomingCall.status === "ringing" ? "拒接" : "挂断"}
+                    {s.incomingCall.target === "x-encrypted"
+                      ? s.incomingCall.status === "ringing" ? "忽略" : "结束通话"
+                      : s.incomingCall.status === "ringing" ? "拒接" : "挂断"}
                   </span>
                 </button>
                 {s.incomingCall.status === "ringing" && (
