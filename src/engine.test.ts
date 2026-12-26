@@ -88,16 +88,18 @@ describe("story progression", () => {
     expect(isMutedNotification("微信:收到一条消息")).toBe(false);
   });
 
-  it("records an unanswered X call in Phone recent calls without a notification", () => {
+  it("records an unanswered X call in encrypted DMs without a system notification", () => {
     const w = createWork();
     w.nodes[0].actions = [
       { type: "missedCall", key: "Feris", value: "X 加密通话" },
     ];
     const s = dispatch(w, initialRuntime(w), "start");
-    expect(s.messages.phone).toHaveLength(1);
-    expect(s.messages.phone[0].title).toBe("Feris");
-    expect(s.messages.phone[0].kind).toBe("call");
-    expect(s.messages.phone[0].meta.status).toBe("未接");
+    expect(s.messages.twitter).toHaveLength(1);
+    expect(s.messages.twitter[0].title).toBe("LJw");
+    expect(s.messages.twitter[0].kind).toBe("call");
+    expect(s.messages.twitter[0].folder).toBe("私信");
+    expect(s.messages.twitter[0].body).toBe("未接语音通话");
+    expect(s.messages.twitter[0].meta.status).toBe("未接");
     expect(s.notifications).toEqual([]);
   });
   it("preserves save state through JSON roundtrip", () => {
