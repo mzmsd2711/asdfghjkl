@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 40,
+  "revision": 41,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -9681,7 +9681,7 @@
         "id": "x-voice-memo-1",
         "title": "。",
         "body": "",
-        "time": "2026-09-02 21:35",
+        "time": "2026-05-06 01:15",
         "sender": "穆祉丞",
         "kind": "audio",
         "media": "./audio/luyin-x-1.mp3"
@@ -9690,7 +9690,7 @@
         "id": "x-voice-memo-2",
         "title": "、",
         "body": "",
-        "time": "2026-09-02 21:35",
+        "time": "2026-06-13 01:33",
         "sender": "穆祉丞",
         "kind": "audio",
         "media": "./audio/luyin-x-2.mp3"
@@ -9699,7 +9699,7 @@
         "id": "x-voice-memo-3",
         "title": "…",
         "body": "",
-        "time": "2026-09-02 21:35",
+        "time": "2026-08-16 01:00",
         "sender": "穆祉丞",
         "kind": "audio",
         "media": "./audio/luyin-x-3.mp3"
@@ -10063,12 +10063,12 @@
         {
           "type": "incomingMessage",
           "key": "wechat",
-          "value": "哥哥，怎么挂断了？"
+          "value": "原来不是这个打电话吗o(╥﹏╥)o"
         },
         {
           "type": "notification",
           "key": "",
-          "value": "微信:四代-橹橹: 哥哥，怎么挂断了？"
+          "value": "微信:四代-橹橹: 原来不是这个打电话吗o(╥﹏╥)o"
         }
       ],
       "next": [
@@ -10107,12 +10107,12 @@
         {
           "type": "incomingMessage",
           "key": "wechat",
-          "value": "你在忙吗？"
+          "value": "感觉王橹杰脑子要坏掉了……"
         },
         {
           "type": "notification",
           "key": "",
-          "value": "微信:四代-橹橹: 你在忙吗？"
+          "value": "微信:四代-橹橹: 感觉王橹杰脑子要坏掉了……"
         }
       ],
       "next": [
@@ -10141,7 +10141,7 @@
     },
     {
       "id": "x-call-b-message-3",
-      "label": "X结局B微信消息3",
+      "label": "X结局B微信消息3：结局B",
       "type": "action",
       "event": "",
       "target": "",
@@ -10151,56 +10151,12 @@
         {
           "type": "incomingMessage",
           "key": "wechat",
-          "value": "你说过我可以直接打给你的o(╥﹏╥)o"
+          "value": "哥哥回消息呀"
         },
         {
           "type": "notification",
           "key": "",
-          "value": "微信:四代-橹橹: 你说过我可以直接打给你的o(╥﹏╥)o"
-        }
-      ],
-      "next": [
-        "x-call-b-message-4-delay"
-      ],
-      "once": true,
-      "x": 3180,
-      "y": 520
-    },
-    {
-      "id": "x-call-b-message-4-delay",
-      "label": "间隔2.5秒",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [],
-      "next": [
-        "x-call-b-message-4"
-      ],
-      "once": true,
-      "x": 3460,
-      "y": 520,
-      "delayMs": 2500
-    },
-    {
-      "id": "x-call-b-message-4",
-      "label": "X结局B微信消息4：结局B",
-      "type": "action",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "incomingMessage",
-          "key": "wechat",
-          "value": "坏穆祉丞。"
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "微信:四代-橹橹: 坏穆祉丞。"
+          "value": "微信:四代-橹橹: 哥哥回消息呀"
         },
         {
           "type": "ending",
@@ -10210,7 +10166,7 @@
       ],
       "next": [],
       "once": true,
-      "x": 3740,
+      "x": 3180,
       "y": 520
     }
   ],
@@ -10245,7 +10201,7 @@
           "target": "271199"
         },
         {
-          "advanceMs": 150000
+          "advanceMs": 15000
         },
         {
           "event": "callDeclined",
