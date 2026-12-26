@@ -89,7 +89,7 @@ export function XDirectMessages({
                     aria-label="查看照片"
                     onClick={() => onRead(item.id)}
                   >
-                    <Media item className="x-dm-photo" />
+                    <Media item={item} className="x-dm-photo" />
                   </button>
                   <small>{item.time.slice(-5)}</small>
                 </>
