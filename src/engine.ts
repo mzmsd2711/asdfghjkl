@@ -124,7 +124,7 @@ function apply(a: Action, s: Runtime, w: Work) {
           sender: "四代-橹橹",
           avatar: "./images/wanglujie-avatar.jpg",
           body: String(a.value),
-          time: "21:36",
+          time: s.time,
           outgoing: false,
           meta: { senderId: "wanglujie", chatId: "wechat-wanglujie", dynamicIncoming: "true", timeSeparator: String(a.value) === "哥哥，怎么挂断了？" ? "true" : "false" },
         }),
