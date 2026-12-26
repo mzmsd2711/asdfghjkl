@@ -3924,6 +3924,8 @@ label {
   display: flex;
   flex: 1;
   min-width: 0;
+  margin-left: 0;
+  color: inherit;
   flex-direction: column;
   gap: 5px;
 }
