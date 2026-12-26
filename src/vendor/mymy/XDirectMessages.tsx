@@ -94,7 +94,7 @@ export function XDirectMessages({
                     <Media item={item} className="x-dm-photo" />
                   </button>
                   <small className={isRead(item.id) ? "x-dm-read-receipt" : ""}>
-                    {item.time.slice(-5)}{isRead(item.id) ? " · 已读" : ""}
+                    {item.time.slice(-5)}{isRead(item.id) ? " · 对方已读" : ""}
                   </small>
                 </>
               ) : (
