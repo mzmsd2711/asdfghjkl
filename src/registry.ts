@@ -29,6 +29,7 @@ import {
   Film,
   Pin,
   AtSign,
+  Mic,
   Send,
   Tv,
   type LucideIcon,
