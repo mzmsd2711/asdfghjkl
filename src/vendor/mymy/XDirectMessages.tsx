@@ -37,7 +37,13 @@ export function XDirectMessages({
           <button
             key={title}
             className="x-dm-thread"
-            onClick={() => onOpen(title)}
+            onClick={() => {
+              onOpen(title);
+              messages
+                .filter((item) => item.kind === "image" && !item.outgoing)
+                .filter((item) => !isRead(item.id))
+                .forEach((item) => onRead(item.id));
+            }}
           >
             <XAvatar
               name={contact?.sender ?? "LJw"}
