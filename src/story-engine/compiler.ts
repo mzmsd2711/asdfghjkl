@@ -93,6 +93,7 @@ export const storySchema = z
           ),
           ending: z.string(),
           expectUnlocked: z.array(z.string()).default([]),
+          expectMessages: z.record(z.string(), z.array(z.string())).default({}),
         }),
       )
       .default([]),
