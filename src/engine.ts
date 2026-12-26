@@ -62,6 +62,32 @@ function apply(a: Action, s: Runtime, w: Work) {
         status: "ringing",
       };
       break;
+    case "missedCall": {
+      if (s.incomingCall?.target === "x-encrypted") s.incomingCall = null;
+      const id = `x-missed-call-${Math.floor(s.elapsedMs ?? 0)}`;
+      const records = s.messages.phone ?? [];
+      if (!records.some((item) => item.id === id)) {
+        s.messages.phone = [
+          ...records,
+          makeItem({
+            id,
+            title: "Feris",
+            body: "X 加密通话",
+            sender: "Feris",
+            avatar: "./images/wanglujie-avatar.jpg",
+            time: `${s.date ?? "2026-09-02"} ${s.time}`,
+            kind: "call",
+            meta: {
+              number: "138 **** 2107",
+              status: "未接",
+              entryType: "call",
+              source: "X",
+            },
+          }),
+        ];
+      }
+      break;
+    }
     case "clue":
       if (!s.clues.includes(a.key)) s.clues.push(a.key);
       break;
