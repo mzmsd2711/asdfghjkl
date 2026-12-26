@@ -337,7 +337,7 @@ export function WeChatSkin(p: SkinProps) {
                 {utility === "收藏" ? (
                   <span className="wx-favorite-copy">
                     <strong>{i.title}</strong>
-                    <small>{i.body.slice(0, 58)}</small>
+                    <small>{i.sender}{i.body ? `：${i.body.slice(0, 48)}` : i.kind === "image" ? " · 图片" : i.kind === "video" ? " · 视频" : i.kind === "contact-card" ? " · 个人名片" : ""}</small>
                     <time>{i.time}</time>
                   </span>
                 ) : (
