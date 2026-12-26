@@ -114,6 +114,50 @@ describe("story progression", () => {
     expect(s.messages.twitter[0].meta.status).toBe("未接");
     expect(s.notifications).toEqual([]);
   });
+  it("records an ended X call as a centered call bubble before follow-up DMs", () => {
+    const w = createWork();
+    w.phone.date = "2026-09-02";
+    w.phone.time = "21:38";
+    w.nodes = [
+      {
+        id: "x-call-ended-unexposed",
+        label: "X加密通话提前结束",
+        type: "event",
+        event: "callEnded",
+        target: "x-encrypted",
+        conditions: [],
+        logic: "and",
+        actions: [{ type: "callRecord", key: "twitter", value: "通话结束" }],
+        next: [],
+        once: true,
+        x: 0,
+        y: 0,
+      },
+    ];
+    const s = initialRuntime(w);
+    s.date = "2026-09-02";
+    s.time = "21:38";
+    s.elapsedMs = 180000;
+    s.variables.xCallStartedAt = "2026-09-02 21:37";
+    const result = dispatch(w, s, "callEnded", "x-encrypted");
+    const record = result.messages.twitter[0];
+    expect(record.body).toBe("通话结束");
+    expect(record.kind).toBe("call");
+    expect(record.folder).toBe("私信");
+    expect(record.time).toBe("2026-09-02 21:38");
+    expect(record.meta.startedAt).toBe("2026-09-02 21:37");
+    expect(record.meta.status).toBe("已结束");
+  });
+
+  it("captures the start time when an encrypted X call is answered", () => {
+    const w = createWork();
+    const s = initialRuntime(w);
+    s.date = "2026-09-02";
+    s.time = "21:37";
+    const result = dispatch(w, s, "callAnswered", "x-encrypted");
+    expect(result.variables.xCallStartedAt).toBe("2026-09-02 21:37");
+  });
+
   it("preserves save state through JSON roundtrip", () => {
     const w = createWork();
     const s = dispatch(w, initialRuntime(w), "read", "note-clue");
