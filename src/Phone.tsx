@@ -213,6 +213,10 @@ function PhoneRuntime({
   const [appPasswordValue, setAppPasswordValue] = useState("");
   const [appPasswordError, setAppPasswordError] = useState("");
   const [appPasswordVerifiedFor, setAppPasswordVerifiedFor] = useState("");
+  const appRef = useRef(app);
+  appRef.current = app;
+  const appPasswordVerifiedRef = useRef(appPasswordVerifiedFor);
+  appPasswordVerifiedRef.current = appPasswordVerifiedFor;
   const [homeRequest, setHomeRequest] = useState(0);
   const [locked, setLocked] = useState(!creator);
   const [showIntro, setShowIntro] = useState(!creator);
@@ -226,6 +230,7 @@ function PhoneRuntime({
   const [banner, setBanner] = useState("");
   const [callAudioStage, setCallAudioStage] = useState<0 | 1 | 2>(0);
   const callAudioRef = useRef<HTMLAudioElement>(null);
+  const xCallAudioRef = useRef<HTMLAudioElement>(null);
   const ringAudioRef = useRef<HTMLAudioElement>(null);
   const [ringAudioBlocked, setRingAudioBlocked] = useState(false);
   const noticesSeen = useRef(0);
@@ -336,6 +341,22 @@ function PhoneRuntime({
       lastTick = now;
       const previous = runtimeRef.current;
       const next = advance(work, previous, elapsed);
+      const xCallJustTriggered =
+        freshStartOnly &&
+        previous.variables.xCallRequested !== true &&
+        next.variables.xCallRequested === true;
+      if (
+        xCallJustTriggered &&
+        next.variables.xCallResolved !== true &&
+        appRef.current === "twitter" &&
+        appPasswordVerifiedRef.current === "twitter"
+      ) {
+        next.incomingCall = {
+          caller: "Feris",
+          target: "x-encrypted",
+          status: "ringing",
+        };
+      }
       runtimeRef.current = next;
       const changed =
         next.time !== previous.time ||
@@ -373,6 +394,17 @@ function PhoneRuntime({
       // Mobile browsers may require the user to tap play when autoplay is blocked.
     });
   }, [freshStartOnly, s.incomingCall?.status, callAudioStage]);
+  useEffect(() => {
+    if (
+      !freshStartOnly ||
+      s.incomingCall?.target !== "x-encrypted" ||
+      s.incomingCall.status !== "answered"
+    ) return;
+    const player = xCallAudioRef.current;
+    if (player) void player.play().catch(() => {
+      // The visible audio controls remain available if autoplay is blocked.
+    });
+  }, [freshStartOnly, s.incomingCall?.target, s.incomingCall?.status]);
   const event = (event: string, target: string) => {
     if (!creator) update(dispatch(work, runtimeRef.current, event, target));
   };
@@ -891,7 +923,35 @@ function PhoneRuntime({
                 </button>
               )}
               {s.incomingCall.status === "answered" &&
-                (freshStartOnly ? (
+                (s.incomingCall.target === "x-encrypted" ? (
+                  <div className="story-call-audio x-encrypted-call-audio">
+                    <p>加密通话已接通</p>
+                    <audio
+                      ref={xCallAudioRef}
+                      src="./audio/x-phone.mp3"
+                      autoPlay
+                      controls
+                      preload="auto"
+                      controlsList="nodownload noplaybackrate"
+                      onContextMenu={(event) => event.preventDefault()}
+                      onEnded={() => {
+                        const call = runtimeRef.current.incomingCall;
+                        if (
+                          call?.target !== "x-encrypted" ||
+                          call.status !== "answered"
+                        ) return;
+                        update(
+                          dispatch(
+                            work,
+                            { ...runtimeRef.current, incomingCall: null },
+                            "callEnded",
+                            "x-encrypted",
+                          ),
+                        );
+                      }}
+                    />
+                  </div>
+                ) : freshStartOnly ? (
                   <div className="story-call-audio">
                     {callAudioStage === 2 && (
                       <div className="story-call-reply">你：嗯</div>
@@ -963,17 +1023,27 @@ function PhoneRuntime({
                     const call = runtimeRef.current.incomingCall;
                     if (call) {
                       setCallAudioStage(0);
+                      const isXEncryptedCall = call.target === "x-encrypted";
+                      const nextEvent = isXEncryptedCall
+                        ? call.status === "ringing" ? "callDeclined" : "callEnded"
+                        : call.status === "ringing" ||
+                            (call.caller === "Feris" && callAudioStage === 1)
+                          ? "callDeclined"
+                          : "callEnded";
                       update(
                         dispatch(
                           work,
                           { ...runtimeRef.current, incomingCall: null },
-                          call.status === "ringing" ||
-                          (call.caller === "Feris" && callAudioStage === 1)
-                            ? "callDeclined"
-                            : "callEnded",
+                          nextEvent,
                           call.target || call.caller,
                         ),
-                      );                      if (call.caller === "Feris" && call.status === "answered" && callAudioStage === 2) {
+                      );
+                      if (
+                        !isXEncryptedCall &&
+                        call.caller === "Feris" &&
+                        call.status === "answered" &&
+                        callAudioStage === 2
+                      ) {
                         window.setTimeout(() => {
                           setApp("");
                           setPanel("");
@@ -999,7 +1069,7 @@ function PhoneRuntime({
                     onClick={() => {
                       const call = runtimeRef.current.incomingCall;
                       if (call) {
-                        if (freshStartOnly) setCallAudioStage(1);
+                        if (freshStartOnly && call.target !== "x-encrypted") setCallAudioStage(1);
                         update(
                           dispatch(
                             work,
