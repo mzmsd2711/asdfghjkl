@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 46,
+  "revision": 47,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -3064,7 +3064,7 @@
     },
     {
       "id": "wechat-file-transfer",
-      "title": "文件传输助手",
+      "title": "Feris",
       "participants": [
         "owner"
       ],
@@ -3075,7 +3075,7 @@
           "body": "X：0108",
           "time": "23:18",
           "senderId": "owner",
-          "avatar": "./images/muzhicheng-avatar.jpg",
+          "avatar": "./images/wanglujie-avatar.jpg",
           "kind": "text",
           "folder": "收藏",
           "favorite": true,
@@ -3091,7 +3091,7 @@
           "body": "Threads：071116",
           "time": "22:46",
           "senderId": "owner",
-          "avatar": "./images/muzhicheng-avatar.jpg",
+          "avatar": "./images/wanglujie-avatar.jpg",
           "kind": "text",
           "folder": "收藏",
           "favorite": true,
@@ -3107,7 +3107,7 @@
           "body": "语音备忘录：0108",
           "time": "",
           "senderId": "owner",
-          "avatar": "./images/muzhicheng-avatar.jpg",
+          "avatar": "./images/wanglujie-avatar.jpg",
           "kind": "text",
           "folder": "收藏",
           "favorite": true,
@@ -3123,7 +3123,7 @@
           "body": "加密相册：1224",
           "time": "",
           "senderId": "owner",
-          "avatar": "./images/muzhicheng-avatar.jpg",
+          "avatar": "./images/wanglujie-avatar.jpg",
           "kind": "text",
           "folder": "收藏",
           "favorite": true,
@@ -3134,7 +3134,7 @@
           }
         }
       ],
-      "app": "wechat"
+      "app": "messages"
     }
   ],
   "content": {
