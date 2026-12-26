@@ -11,6 +11,7 @@ const native = new Set([
   "camera",
   "safari",
   "notes",
+  "voicememos",
   "calendar",
   "mail",
   "clock",
