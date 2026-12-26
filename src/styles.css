@@ -3912,6 +3912,38 @@ label {
   margin-left: auto;
   color: #bbb;
 }
+
+.wx-discovery.wx-favorite-item {
+  min-height: 82px;
+  padding: 13px 17px;
+  margin-top: 0;
+  border-bottom: 1px solid #f0f0f0;
+  gap: 10px;
+}
+.wx-favorite-copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+.wx-favorite-copy strong {
+  color: #222;
+  font-size: 13px;
+  font-weight: 600;
+}
+.wx-favorite-copy small {
+  overflow: hidden;
+  color: #858585;
+  font-size: 11px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wx-favorite-copy time {
+  color: #aaa;
+  font-size: 10px;
+}
 .wx-profile {
   background: #fff;
   display: flex;
