@@ -939,7 +939,13 @@ function PhoneRuntime({
                   </div>
                   <div className="x-call-wave" aria-hidden="true">
                     {Array.from({ length: 19 }, (_, index) => (
-                      <i key={index} style={{ "--wave-index": index } as CSSProperties} />
+                      <i
+                        key={index}
+                        style={{
+                          height: `${5 + (index % 5) * 4}px`,
+                          animationDelay: `${index * -65}ms`,
+                        }}
+                      />
                     ))}
                   </div>
                 </div>
