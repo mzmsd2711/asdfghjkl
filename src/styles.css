@@ -4966,6 +4966,190 @@ label {
   transform: rotate(135deg);
 }
 
+/* X encrypted voice call — intentionally distinct from the iOS phone UI. */
+.x-encrypted-call-screen {
+  overflow: hidden;
+  justify-content: flex-start;
+  padding: 28px 24px 30px;
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(41, 54, 68, .9), transparent 48%),
+    linear-gradient(160deg, #11151b 0%, #080a0e 58%, #030405 100%);
+  color: #f7f9fb;
+}
+.x-call-identity {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.x-call-topline {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #aab4bf;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.x-call-logo {
+  color: #fff;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.08em;
+}
+.x-call-security {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 34px;
+  padding: 8px 12px;
+  border: 1px solid rgba(126, 173, 207, .24);
+  border-radius: 999px;
+  color: #9ebbd1;
+  background: rgba(91, 139, 174, .08);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.x-call-avatar-wrap {
+  width: 124px;
+  height: 124px;
+  margin-top: 39px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.x-call-avatar-halo {
+  position: absolute;
+  inset: -10px;
+  border: 1px solid rgba(126, 173, 207, .32);
+  border-radius: 50%;
+  box-shadow: 0 0 35px rgba(50, 136, 190, .18), inset 0 0 24px rgba(50, 136, 190, .08);
+  animation: x-call-halo 2.4s ease-in-out infinite;
+}
+.x-call-avatar-wrap img {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, .78);
+  box-shadow: 0 12px 42px rgba(0, 0, 0, .45);
+}
+.x-call-identity h2 {
+  margin: 25px 0 0;
+  color: #fff;
+  font-size: 29px;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+.x-call-handle {
+  margin-top: 7px;
+  color: #8895a3;
+  font-size: 13px;
+}
+.x-call-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: #c0cad4;
+  font-size: 12px;
+}
+.x-call-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #29c785;
+  box-shadow: 0 0 10px rgba(41, 199, 133, .8);
+}
+.x-call-wave {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 18px;
+}
+.x-call-wave i {
+  width: 2px;
+  height: calc(5px + (var(--wave-index) % 5) * 4px);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #a7d8f5, #428bb8);
+  opacity: .72;
+  animation: x-call-wave 850ms ease-in-out infinite alternate;
+  animation-delay: calc(var(--wave-index) * -65ms);
+}
+.x-call-connected .x-call-wave i {
+  animation-duration: 430ms;
+}
+.x-encrypted-call-screen .enable-call-ringtone {
+  margin-top: 8px;
+  border-color: rgba(144, 185, 214, .4);
+  background: rgba(89, 140, 178, .14);
+  color: #c9e5f7;
+}
+.x-encrypted-call-audio {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  border: 1px solid rgba(126, 173, 207, .2);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .055);
+  box-sizing: border-box;
+}
+.x-encrypted-call-audio p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  color: #c5d9e8;
+  font-size: 11px;
+}
+.x-encrypted-call-audio .x-call-audio-player {
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  filter: invert(1) hue-rotate(180deg);
+}
+.x-encrypted-call-screen .incoming-actions {
+  margin-top: auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+.x-encrypted-call-screen .incoming-actions > button {
+  gap: 10px;
+  color: #aeb9c4;
+  font-size: 11px;
+}
+.x-encrypted-call-screen .incoming-actions > button > svg {
+  width: 64px;
+  height: 64px;
+  padding: 21px;
+  box-sizing: border-box;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+}
+.x-encrypted-call-screen.x-call-ringing .incoming-actions > .decline-call > svg {
+  background: #343b45;
+  transform: none;
+}
+.x-encrypted-call-screen .incoming-actions > .accept-call > svg {
+  background: #159d70;
+}
+.x-encrypted-call-screen.x-call-connected .incoming-actions > .decline-call > svg {
+  background: #e34f58;
+  transform: rotate(135deg);
+}
+@keyframes x-call-halo {
+  0%, 100% { transform: scale(.98); opacity: .65; }
+  50% { transform: scale(1.045); opacity: 1; }
+}
+@keyframes x-call-wave {
+  from { transform: scaleY(.45); opacity: .45; }
+  to { transform: scaleY(1.2); opacity: 1; }
+}
+
 .remote-lost-mode {
   position: absolute;
   inset: 0;
