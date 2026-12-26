@@ -223,7 +223,7 @@ export function WeChatSkin(p: SkinProps) {
   const conversations = [
     ...new Set(
       p.items
-        .filter((i) => !["朋友圈", "我"].includes(i.folder))
+        .filter((i) => !["朋友圈", "我", "收藏"].includes(i.folder))
         .map((i) => i.title),
     ),
   ].sort((a, b) => {
@@ -233,7 +233,7 @@ export function WeChatSkin(p: SkinProps) {
       (ib < 0 ? Number.MAX_SAFE_INTEGER : ib);
   });
   const contacts = [
-    ...new Set(p.items.map((i) => i.sender).filter((s) => s !== "我")),
+    ...new Set(p.items.filter((i) => i.folder !== "收藏").map((i) => i.sender).filter((s) => s !== "我")),
   ].sort((a, b) => {
     // zh-CN collation sorts Chinese first characters by pinyin alongside Latin A-Z.
     const first = a[0].localeCompare(b[0], "zh-CN", { sensitivity: "base" });
@@ -331,10 +331,18 @@ export function WeChatSkin(p: SkinProps) {
             .map((i) => (
               <button
                 key={i.id}
-                className="wx-discovery"
+                className={`wx-discovery ${utility === "收藏" ? "wx-favorite-item" : ""}`}
                 onClick={() => p.onItem(i)}
               >
-                {i.title}
+                {utility === "收藏" ? (
+                  <span className="wx-favorite-copy">
+                    <strong>{i.title}</strong>
+                    <small>{i.body.slice(0, 58)}</small>
+                    <time>{i.time}</time>
+                  </span>
+                ) : (
+                  i.title
+                )}
                 <span>›</span>
               </button>
             ))}
