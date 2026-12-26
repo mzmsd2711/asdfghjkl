@@ -702,7 +702,7 @@ function PhoneRuntime({
                 </div>
                 <section className="game-intro-section">
                   <h2>请注意</h2>
-                  <p>本作品为虚构的互动同人创作，人物相关情节、聊天及社交媒体内容均属于创作设定，请勿将其当作现实信息传播。未成年人请勿游玩。</p>
+                  <p>本作品为虚构的互动同人创作，人物相关情节、聊天及社交媒体内容均属于创作设定，请勿将其当作现实信息传播。<strong className="game-intro-age-warning">未成年人请勿游玩。</strong></p>
                 </section>
                 <section className="game-intro-section game-intro-thanks">
                   <h2>致谢</h2>
