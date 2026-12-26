@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 33,
+  "revision": 34,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -21,7 +21,15 @@
     "camera",
     "safari",
     "notes",
-    "voicememos",
+    {
+      "id": "voicememos",
+      "name": "语音备忘录",
+      "installed": true,
+      "visible": false,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
     "calendar",
     "music",
     "settings",
@@ -9568,34 +9576,7 @@
         "likes": 0
       }
     ],
-    "voicememos": [
-      {
-        "id": "memo-wlj-01",
-        "title": "未命名录音 001",
-        "body": "",
-        "time": "2026-08-15 01:00",
-        "sender": "穆祉丞",
-        "kind": "audio",
-        "media": "./audio/wlj1.mp3",
-        "folder": "所有录音",
-        "meta": {
-          "source": "语音备忘录"
-        }
-      },
-      {
-        "id": "memo-wlj-02",
-        "title": "未命名录音 002",
-        "body": "",
-        "time": "2026-08-26 01:18",
-        "sender": "穆祉丞",
-        "kind": "audio",
-        "media": "./audio/wlj2.mp3",
-        "folder": "所有录音",
-        "meta": {
-          "source": "语音备忘录"
-        }
-      }
-    ]
+    "voicememos": []
   },
   "variables": {},
   "events": [
