@@ -19,6 +19,7 @@ export const itemSchema = z.object({
       "transfer",
       "contact-card",
       "call",
+      "missedCall",
       "order",
       "note",
       "post",
