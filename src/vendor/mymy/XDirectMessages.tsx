@@ -16,7 +16,7 @@ export function XDirectMessages({
   useEffect(() => {
     const element = scroller.current;
     if (conversation && element) element.scrollTop = element.scrollHeight;
-  }, [conversation]);
+  }, [conversation, items.length]);
 
   if (!conversation) {
     const messages = [...items].sort((a, b) => b.time.localeCompare(a.time));
