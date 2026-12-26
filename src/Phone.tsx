@@ -1710,7 +1710,12 @@ function AppContent({
           {app.engine === "messaging" ? (
             chats.map((t) => {
               const list = shown.filter((i) => i.title === t),
-                last = list[list.length - 1];
+                last = list[list.length - 1],
+                avatar = safeMedia(
+                  list.find((i) => !i.outgoing && i.avatar)?.avatar ||
+                    list.find((i) => i.avatar)?.avatar ||
+                    "",
+                );
               return (
                 <button
                   className="contact-row"
@@ -1721,7 +1726,7 @@ function AppContent({
                   }}
                 >
                   <span className="avatar" style={{ background: app.color }}>
-                    {t.slice(0, 1)}
+                    {avatar ? <img src={avatar} alt={`${t}头像`} /> : t.slice(0, 1)}
                   </span>
                   <span>
                     <strong>{t}</strong>
