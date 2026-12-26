@@ -8,6 +8,7 @@ export const detailedIcons = new Set([
   "files",
   "weather",
   "notes",
+  "voicememos",
   "reminders",
   "wallet",
   "qq",
@@ -207,6 +208,14 @@ export function DetailedArtwork({ id }: { id: string }) {
         ))}
       </>
     );
+  } else if (id === "voicememos") {
+    bg = g("red");
+    art = (
+      <g fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M24 37V19a5 5 0 0 1 10 0v18a9 9 0 0 1-18 0V25" />
+        <path d="M34 29h8M42 23v12a6 6 0 0 1-12 0" />
+      </g>
+    );
   } else if (id === "reminders") {
     art = (
       <>
@@ -273,6 +282,7 @@ export function DetailedArtwork({ id }: { id: string }) {
         {[
           ["paper", "#fff", "#ededed"],
           ["blue", "#09c2ff", "#0757ef"],
+          ["red", "#ff625b", "#c91e36"],
           ["metal", "#f6f6f6", "#9c9da0"],
           ["steel", "#bdbfc3", "#6e7078"],
           ["sun", "#ffe82d", "#ffae00"],
