@@ -52,6 +52,7 @@ export const actionSchema = z.object({
     "notification",
     "message",
     "incomingMessage",
+    "directMessage",
     "time",
     "ending",
     "choice",
