@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 35,
+  "revision": 36,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -599,7 +599,9 @@
           "time": "15:09",
           "senderId": "wanglujie",
           "avatar": "./images/wanglujie-avatar.jpg",
-          "kind": "text"
+          "kind": "text",
+          "folder": "收藏",
+          "favorite": true
         },
         {
           "id": "wx-chat-aug-24",
@@ -635,7 +637,9 @@
           "time": "23:20",
           "senderId": "wanglujie",
           "avatar": "./images/wanglujie-avatar.jpg",
-          "kind": "text"
+          "kind": "text",
+          "folder": "收藏",
+          "favorite": true
         },
         {
           "id": "wx-chat-aug-28",
@@ -797,7 +801,9 @@
           "time": "17:44",
           "senderId": "wanglujie",
           "avatar": "./images/wanglujie-avatar.jpg",
-          "kind": "text"
+          "kind": "text",
+          "folder": "收藏",
+          "favorite": true
         },
         {
           "id": "wx-chat-aug-46",
@@ -887,7 +893,9 @@
           "time": "22:54",
           "senderId": "wanglujie",
           "avatar": "./images/wanglujie-avatar.jpg",
-          "kind": "text"
+          "kind": "text",
+          "folder": "收藏",
+          "favorite": true
         },
         {
           "id": "wx-chat-aug-19-8",
@@ -905,7 +913,9 @@
           "time": "22:55",
           "senderId": "wanglujie",
           "avatar": "./images/wanglujie-avatar.jpg",
-          "kind": "text"
+          "kind": "text",
+          "folder": "收藏",
+          "favorite": true
         },
         {
           "id": "wx-chat-aug-19-10",
@@ -941,7 +951,9 @@
           "time": "23:55",
           "senderId": "owner",
           "avatar": "./images/muzhicheng-avatar.jpg",
-          "kind": "text"
+          "kind": "text",
+          "folder": "收藏",
+          "favorite": true
         },
         {
           "id": "wx-chat-aug-19-14",
@@ -1485,7 +1497,9 @@
           "time": "16:08",
           "senderId": "wanglujie",
           "avatar": "./images/wanglujie-avatar.jpg",
-          "kind": "text"
+          "kind": "text",
+          "folder": "收藏",
+          "favorite": true
         },
         {
           "id": "wx-chat-aug-31-14",
@@ -1647,7 +1661,9 @@
           "time": "16:08",
           "senderId": "wanglujie",
           "avatar": "./images/wanglujie-avatar.jpg",
-          "kind": "text"
+          "kind": "text",
+          "folder": "收藏",
+          "favorite": true
         },
         {
           "id": "wx-chat-aug-31-32",
@@ -1764,7 +1780,9 @@
           "time": "16:08",
           "senderId": "wanglujie",
           "avatar": "./images/wanglujie-avatar.jpg",
-          "kind": "text"
+          "kind": "text",
+          "folder": "收藏",
+          "favorite": true
         },
         {
           "id": "wx-chat-aug-31-45",
@@ -1953,7 +1971,9 @@
           "time": "18:29",
           "senderId": "wanglujie",
           "avatar": "./images/wanglujie-avatar.jpg",
-          "kind": "text"
+          "kind": "text",
+          "folder": "收藏",
+          "favorite": true
         },
         {
           "id": "wx-chat-sep-02-08",
@@ -2269,7 +2289,9 @@
             "contactId": "lost-most-piercing",
             "contactName": "LOST MOST穿孔",
             "contactAvatar": "./images/lost-most-avatar.jpg"
-          }
+          },
+          "folder": "收藏",
+          "favorite": true
         }
       ]
     },
@@ -2812,7 +2834,9 @@
             "groupChat": "true",
             "groupAvatar": "default"
           },
-          "media": "./videos/video1.mp4"
+          "media": "./videos/video1.mp4",
+          "folder": "收藏",
+          "favorite": true
         },
         {
           "id": "wx-devil-stage-10",
@@ -2986,7 +3010,9 @@
             "groupAvatar": "default",
             "groupNickname": "四代-王橹杰"
           },
-          "media": "./images/lmyingcang.jpg"
+          "media": "./images/lmyingcang.jpg",
+          "folder": "收藏",
+          "favorite": true
         },
         {
           "id": "wx-devil-stage-23",
@@ -9577,72 +9603,7 @@
       }
     ],
     "voicememos": [],
-    "wechat": [
-      {
-        "id": "wx-fav-birthday-cake",
-        "title": "蛋糕店收藏",
-        "body": "1月8号那天要用，记得提前预约。少糖，奶油也别太多。",
-        "time": "8月28日 22:16",
-        "sender": "我",
-        "avatar": "./images/muzhicheng-avatar.jpg",
-        "kind": "note",
-        "folder": "收藏",
-        "favorite": true,
-        "outgoing": true,
-        "meta": {
-          "source": "微信收藏",
-          "category": "生活"
-        }
-      },
-      {
-        "id": "wx-fav-birthday-gift",
-        "title": "生日礼物参考",
-        "body": "2007年11月16日。上次随口说喜欢的那个，先收藏起来，等快到日子再拿出来。",
-        "time": "8月29日 00:18",
-        "sender": "我",
-        "avatar": "./images/muzhicheng-avatar.jpg",
-        "kind": "note",
-        "folder": "收藏",
-        "favorite": true,
-        "outgoing": true,
-        "meta": {
-          "source": "微信收藏",
-          "category": "礼物"
-        }
-      },
-      {
-        "id": "wx-fav-movie",
-        "title": "想一起看的电影",
-        "body": "这部他说一直没看完，等下次见面再一起看。先存着，别忘了。",
-        "time": "8月30日 19:42",
-        "sender": "我",
-        "avatar": "./images/muzhicheng-avatar.jpg",
-        "kind": "note",
-        "folder": "收藏",
-        "favorite": true,
-        "outgoing": true,
-        "meta": {
-          "source": "微信收藏",
-          "category": "影音"
-        }
-      },
-      {
-        "id": "wx-fav-trip",
-        "title": "周末路线",
-        "body": "把路线先存下来。天气好的时候可以去走走，不用赶时间。",
-        "time": "8月31日 21:07",
-        "sender": "我",
-        "avatar": "./images/muzhicheng-avatar.jpg",
-        "kind": "note",
-        "folder": "收藏",
-        "favorite": true,
-        "outgoing": true,
-        "meta": {
-          "source": "微信收藏",
-          "category": "出行"
-        }
-      }
-    ]
+    "wechat": []
   },
   "variables": {},
   "events": [
