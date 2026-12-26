@@ -59,6 +59,7 @@ export const actionSchema = z.object({
     "clue",
     "call",
     "missedCall",
+    "callRecord",
   ]),
   key: z.string(),
   value: z.union([z.string(), z.number(), z.boolean()]),
