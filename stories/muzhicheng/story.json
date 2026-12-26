@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 48,
+  "revision": 49,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -9762,7 +9762,8 @@
     "xCallResolved": false,
     "xCallMissed": false,
     "xCallPresented": false,
-    "xCallIdentityExposed": false
+    "xCallIdentityExposed": false,
+    "xCallStartedAt": ""
   },
   "events": [
     {
@@ -10068,6 +10069,11 @@
           "type": "ending",
           "key": "",
           "value": "结局 A"
+        },
+        {
+          "type": "callRecord",
+          "key": "twitter",
+          "value": "通话结束"
         }
       ],
       "next": [],
@@ -10421,6 +10427,11 @@
           "type": "ending",
           "key": "",
           "value": "结局 C"
+        },
+        {
+          "type": "callRecord",
+          "key": "twitter",
+          "value": "通话结束"
         }
       ],
       "next": [
