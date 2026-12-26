@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 39,
+  "revision": 40,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -9707,11 +9707,15 @@
     ],
     "wechat": []
   },
-  "variables": {},
+  "variables": {
+    "xCallRequested": false,
+    "xCallResolved": false,
+    "xCallMissed": false
+  },
   "events": [
     {
       "id": "wanglujie-call-on-unlock",
-      "label": "解锁后开始等待Feris来电",
+      "label": "进入桌面后开始等待150秒触发X加密来电",
       "type": "event",
       "event": "password",
       "target": "271199",
@@ -9721,28 +9725,41 @@
     },
     {
       "id": "wanglujie-call-delay",
-      "label": "解锁后六十秒",
+      "label": "进入桌面后150秒",
       "type": "delay",
-      "delayMs": 60000,
+      "delayMs": 150000,
       "next": [
         "wanglujie-incoming-call"
       ]
     },
     {
       "id": "wanglujie-incoming-call",
-      "label": "Feris来电",
+      "label": "发起X加密来电（仅当前处于X界面时可接听）",
       "type": "action",
       "actions": [
         {
-          "type": "call",
-          "key": "wanglujie",
-          "value": "Feris"
+          "type": "variable",
+          "key": "xCallRequested",
+          "value": true
+        },
+        {
+          "type": "variable",
+          "key": "xCallResolved",
+          "value": false
+        },
+        {
+          "type": "variable",
+          "key": "xCallMissed",
+          "value": false
         }
+      ],
+      "next": [
+        "x-call-timeout-delay"
       ]
     },
     {
       "id": "wanglujie-declined-wait",
-      "label": "拒接后等待15秒",
+      "label": "普通电话拒接后等待10秒发送微信",
       "type": "event",
       "event": "callDeclined",
       "target": "wanglujie",
@@ -9862,18 +9879,400 @@
           "value": "微信:四代-橹橹: 坏穆祉丞。"
         }
       ]
+    },
+    {
+      "id": "x-call-timeout-delay",
+      "label": "X来电响铃25秒后自动挂断",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [
+        {
+          "key": "xCallResolved",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "x-call-missed"
+      ],
+      "once": true,
+      "x": 1780,
+      "y": 0,
+      "delayMs": 25000
+    },
+    {
+      "id": "x-call-missed",
+      "label": "记录X未接来电",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "missedCall",
+          "key": "Feris",
+          "value": "X加密通话"
+        },
+        {
+          "type": "variable",
+          "key": "xCallResolved",
+          "value": true
+        },
+        {
+          "type": "variable",
+          "key": "xCallMissed",
+          "value": true
+        }
+      ],
+      "next": [
+        "x-call-missed-wait"
+      ],
+      "once": true,
+      "x": 2060,
+      "y": 0
+    },
+    {
+      "id": "x-call-missed-wait",
+      "label": "未接X来电后等待120秒",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "ordinary-call-after-x-missed"
+      ],
+      "once": true,
+      "x": 2340,
+      "y": 0,
+      "delayMs": 120000
+    },
+    {
+      "id": "ordinary-call-after-x-missed",
+      "label": "普通电话打入（沿用原有通话分支）",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "call",
+          "key": "wanglujie",
+          "value": "Feris"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 2620,
+      "y": 0
+    },
+    {
+      "id": "x-call-answered",
+      "label": "接听X加密电话",
+      "type": "event",
+      "event": "callAnswered",
+      "target": "x-encrypted",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "xCallResolved",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 1500,
+      "y": 260
+    },
+    {
+      "id": "x-call-ended",
+      "label": "X加密通话结束：结局A",
+      "type": "event",
+      "event": "callEnded",
+      "target": "x-encrypted",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "结局 A"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 1780,
+      "y": 260
+    },
+    {
+      "id": "x-call-declined",
+      "label": "主动拒接X加密电话",
+      "type": "event",
+      "event": "callDeclined",
+      "target": "x-encrypted",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "xCallResolved",
+          "value": true
+        }
+      ],
+      "next": [
+        "x-call-b-message-1-delay"
+      ],
+      "once": true,
+      "x": 1500,
+      "y": 520
+    },
+    {
+      "id": "x-call-b-message-1-delay",
+      "label": "拒接X电话后10秒发送第一条微信",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "x-call-b-message-1"
+      ],
+      "once": true,
+      "x": 1780,
+      "y": 520,
+      "delayMs": 10000
+    },
+    {
+      "id": "x-call-b-message-1",
+      "label": "X结局B微信消息1",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "incomingMessage",
+          "key": "wechat",
+          "value": "哥哥，怎么挂断了？"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "微信:四代-橹橹: 哥哥，怎么挂断了？"
+        }
+      ],
+      "next": [
+        "x-call-b-message-2-delay"
+      ],
+      "once": true,
+      "x": 2060,
+      "y": 520
+    },
+    {
+      "id": "x-call-b-message-2-delay",
+      "label": "间隔2.5秒",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "x-call-b-message-2"
+      ],
+      "once": true,
+      "x": 2340,
+      "y": 520,
+      "delayMs": 2500
+    },
+    {
+      "id": "x-call-b-message-2",
+      "label": "X结局B微信消息2",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "incomingMessage",
+          "key": "wechat",
+          "value": "你在忙吗？"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "微信:四代-橹橹: 你在忙吗？"
+        }
+      ],
+      "next": [
+        "x-call-b-message-3-delay"
+      ],
+      "once": true,
+      "x": 2620,
+      "y": 520
+    },
+    {
+      "id": "x-call-b-message-3-delay",
+      "label": "间隔2.5秒",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "x-call-b-message-3"
+      ],
+      "once": true,
+      "x": 2900,
+      "y": 520,
+      "delayMs": 2500
+    },
+    {
+      "id": "x-call-b-message-3",
+      "label": "X结局B微信消息3",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "incomingMessage",
+          "key": "wechat",
+          "value": "你说过我可以直接打给你的o(╥﹏╥)o"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "微信:四代-橹橹: 你说过我可以直接打给你的o(╥﹏╥)o"
+        }
+      ],
+      "next": [
+        "x-call-b-message-4-delay"
+      ],
+      "once": true,
+      "x": 3180,
+      "y": 520
+    },
+    {
+      "id": "x-call-b-message-4-delay",
+      "label": "间隔2.5秒",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "x-call-b-message-4"
+      ],
+      "once": true,
+      "x": 3460,
+      "y": 520,
+      "delayMs": 2500
+    },
+    {
+      "id": "x-call-b-message-4",
+      "label": "X结局B微信消息4：结局B",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "incomingMessage",
+          "key": "wechat",
+          "value": "坏穆祉丞。"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "微信:四代-橹橹: 坏穆祉丞。"
+        },
+        {
+          "type": "ending",
+          "key": "",
+          "value": "结局 B"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 3740,
+      "y": 520
     }
   ],
   "tests": [
     {
-      "name": "解锁后等待六十秒触发来电",
+      "name": "X加密来电接听进入结局A",
       "steps": [
         {
           "event": "password",
           "target": "271199"
         },
         {
-          "advanceMs": 60000
+          "advanceMs": 150000
+        },
+        {
+          "event": "callAnswered",
+          "target": "x-encrypted"
+        },
+        {
+          "event": "callEnded",
+          "target": "x-encrypted"
+        }
+      ],
+      "ending": "结局 A",
+      "expectUnlocked": []
+    },
+    {
+      "name": "X加密来电拒接并发送微信进入结局B",
+      "steps": [
+        {
+          "event": "password",
+          "target": "271199"
+        },
+        {
+          "advanceMs": 150000
+        },
+        {
+          "event": "callDeclined",
+          "target": "x-encrypted"
+        },
+        {
+          "advanceMs": 17500
+        }
+      ],
+      "ending": "结局 B",
+      "expectUnlocked": []
+    },
+    {
+      "name": "X来电未接后等待120秒触发普通电话",
+      "steps": [
+        {
+          "event": "password",
+          "target": "271199"
+        },
+        {
+          "advanceMs": 150000
+        },
+        {
+          "advanceMs": 25000
+        },
+        {
+          "advanceMs": 120000
         }
       ],
       "ending": "",
