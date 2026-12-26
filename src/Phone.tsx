@@ -229,6 +229,11 @@ function PhoneRuntime({
   const appSnapshots = useRef(new Map<string, HTMLElement>());
   const [banner, setBanner] = useState("");
   const [callAudioStage, setCallAudioStage] = useState<0 | 1 | 2>(0);
+  const [xCallReply, setXCallReply] = useState(false);
+  const [xCallRemoteHangup, setXCallRemoteHangup] = useState(false);
+  const xCallTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const xCallReplyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const xCallHangupTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const callAudioRef = useRef<HTMLAudioElement>(null);
   const xCallAudioRef = useRef<HTMLAudioElement>(null);
   const ringAudioRef = useRef<HTMLAudioElement>(null);
@@ -284,11 +289,6 @@ function PhoneRuntime({
   const isXStory = work.id === "muzhicheng-phone";
   const lastEnding = s.endings[s.endings.length - 1];
   const isXEndingA = !creator && isXStory && lastEnding === "结局 A";
-  useEffect(() => {
-    if (!isXEndingA) return;
-    setRemoteLostMode(false);
-    setShowReplayPrompt(false);
-  }, [isXEndingA]);
   const runtimeRef = useRef(s);
   runtimeRef.current = s;
   const noticeEntries = s.notifications
@@ -301,6 +301,35 @@ function PhoneRuntime({
     runtimeRef.current = next;
     setOwn(next);
     onRuntime?.(next);
+  };
+  const showRemoteLostModeAfterCall = () => {
+    window.setTimeout(() => {
+      setApp("");
+      setPanel("");
+      setFolder("");
+      setKeyboard(false);
+      setLocked(false);
+      setRemoteLostMode(true);
+      setShowReplayPrompt(false);
+      window.setTimeout(() => setShowReplayPrompt(true), 1500);
+    }, 3000);
+  };
+  const finishXEncryptedCall = () => {
+    const call = runtimeRef.current.incomingCall;
+    if (call?.target !== "x-encrypted") return;
+    if (xCallReplyTimerRef.current) clearTimeout(xCallReplyTimerRef.current);
+    if (xCallHangupTimerRef.current) clearTimeout(xCallHangupTimerRef.current);
+    setXCallReply(false);
+    setXCallRemoteHangup(false);
+    update(
+      dispatch(
+        work,
+        { ...runtimeRef.current, incomingCall: null },
+        "callEnded",
+        "x-encrypted",
+      ),
+    );
+    showRemoteLostModeAfterCall();
   };
   const freshStartOnly = work.id === "muzhicheng-phone";
   useEffect(() => {
@@ -348,25 +377,57 @@ function PhoneRuntime({
       const elapsed = Math.max(0, now - lastTick);
       lastTick = now;
       const previous = runtimeRef.current;
-      const next = advance(work, previous, elapsed);
-      const xCallJustTriggered =
-        freshStartOnly &&
-        previous.variables.xCallRequested !== true &&
-        next.variables.xCallRequested === true;
-      if (
-        xCallJustTriggered &&
-        next.variables.xCallResolved !== true &&
+      let next = advance(work, previous, elapsed);
+      let xCallJustPresented = false;
+      const xCallRequested = next.variables.xCallRequested === true;
+      const xCallResolved = next.variables.xCallResolved === true;
+      const xCallPresented = next.variables.xCallPresented === true;
+      const elapsedSinceUnlock = next.elapsedMs ?? 0;
+      const isUnlockedX =
         appRef.current === "twitter" &&
-        appPasswordVerifiedRef.current === "twitter"
+        appPasswordVerifiedRef.current === "twitter";
+      if (
+        freshStartOnly &&
+        xCallRequested &&
+        !xCallResolved &&
+        !xCallPresented &&
+        elapsedSinceUnlock <= 175000 &&
+        isUnlockedX
       ) {
+        next.variables.xCallPresented = true;
         next.incomingCall = {
           caller: "Feris",
           target: "x-encrypted",
           status: "ringing",
         };
+        xCallJustPresented = true;
+        setXCallReply(false);
+        setXCallRemoteHangup(false);
+        if (xCallTimeoutRef.current) clearTimeout(xCallTimeoutRef.current);
+        xCallTimeoutRef.current = window.setTimeout(() => {
+          const current = runtimeRef.current;
+          if (
+            current.variables.xCallResolved === true ||
+            current.incomingCall?.target !== "x-encrypted" ||
+            current.incomingCall.status !== "ringing"
+          ) return;
+          update(dispatch(work, current, "xCallMissed"));
+        }, 25000);
+      } else if (
+        freshStartOnly &&
+        xCallRequested &&
+        !xCallResolved &&
+        !xCallPresented &&
+        elapsedSinceUnlock >= 175000
+      ) {
+        if (xCallTimeoutRef.current) clearTimeout(xCallTimeoutRef.current);
+        next = dispatch(work, next, "xCallMissed");
       }
       runtimeRef.current = next;
       const changed =
+        xCallJustPresented ||
+        next.variables.xCallMissed !== previous.variables.xCallMissed ||
+        next.variables.xCallPresented !== previous.variables.xCallPresented ||
         next.time !== previous.time ||
         next.trace.join() !== previous.trace.join() ||
         (next.scheduled?.length ?? 0) !== (previous.scheduled?.length ?? 0) ||
@@ -379,7 +440,11 @@ function PhoneRuntime({
   }, [creator, ready, work.id, work.updatedAt]);
   useEffect(() => {
     const player = ringAudioRef.current;
-    if (s.incomingCall?.status === "ringing" && player) {
+    if (
+      s.incomingCall?.status === "ringing" &&
+      s.incomingCall.target !== "x-encrypted" &&
+      player
+    ) {
       player.currentTime = 0;
       player.loop = true;
       player.volume = 0.65;
@@ -878,7 +943,7 @@ function PhoneRuntime({
               ))}
             </div>
           )}
-          {!creator && s.endings.length > 0 && !locked && (
+          {!creator && s.endings.length > 0 && !locked && !isXEndingA && (
             <div className="story-overlay ending">
               <span className="eyebrow">ENDING · {s.endings.length}</span>
               <h2>故事在这里停泊。</h2>
@@ -923,7 +988,11 @@ function PhoneRuntime({
                   <span className="x-call-handle">@FerisRain</span>
                   <div className="x-call-status">
                     <span className="x-call-status-dot" />
-                    {s.incomingCall.status === "ringing" ? "正在呼叫你" : "安全连接已建立"}
+                    {xCallRemoteHangup
+                      ? "对方已结束通话"
+                      : s.incomingCall.status === "ringing"
+                        ? "正在呼叫你"
+                        : "安全连接已建立"}
                   </div>
                   <div className="x-call-wave" aria-hidden="true">
                     {Array.from({ length: 19 }, (_, index) => (
@@ -969,7 +1038,8 @@ function PhoneRuntime({
               {s.incomingCall.status === "answered" &&
                 (s.incomingCall.target === "x-encrypted" ? (
                   <div className="story-call-audio x-encrypted-call-audio">
-                    <p><LockKeyhole size={13} /> 加密通话已接通</p>
+                    {xCallReply && <div className="story-call-reply x-call-reply">你：卧槽</div>}
+                    <p><LockKeyhole size={13} /> {xCallRemoteHangup ? "对方已挂断" : "加密通话已接通"}</p>
                     <audio
                       className="x-call-audio-player"
                       ref={xCallAudioRef}
@@ -985,16 +1055,16 @@ function PhoneRuntime({
                           call?.target !== "x-encrypted" ||
                           call.status !== "answered"
                         ) return;
-                        setRemoteLostMode(false);
-                        setShowReplayPrompt(false);
-                        update(
-                          dispatch(
-                            work,
-                            { ...runtimeRef.current, incomingCall: null },
-                            "callEnded",
-                            "x-encrypted",
-                          ),
-                        );
+                        setXCallReply(true);
+                        if (xCallReplyTimerRef.current) clearTimeout(xCallReplyTimerRef.current);
+                        xCallReplyTimerRef.current = window.setTimeout(() => {
+                          const current = runtimeRef.current.incomingCall;
+                          if (current?.target !== "x-encrypted" || current.status !== "answered") return;
+                          setXCallRemoteHangup(true);
+                          xCallHangupTimerRef.current = window.setTimeout(() => {
+                            finishXEncryptedCall();
+                          }, 900);
+                        }, 1600);
                       }}
                     />
                   </div>
@@ -1071,16 +1141,21 @@ function PhoneRuntime({
                     if (call) {
                       setCallAudioStage(0);
                       const isXEncryptedCall = call.target === "x-encrypted";
+                      if (isXEncryptedCall && call.status === "answered") {
+                        finishXEncryptedCall();
+                        return;
+                      }
+                      if (isXEncryptedCall) {
+                        if (xCallTimeoutRef.current) clearTimeout(xCallTimeoutRef.current);
+                        setXCallReply(false);
+                        setXCallRemoteHangup(false);
+                      }
                       const nextEvent = isXEncryptedCall
-                        ? call.status === "ringing" ? "callDeclined" : "callEnded"
+                        ? "callDeclined"
                         : call.status === "ringing" ||
                             (call.caller === "Feris" && callAudioStage === 1)
                           ? "callDeclined"
                           : "callEnded";
-                      if (isXEncryptedCall && call.status === "answered") {
-                        setRemoteLostMode(false);
-                        setShowReplayPrompt(false);
-                      }
                       update(
                         dispatch(
                           work,
@@ -1122,6 +1197,11 @@ function PhoneRuntime({
                     onClick={() => {
                       const call = runtimeRef.current.incomingCall;
                       if (call) {
+                        if (call.target === "x-encrypted") {
+                          if (xCallTimeoutRef.current) clearTimeout(xCallTimeoutRef.current);
+                          setXCallReply(false);
+                          setXCallRemoteHangup(false);
+                        }
                         if (freshStartOnly && call.target !== "x-encrypted") setCallAudioStage(1);
                         update(
                           dispatch(
