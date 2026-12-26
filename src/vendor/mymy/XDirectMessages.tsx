@@ -68,7 +68,7 @@ export function XDirectMessages({
             {date !== previousDate && <p className="x-dm-date">{date}</p>}
             <div className={`x-dm-message${item.outgoing ? " outgoing" : ""}`}>
               {isCall ? (
-                <div className="x-dm-call">
+                <div className={`x-dm-call${item.meta.status === "未接" ? " missed" : ""}`}>
                   <Phone size={16} aria-hidden="true" />
                   <div>
                     <b>{item.body}</b>
