@@ -65,23 +65,25 @@ function apply(a: Action, s: Runtime, w: Work) {
     case "missedCall": {
       if (s.incomingCall?.target === "x-encrypted") s.incomingCall = null;
       const id = `x-missed-call-${Math.floor(s.elapsedMs ?? 0)}`;
-      const records = s.messages.phone ?? [];
+      const records = s.messages.twitter ?? [];
       if (!records.some((item) => item.id === id)) {
-        s.messages.phone = [
+        s.messages.twitter = [
           ...records,
           makeItem({
             id,
-            title: "Feris",
-            body: "X 加密通话",
-            sender: "Feris",
+            title: "LJw",
+            body: "未接语音通话",
+            sender: "LJw",
             avatar: "./images/wanglujie-avatar.jpg",
             time: `${s.date ?? "2026-09-02"} ${s.time}`,
             kind: "call",
+            folder: "私信",
+            outgoing: false,
+            read: true,
             meta: {
-              number: "138 **** 2107",
+              handle: "@FerisRain",
               status: "未接",
-              entryType: "call",
-              source: "X",
+              callStatus: "missed",
             },
           }),
         ];
