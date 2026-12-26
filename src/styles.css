@@ -5462,6 +5462,11 @@ label {
   color: #333330;
   font-weight: 650;
 }
+.game-intro-section .game-intro-age-warning {
+  color: #20201e;
+  font-size: 12px;
+  font-weight: 750;
+}
 .game-intro-section em {
   color: #555550;
   font-style: normal;
