@@ -74,6 +74,7 @@ import { db } from "./persistence";
 const APP_ENTRY_PASSCODES: Record<string, string> = {
   threads: "071116",
   twitter: "0108",
+  voicememos: "0108",
 };
 export function AppIcon({
   id,
