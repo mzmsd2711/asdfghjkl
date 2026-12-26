@@ -19,7 +19,10 @@ export default defineConfig(({ command }) => {
     : [];
 
   return {
-    base: process.env.GITHUB_ACTIONS === "true" ? "/asdfghjkl/" : "./",
+    base:
+      process.env.GITHUB_ACTIONS === "true" && process.env.GITHUB_REPOSITORY
+        ? `/${process.env.GITHUB_REPOSITORY.split("/")[1]}/`
+        : "./",
     optimizeDeps: { entries: ["index.html"] },
     define: {
       __STORY_ASSETS__: JSON.stringify(
