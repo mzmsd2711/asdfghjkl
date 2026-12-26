@@ -47,6 +47,7 @@ export const storySchema = z
         "messages",
         "photos",
         "notes",
+        "voicememos",
         "safari",
         "settings",
       ]),
