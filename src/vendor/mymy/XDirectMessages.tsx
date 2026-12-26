@@ -1,16 +1,19 @@
 import { Fragment, useEffect, useRef } from "react";
 import { ChevronRight, Phone } from "lucide-react";
 import type { Item } from "../../schema";
+import { Media } from "../../skins/shared";
 import { XAvatar } from "../../skins/x-account";
 
 export function XDirectMessages({
   items,
   conversation,
   onOpen,
+  onRead,
 }: {
   items: Item[];
   conversation: string | null;
   onOpen: (title: string) => void;
+  onRead: (id: string) => void;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -43,7 +46,7 @@ export function XDirectMessages({
               <small>
                 {latest?.kind === "call"
                   ? latest.meta.status === "未接" ? "未接语音通话" : "语音通话"
-                  : latest?.body}
+                  : latest?.kind === "image" ? "照片" : latest?.body}
               </small>
             </span>
             <ChevronRight size={18} aria-hidden="true" />
@@ -78,6 +81,18 @@ export function XDirectMessages({
                     {date !== item.time.slice(0, 10) && <small>于次日结束</small>}
                   </div>
                 </div>
+              ) : item.kind === "image" ? (
+                <>
+                  <button
+                    type="button"
+                    className="x-dm-image"
+                    aria-label="查看照片"
+                    onClick={() => onRead(item.id)}
+                  >
+                    <Media item className="x-dm-photo" />
+                  </button>
+                  <small>{item.time.slice(-5)}</small>
+                </>
               ) : (
                 <>
                   <div className="x-dm-bubble">{item.body}</div>
