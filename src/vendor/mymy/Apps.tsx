@@ -686,7 +686,11 @@ export function MymyX(p: SkinProps) {
             items={directMessages}
             conversation={conversation}
             onOpen={setConversation}
-            onRead={p.onRead}
+            onRead={(id) => {
+              p.onUi?.(`read-${id}`, true);
+              p.onRead(id);
+            }}
+            isRead={(id) => Boolean(p.ui?.[`read-${id}`])}
           />
         ) : <>
         <div className="kzxtb">
