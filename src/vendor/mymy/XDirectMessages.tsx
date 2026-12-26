@@ -9,11 +9,13 @@ export function XDirectMessages({
   conversation,
   onOpen,
   onRead,
+  isRead,
 }: {
   items: Item[];
   conversation: string | null;
   onOpen: (title: string) => void;
   onRead: (id: string) => void;
+  isRead: (id: string) => boolean;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -91,7 +93,9 @@ export function XDirectMessages({
                   >
                     <Media item={item} className="x-dm-photo" />
                   </button>
-                  <small>{item.time.slice(-5)}</small>
+                  <small className={isRead(item.id) ? "x-dm-read-receipt" : ""}>
+                    {item.time.slice(-5)}{isRead(item.id) ? " · 已读" : ""}
+                  </small>
                 </>
               ) : (
                 <>
