@@ -1,5 +1,9 @@
 export type Field = { key: string; label: string; type?: "number" | "text" };
 const fields: Record<string, Field[]> = {
+  voicememos: [
+    { key: "duration", label: "录音时长" },
+    { key: "source", label: "录音来源" },
+  ],
   phone: [
     { key: "number", label: "电话号码" },
     { key: "status", label: "通话状态" },
