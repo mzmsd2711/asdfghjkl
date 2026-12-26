@@ -338,7 +338,7 @@ export function WeChatSkin(p: SkinProps) {
                   <span className="wx-favorite-copy">
                     <strong>{i.title}</strong>
                     <small>{i.sender}{i.body ? `：${i.body.slice(0, 48)}` : i.kind === "image" ? " · 图片" : i.kind === "video" ? " · 视频" : i.kind === "contact-card" ? " · 个人名片" : ""}</small>
-                    <time>{i.time}</time>
+                    <time>{i.meta.favoriteDate ? `${i.meta.favoriteDate} ${i.time}` : i.time}</time>
                   </span>
                 ) : (
                   i.title
