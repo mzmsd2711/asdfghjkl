@@ -767,3 +767,9 @@
   display: block;
   margin-top: 2px;
 }
+.mymy-x .x-dm-call.missed {
+  color: #d94b58;
+}
+.mymy-x .x-dm-call.missed small {
+  color: #d94b58;
+}
