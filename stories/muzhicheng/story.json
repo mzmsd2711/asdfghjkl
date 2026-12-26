@@ -21,6 +21,7 @@
     "camera",
     "safari",
     "notes",
+    "voicememos",
     "calendar",
     "music",
     "settings",
@@ -9565,6 +9566,34 @@
           "CZMuhaha · @CSno1LL: 那就行😼"
         ],
         "likes": 0
+      }
+    ],
+    "voicememos": [
+      {
+        "id": "memo-wlj-01",
+        "title": "未命名录音 001",
+        "body": "",
+        "time": "2026-08-15 01:00",
+        "sender": "穆祉丞",
+        "kind": "audio",
+        "media": "./audio/wlj1.mp3",
+        "folder": "所有录音",
+        "meta": {
+          "source": "语音备忘录"
+        }
+      },
+      {
+        "id": "memo-wlj-02",
+        "title": "未命名录音 002",
+        "body": "",
+        "time": "2026-08-26 01:18",
+        "sender": "穆祉丞",
+        "kind": "audio",
+        "media": "./audio/wlj2.mp3",
+        "folder": "所有录音",
+        "meta": {
+          "source": "语音备忘录"
+        }
       }
     ]
   },
