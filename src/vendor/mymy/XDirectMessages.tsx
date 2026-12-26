@@ -41,7 +41,9 @@ export function XDirectMessages({
             <span>
               <b>{title}</b>
               <small>
-                {latest?.kind === "call" ? "语音通话" : latest?.body}
+                {latest?.kind === "call"
+                  ? latest.meta.status === "未接" ? "未接语音通话" : "语音通话"
+                  : latest?.body}
               </small>
             </span>
             <ChevronRight size={18} aria-hidden="true" />
