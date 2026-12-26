@@ -50,6 +50,10 @@ export function testStory(story: Story, work: Work) {
     }
     for (const id of t.expectUnlocked)
       if (!state.unlocked.includes(id)) errors.push(t.name + ": 未解锁 " + id);
+    for (const [app, expected] of Object.entries(t.expectMessages))
+      for (const body of expected)
+        if (!(state.messages[app] ?? []).some((item) => item.body === body))
+          errors.push(t.name + ": 未收到消息 " + body + "（" + app + "）");
   }
   for (const n of work.nodes.filter((n) => n.type === "ending")) {
     const ending = String(
