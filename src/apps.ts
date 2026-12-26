@@ -7,6 +7,7 @@ export const essentialApps = [
   "messages",
   "photos",
   "notes",
+  "voicememos",
   "safari",
   "settings",
 ];
