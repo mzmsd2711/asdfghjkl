@@ -601,7 +601,10 @@
           "avatar": "./images/wanglujie-avatar.jpg",
           "kind": "text",
           "folder": "收藏",
-          "favorite": true
+          "favorite": true,
+          "meta": {
+            "favoriteDate": "2026年8月13日"
+          }
         },
         {
           "id": "wx-chat-aug-24",
@@ -639,7 +642,10 @@
           "avatar": "./images/wanglujie-avatar.jpg",
           "kind": "text",
           "folder": "收藏",
-          "favorite": true
+          "favorite": true,
+          "meta": {
+            "favoriteDate": "2026年8月17日"
+          }
         },
         {
           "id": "wx-chat-aug-28",
@@ -803,7 +809,10 @@
           "avatar": "./images/wanglujie-avatar.jpg",
           "kind": "text",
           "folder": "收藏",
-          "favorite": true
+          "favorite": true,
+          "meta": {
+            "favoriteDate": "2026年8月18日"
+          }
         },
         {
           "id": "wx-chat-aug-46",
@@ -895,7 +904,10 @@
           "avatar": "./images/wanglujie-avatar.jpg",
           "kind": "text",
           "folder": "收藏",
-          "favorite": true
+          "favorite": true,
+          "meta": {
+            "favoriteDate": "2026年8月19日"
+          }
         },
         {
           "id": "wx-chat-aug-19-8",
@@ -915,7 +927,10 @@
           "avatar": "./images/wanglujie-avatar.jpg",
           "kind": "text",
           "folder": "收藏",
-          "favorite": true
+          "favorite": true,
+          "meta": {
+            "favoriteDate": "2026年8月19日"
+          }
         },
         {
           "id": "wx-chat-aug-19-10",
@@ -953,7 +968,10 @@
           "avatar": "./images/muzhicheng-avatar.jpg",
           "kind": "text",
           "folder": "收藏",
-          "favorite": true
+          "favorite": true,
+          "meta": {
+            "favoriteDate": "2026年8月19日"
+          }
         },
         {
           "id": "wx-chat-aug-19-14",
@@ -1499,7 +1517,10 @@
           "avatar": "./images/wanglujie-avatar.jpg",
           "kind": "text",
           "folder": "收藏",
-          "favorite": true
+          "favorite": true,
+          "meta": {
+            "favoriteDate": "2026年8月31日"
+          }
         },
         {
           "id": "wx-chat-aug-31-14",
@@ -1663,7 +1684,10 @@
           "avatar": "./images/wanglujie-avatar.jpg",
           "kind": "text",
           "folder": "收藏",
-          "favorite": true
+          "favorite": true,
+          "meta": {
+            "favoriteDate": "2026年8月31日"
+          }
         },
         {
           "id": "wx-chat-aug-31-32",
@@ -1782,7 +1806,10 @@
           "avatar": "./images/wanglujie-avatar.jpg",
           "kind": "text",
           "folder": "收藏",
-          "favorite": true
+          "favorite": true,
+          "meta": {
+            "favoriteDate": "2026年8月31日"
+          }
         },
         {
           "id": "wx-chat-aug-31-45",
@@ -1973,7 +2000,10 @@
           "avatar": "./images/wanglujie-avatar.jpg",
           "kind": "text",
           "folder": "收藏",
-          "favorite": true
+          "favorite": true,
+          "meta": {
+            "favoriteDate": "2026年9月2日"
+          }
         },
         {
           "id": "wx-chat-sep-02-08",
@@ -2288,7 +2318,8 @@
           "meta": {
             "contactId": "lost-most-piercing",
             "contactName": "LOST MOST穿孔",
-            "contactAvatar": "./images/lost-most-avatar.jpg"
+            "contactAvatar": "./images/lost-most-avatar.jpg",
+            "favoriteDate": "2026年8月13日"
           },
           "folder": "收藏",
           "favorite": true
@@ -2832,7 +2863,8 @@
           "kind": "video",
           "meta": {
             "groupChat": "true",
-            "groupAvatar": "default"
+            "groupAvatar": "default",
+            "favoriteDate": "2025年12月25日"
           },
           "media": "./videos/video1.mp4",
           "folder": "收藏",
@@ -3008,7 +3040,8 @@
           "meta": {
             "groupChat": "true",
             "groupAvatar": "default",
-            "groupNickname": "四代-王橹杰"
+            "groupNickname": "四代-王橹杰",
+            "favoriteDate": "2025年12月26日"
           },
           "media": "./images/lmyingcang.jpg",
           "folder": "收藏",
