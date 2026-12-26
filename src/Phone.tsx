@@ -982,9 +982,9 @@ function PhoneRuntime({
                   </div>
                   <div className="x-call-avatar-wrap">
                     <div className="x-call-avatar-halo" />
-                    <img src="./images/wanglujie-avatar.jpg" alt="王橹杰" />
+                    <span className="x-call-avatar-black" role="img" aria-label="LJw" />
                   </div>
-                  <h2>王橹杰</h2>
+                  <h2>LJw</h2>
                   <span className="x-call-handle">@FerisRain</span>
                   <div className="x-call-status">
                     <span className="x-call-status-dot" />
