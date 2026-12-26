@@ -686,6 +686,7 @@ export function MymyX(p: SkinProps) {
             items={directMessages}
             conversation={conversation}
             onOpen={setConversation}
+            onRead={p.onRead}
           />
         ) : <>
         <div className="kzxtb">
