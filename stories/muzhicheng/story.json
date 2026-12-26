@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 44,
+  "revision": 45,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -10279,22 +10279,94 @@
     },
     {
       "id": "x-call-b-photo-read",
-      "label": "查看X私信照片：结局B",
+      "label": "查看X私信照片：标记已读并继续私信",
       "type": "event",
       "event": "read",
       "target": "x-call-b-photo",
       "conditions": [],
       "logic": "and",
+      "actions": [],
+      "next": [
+        "x-call-b-photo-reply-1-delay"
+      ],
+      "once": true,
+      "x": 4580,
+      "y": 520
+    },
+    {
+      "id": "x-call-b-photo-reply-1-delay",
+      "label": "照片已读后等待2.5秒",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "x-call-b-photo-reply-1"
+      ],
+      "once": true,
+      "x": 4860,
+      "y": 520,
+      "delayMs": 2500
+    },
+    {
+      "id": "x-call-b-photo-reply-1",
+      "label": "王橹杰X私信消息：为什么不接电话",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
       "actions": [
         {
-          "type": "ending",
-          "key": "",
-          "value": "结局 B"
+          "type": "directMessage",
+          "key": "twitter",
+          "value": "为什么不接电话"
+        }
+      ],
+      "next": [
+        "x-call-b-photo-reply-2-delay"
+      ],
+      "once": true,
+      "x": 5140,
+      "y": 520
+    },
+    {
+      "id": "x-call-b-photo-reply-2-delay",
+      "label": "间隔2.5秒",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "x-call-b-photo-reply-2"
+      ],
+      "once": true,
+      "x": 5420,
+      "y": 520,
+      "delayMs": 2500
+    },
+    {
+      "id": "x-call-b-photo-reply-2",
+      "label": "王橹杰X私信消息：坏哥哥",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "directMessage",
+          "key": "twitter",
+          "value": "坏哥哥"
         }
       ],
       "next": [],
       "once": true,
-      "x": 4580,
+      "x": 5700,
       "y": 520
     }
   ],
@@ -10325,7 +10397,7 @@
       "expectUnlocked": []
     },
     {
-      "name": "X加密来电拒接并发送微信进入结局B",
+      "name": "X加密来电拒接、查看照片后继续私信并进入自由探索",
       "steps": [
         {
           "event": "password",
@@ -10347,12 +10419,21 @@
         {
           "event": "read",
           "target": "x-call-b-photo"
+        },
+        {
+          "advanceMs": 5000
         }
       ],
-      "ending": "结局 B",
+      "ending": "",
       "expectUnlocked": [
         "x-call-b-photo"
-      ]
+      ],
+      "expectMessages": {
+        "twitter": [
+          "为什么不接电话",
+          "坏哥哥"
+        ]
+      }
     },
     {
       "name": "X来电未接后等待120秒触发普通电话",
