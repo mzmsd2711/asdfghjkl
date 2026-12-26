@@ -67,6 +67,7 @@ const definitions: [
   ["camera", "相机", "media", "#777d85", Camera, ["照片", "视频"]],
   ["safari", "浏览器", "document", "#299bd5", Globe, ["书签", "历史记录"]],
   ["notes", "备忘录", "document", "#e8b53e", StickyNote, ["备忘录", "文件夹"]],
+  ["voicememos", "语音备忘录", "media", "#e84c4c", Mic, ["所有录音", "收藏"]],
   ["calendar", "日历", "records", "#e96360", Calendar, ["日程", "日历"]],
   ["mail", "邮件", "document", "#3985e8", Mail, ["收件箱", "草稿", "已发送"]],
   ["clock", "时钟", "records", "#303236", Clock, ["闹钟", "世界时钟"]],
