@@ -284,23 +284,11 @@ function PhoneRuntime({
   const isXStory = work.id === "muzhicheng-phone";
   const lastEnding = s.endings[s.endings.length - 1];
   const isXEndingA = !creator && isXStory && lastEnding === "结局 A";
-  const isXEndingB = !creator && isXStory && lastEnding === "结局 B";
   useEffect(() => {
     if (!isXEndingA) return;
     setRemoteLostMode(false);
     setShowReplayPrompt(false);
   }, [isXEndingA]);
-  useEffect(() => {
-    if (!isXEndingB) return;
-    setApp("");
-    setPanel("");
-    setFolder("");
-    setKeyboard(false);
-    setLocked(false);
-    setShowReplayPrompt(false);
-    const timer = window.setTimeout(() => setShowReplayPrompt(true), 1500);
-    return () => window.clearTimeout(timer);
-  }, [isXEndingB]);
   const runtimeRef = useRef(s);
   runtimeRef.current = s;
   const noticeEntries = s.notifications
@@ -890,7 +878,7 @@ function PhoneRuntime({
               ))}
             </div>
           )}
-          {!creator && s.endings.length > 0 && !locked && !isXEndingB && (
+          {!creator && s.endings.length > 0 && !locked && (
             <div className="story-overlay ending">
               <span className="eyebrow">ENDING · {s.endings.length}</span>
               <h2>故事在这里停泊。</h2>
@@ -1269,7 +1257,7 @@ function PhoneRuntime({
               setPanel("");
             }}
           />
-          {(remoteLostMode || isXEndingB) && (
+          {remoteLostMode && (
             <div className="remote-lost-mode" role="alertdialog" aria-modal="true">
               <div className="remote-lost-mode-card">
                 <div className="remote-lost-mode-icon"><LockKeyhole size={30} strokeWidth={1.8} /></div>
