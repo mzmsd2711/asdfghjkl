@@ -130,6 +130,35 @@ function apply(a: Action, s: Runtime, w: Work) {
         }),
       ];
       break;
+    case "directMessage": {
+      const existing = [
+        ...(w.data.twitter ?? []),
+        ...(s.messages.twitter ?? []),
+      ].filter((item) => item.folder === "私信");
+      const currentTime = `${s.date ?? w.phone.date} ${s.time}`;
+      const latestTime = [...existing.map((item) => item.time), currentTime]
+        .sort()
+        .at(-1)!;
+      const timestamp = new Date(`${latestTime.replace(" ", "T")}:00Z`);
+      timestamp.setUTCMinutes(timestamp.getUTCMinutes() + 1);
+      const time = timestamp.toISOString().slice(0, 16).replace("T", " ");
+      s.messages.twitter = [
+        ...(s.messages.twitter ?? []),
+        makeItem({
+          id: `event-direct-twitter-${s.completed.length}-${s.messages.twitter?.length ?? 0}`,
+          title: "LJw",
+          sender: "LJw",
+          avatar: "./images/wanglujie-avatar.jpg",
+          body: String(a.value),
+          time,
+          folder: "私信",
+          outgoing: false,
+          read: false,
+          meta: { handle: "@FerisRain" },
+        }),
+      ];
+      break;
+    }
   }
 }
 function runQueue(
