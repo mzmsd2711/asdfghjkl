@@ -200,6 +200,7 @@ export function validateWork(input: unknown): Work {
 export function safeMedia(value: string) {
   if (/^\.\/images\/[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp|gif)$/.test(value)) return value;
   if (/^\.\/videos\/[a-zA-Z0-9_-]+\.mp4$/.test(value)) return value;
+  if (/^\.\/audio\/[a-zA-Z0-9_-]+\.(?:mp3|wav|ogg|webm|mp4)$/.test(value)) return value;
   return /^data:(image\/(png|jpeg|webp|gif)|audio\/(mpeg|mp3|wav|ogg|webm|mp4)|video\/(mp4|webm));base64,[a-zA-Z0-9+/=\s]+$/.test(
     value,
   )
