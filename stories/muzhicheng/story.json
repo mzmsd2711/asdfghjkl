@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 42,
+  "revision": 43,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -9767,7 +9767,7 @@
     },
     {
       "id": "wanglujie-incoming-call",
-      "label": "150秒开启25秒X来电接收窗口",
+      "label": "150秒开启25秒静默X来电接收窗口",
       "type": "action",
       "actions": [
         {
@@ -10217,6 +10217,9 @@
           "target": "271199"
         },
         {
+          "advanceMs": 150000
+        },
+        {
           "advanceMs": 15000
         },
         {
@@ -10224,7 +10227,7 @@
           "target": "x-encrypted"
         },
         {
-          "advanceMs": 17500
+          "advanceMs": 15000
         }
       ],
       "ending": "结局 B",
