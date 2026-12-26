@@ -18,7 +18,7 @@ describe("optional app lifecycle", () => {
       true,
     );
   });
-  it("installs only six necessary system apps in new works", () => {
+  it("installs the essential system apps in new works", () => {
     const w = createWork();
     expect(
       w.apps
@@ -26,7 +26,7 @@ describe("optional app lifecycle", () => {
         .map((a) => a.id)
         .sort(),
     ).toEqual([...essentialApps].sort());
-    expect(w.apps).toHaveLength(49);
+    expect(w.apps).toHaveLength(50);
   });
   it("upgrades old format v1 app records without uninstalling existing apps", () => {
     const old = createWork();
