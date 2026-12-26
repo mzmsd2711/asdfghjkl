@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 38,
+  "revision": 39,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -9679,7 +9679,7 @@
     "voicememos": [
       {
         "id": "x-voice-memo-1",
-        "title": "1",
+        "title": "。",
         "body": "",
         "time": "2026-09-02 21:35",
         "sender": "穆祉丞",
@@ -9688,7 +9688,7 @@
       },
       {
         "id": "x-voice-memo-2",
-        "title": "2",
+        "title": "、",
         "body": "",
         "time": "2026-09-02 21:35",
         "sender": "穆祉丞",
@@ -9697,7 +9697,7 @@
       },
       {
         "id": "x-voice-memo-3",
-        "title": "3",
+        "title": "…",
         "body": "",
         "time": "2026-09-02 21:35",
         "sender": "穆祉丞",
