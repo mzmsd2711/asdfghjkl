@@ -1,6 +1,7 @@
 import { lazy, type ComponentType } from "react";
 import type { SkinProps } from "../AppSkins";
 const system = () => import("./SystemSkins");
+const voiceMemos = () => import("./VoiceMemosSkin");
 const messaging = () => import("./MessagingSkins");
 const social = () => import("./SocialSkins");
 const media = () => import("./MediaSkins");
@@ -20,6 +21,7 @@ export const catalogSkins = {
   camera: skin(system, "CameraSkin"),
   safari: skin(system, "SafariSkin"),
   notes: skin(system, "NotesSkin"),
+  voicememos: skin(voiceMemos, "VoiceMemosSkin"),
   calendar: skin(system, "CalendarSkin"),
   mail: skin(system, "MailSkin"),
   clock: skin(system, "ClockSkin"),
