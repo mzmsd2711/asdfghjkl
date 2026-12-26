@@ -90,6 +90,39 @@ function apply(a: Action, s: Runtime, w: Work) {
       }
       break;
     }
+    case "callRecord": {
+      const currentTime = `${s.date ?? w.phone.date ?? "2026-09-02"} ${s.time}`;
+      const startedAt =
+        typeof s.variables.xCallStartedAt === "string" && s.variables.xCallStartedAt
+          ? s.variables.xCallStartedAt
+          : currentTime;
+      const records = s.messages[a.key] ?? [];
+      const id = `x-call-record-${Math.floor(s.elapsedMs ?? 0)}-${records.length}`;
+      if (!records.some((item) => item.id === id)) {
+        s.messages[a.key] = [
+          ...records,
+          makeItem({
+            id,
+            title: "LJw",
+            body: String(a.value),
+            sender: "LJw",
+            avatar: "./images/wanglujie-avatar.jpg",
+            time: currentTime,
+            kind: "call",
+            folder: "私信",
+            outgoing: false,
+            read: true,
+            meta: {
+              handle: "@FerisRain",
+              status: "已结束",
+              callStatus: "ended",
+              startedAt,
+            },
+          }),
+        ];
+      }
+      break;
+    }
     case "clue":
       if (!s.clues.includes(a.key)) s.clues.push(a.key);
       break;
@@ -251,6 +284,8 @@ export function dispatch(
   if (event === "openApp" && !s.visited.includes(target))
     s.visited.push(target);
   if (event === "read" && !s.read.includes(target)) s.read.push(target);
+  if (event === "callAnswered" && target === "x-encrypted")
+    s.variables.xCallStartedAt = `${s.date ?? w.phone.date ?? "2026-09-02"} ${s.time}`;
   if (w.mode === "explore") return s;
   const queue = w.nodes
     .filter(
