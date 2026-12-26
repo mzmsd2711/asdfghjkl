@@ -3,7 +3,7 @@
   "id": "muzhicheng-phone",
   "title": "穆祉丞的手机",
   "description": "穆祉丞手机中的微信聊天记录",
-  "revision": 36,
+  "revision": 37,
   "phone": {
     "owner": "穆祉丞",
     "passcode": "271199",
@@ -3058,6 +3058,47 @@
           "meta": {
             "groupChat": "true",
             "groupAvatar": "default"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wechat-file-transfer",
+      "title": "文件传输助手",
+      "participants": [
+        "owner"
+      ],
+      "messages": [
+        {
+          "id": "wx-self-x-passcode-20260412",
+          "title": "",
+          "body": "X：0108",
+          "time": "23:18",
+          "senderId": "owner",
+          "avatar": "./images/muzhicheng-avatar.jpg",
+          "kind": "text",
+          "folder": "收藏",
+          "favorite": true,
+          "outgoing": true,
+          "meta": {
+            "favoriteDate": "2026年4月12日",
+            "timeSeparator": "true"
+          }
+        },
+        {
+          "id": "wx-self-threads-passcode-20260419",
+          "title": "",
+          "body": "Threads：071116",
+          "time": "22:46",
+          "senderId": "owner",
+          "avatar": "./images/muzhicheng-avatar.jpg",
+          "kind": "text",
+          "folder": "收藏",
+          "favorite": true,
+          "outgoing": true,
+          "meta": {
+            "favoriteDate": "2026年4月19日",
+            "timeSeparator": "true"
           }
         }
       ]
