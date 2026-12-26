@@ -88,6 +88,18 @@ describe("story progression", () => {
     expect(isMutedNotification("微信:收到一条消息")).toBe(false);
   });
 
+  it("timestamps incoming messages with the current phone clock", () => {
+    const w = createWork();
+    const s = initialRuntime(w);
+    s.time = "21:39";
+    w.nodes[0].actions = [
+      { type: "incomingMessage", key: "wechat", value: "哥哥，怎么挂断了？" },
+    ];
+    const result = dispatch(w, s, "start");
+    expect(result.messages.wechat[0].time).toBe("21:39");
+    expect(result.messages.wechat[0].meta.timeSeparator).toBe("true");
+  });
+
   it("records an unanswered X call in encrypted DMs without a system notification", () => {
     const w = createWork();
     w.nodes[0].actions = [
