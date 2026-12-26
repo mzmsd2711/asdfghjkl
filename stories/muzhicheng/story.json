@@ -3100,6 +3100,38 @@
             "favoriteDate": "2026年4月19日",
             "timeSeparator": "true"
           }
+        },
+        {
+          "id": "wx-self-voicememos-passcode-20260902",
+          "title": "",
+          "body": "语音备忘录：0108",
+          "time": "",
+          "senderId": "owner",
+          "avatar": "./images/muzhicheng-avatar.jpg",
+          "kind": "text",
+          "folder": "收藏",
+          "favorite": true,
+          "outgoing": true,
+          "meta": {
+            "favoriteDate": "2026年9月2日",
+            "timeSeparator": "true"
+          }
+        },
+        {
+          "id": "wx-self-encrypted-album-passcode-20260902",
+          "title": "",
+          "body": "加密相册：1224",
+          "time": "",
+          "senderId": "owner",
+          "avatar": "./images/muzhicheng-avatar.jpg",
+          "kind": "text",
+          "folder": "收藏",
+          "favorite": true,
+          "outgoing": true,
+          "meta": {
+            "favoriteDate": "2026年9月2日",
+            "timeSeparator": "true"
+          }
         }
       ]
     }
